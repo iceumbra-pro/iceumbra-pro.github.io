@@ -1,7 +1,7 @@
-# SubZeroMac
+# IceUmbra
 
 Официальный сайт проекта - бесплатные нативные приложения для macOS.
 
-* Сайт: [subzeromac-pro.github.io](https://subzeromac-pro.github.io/)
-* YouTube: [@subzeromac-pro](https://www.youtube.com/@subzeromac-pro)
-* GitHub: [github.com/SubZeroMac-Pro](https://github.com/SubZeroMac-Pro)
+* Сайт: [iceumbra-pro.github.io](https://iceumbra-pro.github.io/)
+* YouTube: [@iceumbra-pro](https://www.youtube.com/@iceumbra-pro)
+* GitHub: [github.com/iceumbra-pro](https://github.com/iceumbra-pro)
