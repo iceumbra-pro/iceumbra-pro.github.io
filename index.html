@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SubZeroMac - Нативные приложения для macOS</title>
-  <meta name="description" content="Бесплатные быстрые нативные приложения для macOS от SubZeroMac: аудиоплеер Гармония и системный виджет Приборная панель. Universal Binary (Apple Silicon, Intel до macOS 26 Tahoe).">
+  <meta name="description" content="Бесплатные быстрые нативные приложения для macOS от SubZeroMac: лёгкий аудиоплеер Гармония. Universal Binary (Apple Silicon, Intel до macOS 26 Tahoe).">
   <link rel="canonical" href="https://subzeromac-pro.github.io/">
   <meta property="og:title" content="SubZeroMac - Приложения для macOS">
-  <meta property="og:description" content="Лёгкие нативные программы для macOS 13+ (Universal Binary): Гармония и Приборная панель.">
+  <meta property="og:description" content="Лёгкие нативные программы для macOS 13+ (Universal Binary): аудиоплеер Гармония.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subzeromac-pro.github.io/">
   <meta property="og:image" content="https://subzeromac-pro.github.io/SubZeroLogo.png">
@@ -31,7 +31,7 @@
       --avatar-ring-glow: rgba(15, 59, 135, 0.75);
       --avatar-aura-glow: rgba(36, 107, 224, 0.32);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.04);
-      --shadow-img: 0 14px 36px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.07);
+      --shadow-img: 0 0 16px rgba(0, 0, 0, 0.13), 0 3px 8px rgba(0, 0, 0, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +41,7 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M0 5L5 0L10 5L5 10Z' fill='none' stroke='%23eaeae7' stroke-width='0.75'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M0 5L5 0L10 5L5 10Z' fill='none' stroke='%23f1f1ef' stroke-width='0.75'/%3E%3C/svg%3E");
       background-size: 10px 10px;
       -webkit-font-smoothing: antialiased;
     }
@@ -200,61 +200,8 @@
       display: block;
       border-radius: 11px;
       box-shadow: var(--shadow-img);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.06);
       background: #141b29;
-    }
-
-    .dash-placeholder {
-      width: 100%;
-      max-width: 440px;
-      border-radius: 16px;
-      padding: 42px 28px;
-      background: linear-gradient(160deg, #0b1f40 0%, #07152c 100%);
-      border: 1px solid rgba(107, 194, 255, 0.28);
-      box-shadow: var(--shadow-img);
-      color: #eef5ff;
-      text-align: center;
-    }
-
-    .dash-placeholder img {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--avatar-ring);
-      box-shadow: 0 0 12px var(--avatar-ring-glow), 0 2px 26px var(--avatar-aura-glow);
-      margin-bottom: 16px;
-    }
-
-    .dash-placeholder h3 {
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .dash-placeholder p {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: rgba(238, 245, 255, 0.76);
-      margin-bottom: 18px;
-    }
-
-    .pill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .pill-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: #8cc9ff;
-      background: rgba(66, 154, 255, 0.14);
-      border: 1px solid rgba(107, 194, 255, 0.26);
     }
 
     /* Classic Right Info Card + Wider Stitched Swallowtail Ribbon */
@@ -272,7 +219,7 @@
       top: -6px;
       right: 14px;
       width: 38px;
-      padding: 12px 0 21px;
+      padding: 11px 0 20px;
       background: linear-gradient(180deg, var(--ribbon-top) 0%, var(--ribbon-bot) 100%);
       color: #ffffff;
       display: flex;
@@ -280,7 +227,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 13px), 0 100%);
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.24));
       user-select: none;
@@ -294,27 +241,28 @@
       bottom: 4px;
       left: 3.5px;
       right: 3.5px;
-      border-left: 1px dashed rgba(255, 255, 255, 0.45);
-      border-right: 1px dashed rgba(255, 255, 255, 0.45);
+      border-left: 1px dashed rgba(68, 8, 12, 0.55);
+      border-right: 1px dashed rgba(68, 8, 12, 0.55);
       pointer-events: none;
     }
 
     .ribbon-star {
       font-style: normal;
-      font-size: 7.5px;
+      font-size: 8.5px;
       line-height: 1;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(74, 8, 12, 0.88);
     }
 
     .ribbon span {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
       line-height: 1;
       text-transform: uppercase;
       white-space: nowrap;
+      text-shadow: 0 -1px 0 rgba(68, 8, 12, 0.35);
     }
 
     .card-body {
@@ -357,12 +305,6 @@
 
     a.dl-row:hover { background: var(--accent-soft); }
 
-    .dl-row.disabled {
-      cursor: default;
-      opacity: 0.72;
-      background: #fcfcfb;
-    }
-
     .dl-icon {
       width: 28px;
       height: 28px;
@@ -374,11 +316,6 @@
       color: #fff;
       background: linear-gradient(180deg, #5eb2f7 0%, #2781df 100%);
       box-shadow: 0 1px 3px rgba(39, 129, 223, 0.35), inset 0 1px 0 rgba(255,255,255,0.4);
-    }
-
-    .dl-row.disabled .dl-icon {
-      background: linear-gradient(180deg, #c2c5ca 0%, #9aa0a8 100%);
-      box-shadow: none;
     }
 
     .dl-icon svg { width: 14px; height: 14px; }
@@ -515,7 +452,6 @@
 
     <nav class="tabs-bar" role="tablist">
       <button class="tab-btn active" data-tab="harmony" onclick="switchTab('harmony')" data-i18n="tab_harmony">Гармония</button>
-      <button class="tab-btn" data-tab="dashboard" onclick="switchTab('dashboard')" data-i18n="tab_dashboard">Приборная панель</button>
       <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')" data-i18n="tab_contact">Контакты</button>
       <button class="tab-btn" data-tab="donate" onclick="switchTab('donate')" data-i18n="tab_donate">Поддержка</button>
     </nav>
@@ -579,64 +515,6 @@
       </div>
     </section>
 
-    <!-- DASHBOARD -->
-    <section id="panel-dashboard" class="panel">
-      <div class="app-grid">
-        <div class="shot-wrap">
-          <img class="shot-img" id="dash-img" src="dashboard-preview.jpg" alt="Приборная панель для macOS"
-               onerror="this.style.display='none'; document.getElementById('dash-fallback').style.display='block';">
-          <div class="dash-placeholder" id="dash-fallback" style="display:none;">
-            <img src="SubZeroLogo.png" alt="SubZeroMac" onerror="this.style.display='none'">
-            <h3 data-i18n="tab_dashboard">Приборная панель</h3>
-            <p data-i18n="d_ph">Лёгкий системный виджет на рабочий стол macOS в единой сетке.</p>
-            <div class="pill-tags">
-              <span class="pill-tag" data-i18n="tag_cpu">Процессор</span>
-              <span class="pill-tag" data-i18n="tag_temp">Температура</span>
-              <span class="pill-tag" data-i18n="tag_fan">Вентилятор</span>
-              <span class="pill-tag" data-i18n="tag_ram">Память</span>
-              <span class="pill-tag" data-i18n="tag_net">Сеть</span>
-              <span class="pill-tag" data-i18n="tag_disk">Диск</span>
-              <span class="pill-tag" data-i18n="tag_bat">Батарея</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="info-card">
-          <div class="ribbon" aria-hidden="true">
-            <i class="ribbon-star">&#9733;</i>
-            <span data-i18n="ribbon_free">БЕСПЛАТНО</span>
-            <i class="ribbon-star">&#9733;</i>
-          </div>
-          <div class="card-body">
-            <p data-i18n="d_p1"><strong>Приборная панель</strong> - компактный нативный виджет мониторинга для рабочего стола macOS 13 и выше.</p>
-            <p data-i18n="d_p2">Показывает часы, Wi-Fi, Bluetooth, AirDrop, режим «Не беспокоить», загрузку и температуру процессора, вентилятор, память, сеть, диск, энергопотребление и батарею.</p>
-            <p data-i18n="d_p3">3 темы оформления (синяя, белая, чёрная), 3 языка интерфейса, плавная прозрачность и память позиции на нескольких мониторах.</p>
-          </div>
-
-          <div class="downloads-title" data-i18n="downloads">Скачать</div>
-          <ul class="dl-list">
-            <li>
-              <div class="dl-row disabled">
-                <span class="dl-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/>
-                  </svg>
-                </span>
-                <span class="dl-meta">
-                  <div class="dl-ver" data-i18n="d_soon">Версия 1.0 - Скоро</div>
-                  <div class="dl-sub" data-i18n="h_v1_sub">macOS 13+ - Apple Silicon, Intel до 26 Tahoe</div>
-                </span>
-              </div>
-            </li>
-          </ul>
-
-          <div class="card-note" data-i18n="d_note">
-            Релиз готовится к публикации на GitHub.
-          </div>
-        </aside>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section id="panel-contact" class="panel">
       <div class="center-card">
@@ -686,12 +564,11 @@
 
   <script>
     const EMAIL = "infiniti.enterprise@outlook.com";
-    const TABS = ["harmony", "dashboard", "contact", "donate"];
+    const TABS = ["harmony", "contact", "donate"];
     const I18N = {
       ru: {
         doc_title: "SubZeroMac - Нативные приложения для macOS",
         tab_harmony: "Гармония",
-        tab_dashboard: "Приборная панель",
         tab_contact: "Контакты",
         tab_donate: "Поддержка",
         ribbon_free: "БЕСПЛАТНО",
@@ -704,19 +581,6 @@
         gh_page: "Страница на GitHub",
         gh_page_sub: "Описание, скриншоты и SHA-256",
         gatekeeper: "Первый запуск: попытайтесь открыть программу, закройте окно («Готово»), затем зайдите в Системные настройки → Конфиденциальность и безопасность → Всё равно открыть (на macOS 13-14 также работает правый клик → «Открыть»).",
-        d_ph: "Лёгкий системный виджет на рабочий стол macOS в единой сетке.",
-        tag_cpu: "Процессор",
-        tag_temp: "Температура",
-        tag_fan: "Вентилятор",
-        tag_ram: "Память",
-        tag_net: "Сеть",
-        tag_disk: "Диск",
-        tag_bat: "Батарея",
-        d_p1: "<strong>Приборная панель</strong> - компактный нативный виджет мониторинга для рабочего стола macOS 13 и выше.",
-        d_p2: "Показывает часы, Wi-Fi, Bluetooth, AirDrop, режим «Не беспокоить», загрузку и температуру процессора, вентилятор, память, сеть, диск, энергопотребление и батарею.",
-        d_p3: "3 темы оформления (синяя, белая, чёрная), 3 языка интерфейса, плавная прозрачность и память позиции на нескольких мониторах.",
-        d_soon: "Версия 1.0 - Скоро",
-        d_note: "Релиз готовится к публикации на GitHub.",
         c_text: "Независимая разработка лёгких нативных приложений для macOS. По вопросам, предложениям и сообщениям об ошибках пишите на почту или в GitHub Issues.",
         c_issues: "Сообщить об ошибке",
         don_title: "Поддержать разработку",
@@ -727,7 +591,6 @@
       uk: {
         doc_title: "SubZeroMac - Нативні додатки для macOS",
         tab_harmony: "Гармонія",
-        tab_dashboard: "Приладова панель",
         tab_contact: "Контакти",
         tab_donate: "Підтримка",
         ribbon_free: "БЕЗКОШТОВНО",
@@ -740,19 +603,6 @@
         gh_page: "Сторінка на GitHub",
         gh_page_sub: "Опис, скріншоти та SHA-256",
         gatekeeper: "Перший запуск: спробуйте відкрити програму, закрийте вікно («Готово»), потім зайдіть у Системні параметри → Конфіденційність і безпека → Все одно відкрити (на macOS 13-14 також працює правий клік → «Відкрити»).",
-        d_ph: "Легкий системний віджет на робочий стіл macOS в єдиній сітці.",
-        tag_cpu: "Процесор",
-        tag_temp: "Температура",
-        tag_fan: "Вентилятор",
-        tag_ram: "Памʼять",
-        tag_net: "Мережа",
-        tag_disk: "Диск",
-        tag_bat: "Батарея",
-        d_p1: "<strong>Приладова панель</strong> - компактний нативний віджет моніторингу для робочого столу macOS 13 і вище.",
-        d_p2: "Показує годинник, Wi-Fi, Bluetooth, AirDrop, режим «Не турбувати», завантаження й температуру процесора, вентилятор, памʼять, мережу, диск, енергоспоживання та батарею.",
-        d_p3: "3 теми оформлення (синя, біла, чорна), 3 мови інтерфейсу, плавна прозорість і памʼять позиції на кількох моніторах.",
-        d_soon: "Версія 1.0 - Незабаром",
-        d_note: "Реліз готується до публікації на GitHub.",
         c_text: "Незалежна розробка легких нативних додатків для macOS. З питань, пропозицій і повідомлень про помилки пишіть на пошту або в GitHub Issues.",
         c_issues: "Повідомити про помилку",
         don_title: "Підтримати розробку",
@@ -763,7 +613,6 @@
       en: {
         doc_title: "SubZeroMac - Native macOS Apps",
         tab_harmony: "Harmony",
-        tab_dashboard: "Dashboard",
         tab_contact: "Contact",
         tab_donate: "Donate",
         ribbon_free: "FREE",
@@ -776,19 +625,6 @@
         gh_page: "GitHub Repository",
         gh_page_sub: "Details, screenshots & SHA-256",
         gatekeeper: "First launch: try opening the app, click Done, then go to System Settings → Privacy & Security → Open Anyway (on macOS 13-14, right-click → Open also works).",
-        d_ph: "Lightweight native desktop system monitor widget for macOS.",
-        tag_cpu: "CPU",
-        tag_temp: "Temperature",
-        tag_fan: "Fan RPM",
-        tag_ram: "Memory",
-        tag_net: "Network",
-        tag_disk: "Disk",
-        tag_bat: "Battery",
-        d_p1: "<strong>Dashboard</strong> is a compact native system monitor widget for the macOS 13+ desktop.",
-        d_p2: "Displays live clock, Wi-Fi, Bluetooth, AirDrop, Do Not Disturb, CPU load and temperature, fan RPM, memory, network, disk, energy impact, and battery.",
-        d_p3: "3 themes (Blue, White, Black), 3 live languages, smooth opacity control, and per-display position memory.",
-        d_soon: "Version 1.0 - Coming soon",
-        d_note: "Release is being prepared for GitHub.",
         c_text: "Independent developer of fast native apps for macOS. For feedback, suggestions, or bug reports, send an email or open an issue on GitHub.",
         c_issues: "Report an Issue",
         don_title: "Support Development",
