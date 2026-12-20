@@ -406,16 +406,32 @@
     .text-link { font-size: 13px; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
     .text-link:hover { text-decoration: underline; }
 
-    .paypal-word {
-      display: inline-block;
+    .paypal-head {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       margin-bottom: 10px;
-      font-size: 26px;
+    }
+
+    .paypal-word,
+    .paypal-dollar {
       font-weight: 800;
-      letter-spacing: -0.025em;
+      line-height: 1;
       background: linear-gradient(180deg, #003087 0%, #0070ba 55%, #19a2e6 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      user-select: none;
+    }
+
+    .paypal-word {
+      font-size: 26px;
+      letter-spacing: -0.025em;
+    }
+
+    .paypal-dollar {
+      font-size: 23px;
     }
 
     .donate-note { font-size: 12px; color: var(--muted); margin-top: 14px; margin-bottom: 0; }
@@ -547,7 +563,11 @@
     <!-- DONATE -->
     <section id="panel-donate" class="panel">
       <div class="center-card">
-        <div class="paypal-word">PayPal</div>
+        <div class="paypal-head">
+          <span class="paypal-dollar" aria-hidden="true">$</span>
+          <span class="paypal-word">PayPal</span>
+          <span class="paypal-dollar" aria-hidden="true">$</span>
+        </div>
         <h2 data-i18n="don_title">Поддержать разработку</h2>
         <p data-i18n="don_text">Все приложения SubZeroMac бесплатны и без рекламы. Если программы приносят вам пользу, вы можете поддержать развитие новых релизов через PayPal.</p>
 
@@ -564,7 +584,7 @@
   </main>
 
   <footer>
-    &copy; 2026 <a href="https://github.com/SubZeroMac-Pro" target="_blank" rel="noopener noreferrer">SubZeroMac</a>. All rights reserved.
+    &copy; 2026 <a href="https://github.com/SubZeroMac-Pro" target="_blank" rel="noopener noreferrer">SubZeroMac</a>. <span data-i18n="rights">Все права защищены.</span>
   </footer>
 
   <script>
@@ -591,7 +611,8 @@
         don_title: "Поддержать разработку",
         don_text: "Все приложения SubZeroMac бесплатны и без рекламы. Если программы приносят вам пользу, вы можете поддержать развитие новых релизов через PayPal.",
         don_note: "Нажмите на адрес, чтобы скопировать его в буфер обмена.",
-        copied: "Скопировано в буфер!"
+        copied: "Скопировано в буфер!",
+        rights: "Все права защищены."
       },
       uk: {
         doc_title: "SubZeroMac - Нативні додатки для macOS",
@@ -613,7 +634,8 @@
         don_title: "Підтримати розробку",
         don_text: "Усі додатки SubZeroMac безкоштовні й без реклами. Якщо програми приносять вам користь, ви можете підтримати нові релізи через PayPal.",
         don_note: "Натисніть на адресу, щоб скопіювати її в буфер обміну.",
-        copied: "Скопійовано в буфер!"
+        copied: "Скопійовано в буфер!",
+        rights: "Усі права захищено."
       },
       en: {
         doc_title: "SubZeroMac - Native macOS Apps",
@@ -635,7 +657,8 @@
         don_title: "Support Development",
         don_text: "All SubZeroMac apps are free and ad-free. If they make your Mac life better, you can support future releases via PayPal.",
         don_note: "Click the email address above to copy it to your clipboard.",
-        copied: "Copied to clipboard!"
+        copied: "Copied to clipboard!",
+        rights: "All rights reserved."
       }
     };
 
