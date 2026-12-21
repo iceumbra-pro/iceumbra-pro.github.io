@@ -270,7 +270,7 @@ html
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .search-toggle-btn svg { width: 16px; height: 16px; display: block; }
@@ -280,9 +280,12 @@ html
     /* Expandable Site Search Bar */
     .search-bar-wrap {
       display: none;
-      max-width: 680px;
-      margin: 18px auto 0;
+      width: 100%;
+      max-width: 620px;
+      margin: 18px auto -12px;
       padding: 0 20px;
+      position: relative;
+      z-index: 20;
     }
 
     .search-bar-wrap.is-open { display: block; animation: fadeIn 0.18s ease; }
@@ -292,52 +295,97 @@ html
       display: flex;
       align-items: center;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
-      padding: 0 12px;
-      height: 44px;
-      gap: 9px;
+      border: 1px solid #d4d8de;
+      border-radius: 11px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 10px 24px rgba(15, 23, 42, 0.06);
+      padding: 0 10px 0 15px;
+      height: 46px;
+      gap: 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .search-bar-box:focus-within {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(39, 129, 223, 0.14), 0 6px 22px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 0 0 3.5px rgba(39, 129, 223, 0.14), 0 10px 24px rgba(15, 23, 42, 0.07);
     }
 
-    .search-bar-box svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    .search-bar-box > svg {
+      width: 16px;
+      height: 16px;
+      color: #7c8490;
+      flex-shrink: 0;
+      transition: color 0.16s ease;
+    }
+
+    .search-bar-box:focus-within > svg {
+      color: var(--accent);
+    }
 
     .search-input {
       flex: 1;
+      width: 100%;
       border: none;
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
+      font-weight: 450;
       outline: none;
       min-width: 0;
+    }
+
+    .search-input::placeholder {
+      color: #8b929e;
+    }
+
+    .search-kbd {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #858d99;
+      background: #f4f5f7;
+      border: 1px solid #e1e4e8;
+      border-radius: 5px;
+      padding: 2px 6px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      user-select: none;
     }
 
     .search-clear {
       appearance: none;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: #808792;
       cursor: pointer;
-      font-size: 18px;
-      line-height: 1;
-      padding: 4px;
-      border-radius: 5px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
     }
-    .search-clear:hover { background: #efefef; color: var(--text); }
+
+    .search-clear svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .search-clear:hover { background: #f0f2f5; color: #1f2023; }
 
     .search-results {
       margin-top: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.11);
       overflow: hidden;
+      max-height: 360px;
+      overflow-y: auto;
     }
 
     .search-res-item {
@@ -347,7 +395,7 @@ html
       gap: 12px;
       width: 100%;
       text-align: left;
-      padding: 11px 14px;
+      padding: 12px 15px;
       border: none;
       background: transparent;
       cursor: pointer;
@@ -358,19 +406,19 @@ html
     .search-res-item + .search-res-item { border-top: 1px solid var(--border-soft); }
     .search-res-item:hover { background: var(--accent-soft); }
     .sr-title { font-size: 13.5px; font-weight: 600; color: #1f2023; }
-    .sr-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .sr-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
     .sr-badge {
       font-size: 11px;
       font-weight: 600;
       color: var(--accent-dark);
       background: var(--accent-soft);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .search-empty {
-      padding: 14px 16px;
+      padding: 15px 16px;
       text-align: center;
       font-size: 13px;
       color: var(--muted);
@@ -1422,6 +1470,8 @@ html
       .top-inner { padding: 20px 16px 14px; }
       .wordmark { font-size: 30px; }
       main { padding: 24px 16px 44px; }
+      .search-bar-wrap { padding: 0 16px; margin: 14px auto -8px; }
+      .search-kbd { display: none; }
       .doc-card { padding: 26px 20px; }
       .doc-card h1 { font-size: 22px; }
       .app-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -1485,7 +1535,7 @@ html
         <span data-i18n="tab_donate">Поддержать проект финансово</span>
       </button>
 
-      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="toggleSearchBar()" aria-label="Поиск" title="Поиск">
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap" title="Поиск">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
@@ -1501,8 +1551,14 @@ html
         <circle cx="11" cy="11" r="7"/>
         <path d="m20 20-3.5-3.5"/>
       </svg>
-      <input id="site-search-input" class="search-input" type="text" placeholder="Поиск по сайту: Гармония, FLAC, первый запуск, PayPal..." data-i18n-ph="search_ph" oninput="renderSearchResults()">
-      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Закрыть">&times;</button>
+      <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Поиск" aria-label="Поиск" data-i18n-ph="search_ph" oninput="renderSearchResults()">
+      <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
     </div>
     <div id="search-results" class="search-results" style="display:none;"></div>
   </div>
@@ -2009,7 +2065,7 @@ html
         tab_apps: "Программы",
         tab_donate: "Поддержать проект финансово",
         search_label: "Поиск",
-        search_ph: "Поиск по сайту: Гармония, FLAC, первый запуск, PayPal...",
+        search_ph: "Поиск",
         search_empty: "Ничего не найдено. Попробуйте другой запрос.",
         hero_eyebrow: "Независимая студия ПО для macOS",
         hero_title: "Инженерный подход и чистый нативный код",
@@ -2160,7 +2216,7 @@ html
         tab_apps: "Програми",
         tab_donate: "Підтримати проєкт фінансово",
         search_label: "Пошук",
-        search_ph: "Пошук по сайту: Гармонія, FLAC, перший запуск, PayPal...",
+        search_ph: "Пошук",
         search_empty: "Нічого не знайдено. Спробуйте інший запит.",
         hero_eyebrow: "Незалежна студія ПЗ для macOS",
         hero_title: "Інженерний підхід і чистий нативний код",
@@ -2310,7 +2366,7 @@ html
         tab_apps: "Apps",
         tab_donate: "Support Financially",
         search_label: "Search",
-        search_ph: "Search site: Harmony, FLAC, first launch, PayPal...",
+        search_ph: "Search",
         search_empty: "No results found. Try a different query.",
         hero_eyebrow: "Independent macOS Software Studio",
         hero_title: "Engineering craft and pure native code",
@@ -2520,6 +2576,8 @@ html
       });
       const st = document.getElementById("search-toggle-btn");
       if (st) { st.setAttribute("aria-label", I18N[lang].search_label); st.setAttribute("title", I18N[lang].search_label); }
+      const si = document.getElementById("site-search-input");
+      if (si) si.setAttribute("aria-label", I18N[lang].search_label);
       const sc = document.getElementById("search-clear-btn");
       if (sc) sc.setAttribute("aria-label", I18N[lang].fb_close);
       const fab = document.getElementById("support-fab");
@@ -2564,6 +2622,7 @@ html
       const open = !wrap.classList.contains("is-open");
       wrap.classList.toggle("is-open", open);
       btn.classList.toggle("active", open);
+      btn.setAttribute("aria-expanded", String(open));
       if (open && inp) {
         setTimeout(() => inp.focus(), 60);
         renderSearchResults();
@@ -2578,7 +2637,10 @@ html
       if (inp) inp.value = "";
       if (res) { res.innerHTML = ""; res.style.display = "none"; }
       if (wrap) wrap.classList.remove("is-open");
-      if (btn) btn.classList.remove("active");
+      if (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-expanded", "false");
+      }
     }
 
     function renderSearchResults() {
@@ -2609,6 +2671,16 @@ html
       }
       box.style.display = "block";
     }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("search-bar-wrap");
+      const btn = document.getElementById("search-toggle-btn");
+      const inp = document.getElementById("site-search-input");
+      if (!wrap || !btn || !wrap.classList.contains("is-open")) return;
+      if (!wrap.contains(e.target) && !btn.contains(e.target) && (!inp || !inp.value.trim())) {
+        clearAndCloseSearch();
+      }
+    });
 
     function copyEmail(btn) {
       const done = () => {
