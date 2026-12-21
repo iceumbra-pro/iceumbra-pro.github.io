@@ -1,10 +1,11 @@
+html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IceUmbra - Нативные приложения для macOS</title>
-  <meta name="description" content="IceUmbra - более 15 лет разработки ПО, open-source проектов и лёгких нативных приложений для macOS 13 Ventura и выше (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).">
+  <meta name="description" content="IceUmbra - более 15 лет опыта в создании и тестировании ПО, open-source проектов и лёгких нативных приложений для macOS 13 Ventura и выше (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).">
   <meta name="keywords" content="IceUmbra, macOS приложения, нативные программы Mac, Swift, SwiftUI, AppKit, Universal Binary, аудиоплеер Гармония, Harmony macOS, бесплатный софт macOS, open-source">
   <meta name="author" content="IceUmbra">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -18,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/">
   <meta property="og:site_name" content="IceUmbra">
   <meta property="og:title" content="IceUmbra - Нативные приложения для macOS">
-  <meta property="og:description" content="Более 15 лет разработки ПО, open-source и быстрых нативных утилит для macOS 13+ без Electron, рекламы и трекеров.">
+  <meta property="og:description" content="Более 15 лет опыта в создании и тестировании ПО, open-source и быстрых нативных утилит для macOS 13+ без Electron, рекламы и трекеров.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iceumbra-pro.github.io/">
   <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
@@ -28,7 +29,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="IceUmbra - Нативные приложения для macOS">
-  <meta name="twitter:description" content="Более 15 лет разработки ПО, open-source и лёгких нативных приложений для macOS 13+ (Universal Binary).">
+  <meta name="twitter:description" content="Более 15 лет опыта в создании и тестировании ПО, open-source и лёгких нативных приложений для macOS 13+ (Universal Binary).">
   <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" href="IceUmbraLogo.png">
@@ -42,19 +43,19 @@
         "name": "IceUmbra",
         "url": "https://iceumbra-pro.github.io/",
         "inLanguage": ["ru", "uk", "en"],
-        "description": "Официальный сайт IceUmbra: нативные приложения для macOS 13 Ventura и выше."
+        "description": "Официальный сайт проекта IceUmbra: бесплатные нативные приложения для macOS 13 Ventura и выше."
       },
       {
         "@type": "Person",
         "name": "IceUmbra",
         "url": "https://iceumbra-pro.github.io/",
         "email": "mailto:infiniti.enterprise@outlook.com",
-        "knowsAbout": ["Swift", "SwiftUI", "AppKit", "macOS", "Open Source", "Native Software Engineering"],
+        "knowsAbout": ["Swift", "SwiftUI", "AppKit", "macOS", "Linux", "Open Source", "Native Software Engineering"],
         "sameAs": [
           "https://github.com/iceumbra-pro",
           "https://www.youtube.com/@iceumbra-pro"
         ],
-        "description": "Независимый разработчик программного обеспечения: более 15 лет опыта в open-source и разработке лёгких нативных приложений для macOS."
+        "description": "Независимый проект IceUmbra: более 15 лет опыта в создании, тестировании и развитии программного обеспечения, open-source и нативных приложений для macOS."
       },
       {
         "@type": "SoftwareApplication",
@@ -109,8 +110,6 @@
       --accent-soft: #eef5fc;
       --green: #1f9d5f;
       --slate: #334155;
-      --ribbon-top: #d1383e;
-      --ribbon-bot: #a41d23;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.04);
     }
 
@@ -756,7 +755,7 @@
       }
     }
 
-    /* Classic Right Info Card + Soft Shadow Swallowtail Ribbon */
+    /* Classic Right Info Card + Floating 3D Swallowtail Ribbon */
     .info-card {
       position: relative;
       background: var(--surface);
@@ -766,24 +765,57 @@
       overflow: visible;
     }
 
-    .ribbon {
+    /* Outer wrapper holds drop-shadow so clip-path NEVER cuts the shadow! */
+    .ribbon-wrap {
       position: absolute;
-      top: -6px;
+      top: -8px;
       right: 14px;
       width: 44px;
-      padding: 12px 0 22px;
-      background: linear-gradient(180deg, var(--ribbon-top) 0%, var(--ribbon-bot) 100%);
+      z-index: 4;
+      pointer-events: none;
+      filter:
+        drop-shadow(0 0 2px rgba(0, 0, 0, 0.24))
+        drop-shadow(0 3px 5px rgba(0, 0, 0, 0.34))
+        drop-shadow(0 7px 11px rgba(0, 0, 0, 0.16));
+    }
+
+    /* Subtle folded ribbon ears wrapping over the top border */
+    .ribbon-wrap::before,
+    .ribbon-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 6px;
+      height: 8px;
+      z-index: -1;
+    }
+
+    .ribbon-wrap::before {
+      left: -5px;
+      background: linear-gradient(135deg, transparent 48%, #5b0c10 52%);
+    }
+
+    .ribbon-wrap::after {
+      right: -5px;
+      background: linear-gradient(225deg, transparent 48%, #5b0c10 52%);
+    }
+
+    .ribbon {
+      position: relative;
+      width: 44px;
+      padding: 14px 0 23px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 10%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.24) 100%),
+        linear-gradient(90deg, #8c1419 0%, #c6282e 18%, #dc3e44 50%, #c6282e 82%, #8c1419 100%);
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.34);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%);
-      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.20)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.24)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.10));
       user-select: none;
-      z-index: 2;
     }
 
     .ribbon::before {
@@ -793,8 +825,8 @@
       bottom: 4px;
       left: 4px;
       right: 4px;
-      border-left: 1px dashed rgba(68, 8, 12, 0.44);
-      border-right: 1px dashed rgba(68, 8, 12, 0.44);
+      border-left: 1px dashed rgba(60, 6, 10, 0.50);
+      border-right: 1px dashed rgba(60, 6, 10, 0.50);
       pointer-events: none;
     }
 
@@ -802,7 +834,7 @@
       font-style: normal;
       font-size: 9px;
       line-height: 1;
-      color: rgba(74, 8, 12, 0.80);
+      color: rgba(68, 6, 10, 0.85);
     }
 
     .ribbon span {
@@ -814,7 +846,7 @@
       line-height: 1;
       text-transform: uppercase;
       white-space: nowrap;
-      text-shadow: 0 -1px 0 rgba(68, 8, 12, 0.32);
+      text-shadow: 0 -1px 0 rgba(62, 6, 10, 0.36);
     }
 
     .card-body {
@@ -994,7 +1026,134 @@
     .paypal-dollar { font-size: 23px; }
     .donate-note { font-size: 12px; color: var(--muted); margin-top: 14px; margin-bottom: 0; }
 
-    /* Floating Support Button (Bottom-Right) - Larger Clear Specialist Icon */
+    /* ====== DOC / INFO PAGES (ABOUT & PRIVACY) ====== */
+    .doc-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1964b8 0%, #3c94ee 60%, #1f9d5f 100%);
+    }
+
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #d1e4f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .doc-card h1 {
+      font-size: 26px;
+      font-weight: 750;
+      color: #1c1f24;
+      letter-spacing: -0.018em;
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+
+    .doc-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .doc-lead {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #343840;
+      margin-bottom: 24px;
+    }
+
+    .doc-section {
+      margin-bottom: 22px;
+    }
+
+    .doc-section:last-child { margin-bottom: 0; }
+
+    .doc-section h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1f2023;
+      margin-bottom: 8px;
+    }
+
+    .doc-section p {
+      font-size: 13.6px;
+      line-height: 1.64;
+      color: #3d4148;
+      margin-bottom: 9px;
+    }
+
+    .doc-section p:last-child { margin-bottom: 0; }
+
+    .doc-section ul {
+      margin: 8px 0 10px 20px;
+      color: #3d4148;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .doc-section li { margin-bottom: 5px; }
+
+    .doc-callout {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #f6faff 0%, #f1f8f4 100%);
+      border: 1px solid #d5e4f3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .doc-callout h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1f2023;
+    }
+
+    .doc-callout p {
+      font-size: 13.2px;
+      line-height: 1.58;
+      color: #414852;
+      margin: 0;
+    }
+
+    .doc-callout-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Floating Support Button (Bottom-Right) */
     .support-fab {
       position: fixed;
       right: 24px;
@@ -1213,16 +1372,42 @@
     .sp-status.success { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
     .sp-status.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 
+    /* Footer */
     footer {
       border-top: 1px solid var(--border-soft);
       padding: 20px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11.8px;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
     }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
     footer a { color: #44474e; text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
+
+    .footer-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      padding: 0;
+    }
+    .footer-link:hover { color: var(--accent-dark); text-decoration: underline; }
+    .footer-sep { color: #c4c8cf; user-select: none; }
 
     @media (max-width: 880px) {
       .hero-card { grid-template-columns: 1fr; padding: 28px 22px; text-align: center; }
@@ -1237,6 +1422,8 @@
       .top-inner { padding: 20px 16px 14px; }
       .wordmark { font-size: 30px; }
       main { padding: 24px 16px 44px; }
+      .doc-card { padding: 26px 20px; }
+      .doc-card h1 { font-size: 22px; }
       .app-grid { grid-template-columns: 1fr; gap: 16px; }
       .tab-btn { padding: 8px 11px 9px; font-size: 12.6px; gap: 5px; }
       .tab-btn svg { width: 14px; height: 14px; }
@@ -1331,7 +1518,7 @@
               <span data-i18n="hero_eyebrow">Независимая студия ПО для macOS</span>
             </div>
             <h1 data-i18n="hero_title">Инженерный подход и чистый нативный код</h1>
-            <p class="hero-lead" data-i18n="hero_lead">Более 15 лет создаю программное обеспечение, open-source проекты и лёгкие нативные приложения для macOS. Никакого Electron, рекламы и лишней нагрузки - только чистый Swift, SwiftUI и AppKit.</p>
+            <p class="hero-lead" data-i18n="hero_lead">Более 15 лет опыта в создании, тестировании и развитии программного обеспечения, open-source проектов и лёгких нативных приложений для macOS. Без Electron, рекламы и лишней нагрузки - только Swift, SwiftUI и AppKit.</p>
 
             <div class="hero-chips">
               <span class="hero-chip">
@@ -1405,7 +1592,7 @@
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-num">15+</div>
-            <div class="stat-lbl" data-i18n="stat_1">лет делаю софт, open-source и приложения для macOS</div>
+            <div class="stat-lbl" data-i18n="stat_1">лет опыта в создании и тестировании ПО, open-source и macOS</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">100%</div>
@@ -1437,7 +1624,7 @@
               </svg>
             </div>
             <h2 data-i18n="ig1_t">Инженерные стандарты</h2>
-            <p data-i18n="ig1_p">Более 15 лет разработки ПО и open-source сформировали главный принцип: программа должна быть быстрой, предсказуемой и бережно относиться к ресурсам Mac.</p>
+            <p data-i18n="ig1_p">Более 15 лет разработки и тестирования ПО сформировали главный принцип: программа должна быть быстрой, предсказуемой и бережно относиться к ресурсам Mac.</p>
           </article>
 
           <article class="ig-card">
@@ -1497,8 +1684,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
             <div>
-              <div class="pillar-title" data-i18n="pil3_t">Прямая связь с автором</div>
-              <div class="pillar-desc" data-i18n="pil3_d">Реальные ответы через форму обратной связи, почту и GitHub Issues с учётом идей.</div>
+              <div class="pillar-title" data-i18n="pil3_t">Прямая обратная связь</div>
+              <div class="pillar-desc" data-i18n="pil3_d">Реальные ответы через форму на сайте, почту и GitHub Issues с учётом пожеланий.</div>
             </div>
           </div>
         </div>
@@ -1544,7 +1731,7 @@
       <div class="center-card">
         <img class="center-avatar" src="IceUmbraLogo.png" alt="IceUmbra" onerror="this.style.display='none'">
         <h2>IceUmbra</h2>
-        <p data-i18n="c_text">Независимая разработка лёгких нативных приложений для macOS. По вопросам, предложениям и сообщениям об ошибках пишите через форму обратной связи, на почту или в GitHub Issues.</p>
+        <p data-i18n="c_text">Независимый проект по разработке лёгких нативных приложений для macOS. По вопросам, предложениям и сообщениям об ошибках используйте форму обратной связи, почту или GitHub Issues.</p>
 
         <button class="copy-pill" onclick="copyEmail(this)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1580,11 +1767,14 @@
         </div>
 
         <aside class="info-card">
-          <div class="ribbon" aria-hidden="true">
-            <i class="ribbon-star">&#9733;</i>
-            <span data-i18n="ribbon_free">БЕСПЛАТНО</span>
-            <i class="ribbon-star">&#9733;</i>
+          <div class="ribbon-wrap" aria-hidden="true">
+            <div class="ribbon">
+              <i class="ribbon-star">&#9733;</i>
+              <span data-i18n="ribbon_free">БЕСПЛАТНО</span>
+              <i class="ribbon-star">&#9733;</i>
+            </div>
           </div>
+
           <div class="card-body">
             <p data-i18n="h_p1"><strong>Гармония</strong> - лёгкий нативный аудиоплеер для macOS 13 Ventura и выше без Electron и веб-движков.</p>
             <p data-i18n="h_p2">Поддерживает MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF и плейлисты M3U/M3U8. Вкладки списков, поиск, избранное и защита от дублей.</p>
@@ -1637,7 +1827,7 @@
           <span class="paypal-dollar" aria-hidden="true">$</span>
         </div>
         <h2 data-i18n="don_title">Поддержать проект финансово</h2>
-        <p data-i18n="don_text">Все приложения IceUmbra бесплатны и без рекламы. Если программы приносят вам пользу, вы можете поддержать развитие новых релизов через PayPal.</p>
+        <p data-i18n="don_text">Все приложения IceUmbra бесплатны и без рекламы. Если программы приносят пользу, развитие новых релизов можно поддержать добровольно через PayPal.</p>
 
         <button class="copy-pill" onclick="copyEmail(this)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1648,6 +1838,78 @@
 
         <p class="donate-note" data-i18n="don_note">Нажмите на адрес, чтобы скопировать его в буфер обмена.</p>
       </div>
+    </section>
+
+    <!-- ABOUT PROJECT (FOOTER PAGE) -->
+    <section id="panel-about" class="panel">
+      <article class="doc-card">
+        <div class="doc-eyebrow" data-i18n="about_eyebrow">О проекте</div>
+        <h1 data-i18n="about_title">Информация о проекте IceUmbra</h1>
+        <div class="doc-meta" data-i18n="about_meta">Независимая разработка бесплатного нативного ПО для macOS</div>
+        <p class="doc-lead" data-i18n="about_lead">IceUmbra - независимый проект, посвящённый созданию быстрых, аккуратных и полностью бесплатных нативных приложений для macOS. В основе лежат практический инженерный опыт, чистый код и уважение к пользователям и ресурсам компьютера.</p>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s1_t">Путь и опыт</h2>
+          <p data-i18n="about_s1_p">Знакомство с операционными системами и программным обеспечением началось более 25 лет назад с Windows. Затем последовал переход на Linux и экосистему macOS. Уже более 15 лет ведётся работа по созданию, тестированию и отладке программного обеспечения, open-source инициатив и нативных решений для macOS.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s2_t">Главная цель и философия</h2>
+          <p data-i18n="about_s2_p">Проект развивается на энтузиазме с простой и честной целью: сделать повседневную работу на Mac комфортнее и принести в мир macOS культуру свободных, лёгких и доступных программ, хорошо знакомую по открытому миру Linux.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s3_t">Безопасная альтернатива сомнительным сайтам</h2>
+          <p data-i18n="about_s3_p">Многие пользователи вынуждены искать нужные утилиты в сети и нередко сталкиваются со взломанными сборками на непроверенных ресурсах, подвергая риску свои файлы и систему. Цель IceUmbra - предоставить чистый, бесплатный и предсказуемый софт из официального источника GitHub с проверкой контрольной суммы SHA-256.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s4_t">Подход к разработке</h2>
+          <p data-i18n="about_s4_p">Каждое приложение проектируется исключительно на нативных технологиях Apple (Swift, SwiftUI, AppKit) в формате Universal Binary (Apple Silicon и Intel до macOS 26 Tahoe). Без Electron, рекламы, скрытой аналитики и навязанных подписок.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s5_t">Модель распространения</h2>
+          <p data-i18n="about_s5_p">Все программы IceUmbra распространяются бесплатно для личного использования (Freeware, закрытый исходный код, все права защищены).</p>
+        </div>
+
+        <div class="doc-callout">
+          <h3 data-i18n="about_c_title">Поддержать развитие проекта</h3>
+          <p data-i18n="about_c_text">IceUmbra создаётся и поддерживается на энтузиазме. Если программы оказались полезными и экономят время, выпуск новых утилит и обновлений можно добровольно поддержать через PayPal.</p>
+          <div class="doc-callout-actions">
+            <button class="copy-pill" onclick="copyEmail(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="copy-label">infiniti.enterprise@outlook.com</span>
+            </button>
+            <button class="btn-secondary" type="button" onclick="openSupportWidget()" data-i18n="c_write_btn">Написать сообщение</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PRIVACY POLICY (FOOTER PAGE) -->
+    <section id="panel-privacy" class="panel">
+      <article class="doc-card">
+        <div class="doc-eyebrow" data-i18n="priv_eyebrow">Правовая информация</div>
+        <h1 data-i18n="priv_title">Политика конфиденциальности и обработки персональных данных</h1>
+        <div class="doc-meta" data-i18n="priv_meta">Актуальная редакция для официального сайта IceUmbra (https://iceumbra-pro.github.io/) · 2026</div>
+        <div id="privacy-body" data-i18n="priv_html"></div>
+        <div class="doc-callout">
+          <h3 data-i18n="priv_c_title">Вопросы по конфиденциальности</h3>
+          <p data-i18n="priv_c_text">Запросы об уточнении, удалении данных или отзыве согласия можно направить через форму обратной связи или на электронную почту.</p>
+          <div class="doc-callout-actions">
+            <button class="btn-primary" type="button" onclick="openSupportWidget()" data-i18n="c_write_btn">Написать сообщение</button>
+            <button class="copy-pill" onclick="copyEmail(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="copy-label">infiniti.enterprise@outlook.com</span>
+            </button>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -1701,7 +1963,7 @@
         <span data-i18n="fb_online">Обратная связь активна</span>
       </div>
 
-      <p class="sp-intro" data-i18n="fb_intro">Есть вопрос по программам, нашли ошибку или хотите предложить идею? Напишите - я обязательно отвечу.</p>
+      <p class="sp-intro" data-i18n="fb_intro">Есть вопрос по программам, найдена ошибка или есть идея? Напишите через форму - ответ поступит в ближайшее время.</p>
 
       <form id="iu-feedback-form" class="sp-form">
         <input class="sp-honeypot" id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -1724,18 +1986,24 @@
   </section>
 
   <footer>
-    &copy; 2026 <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">Все права защищены.</span>
+    <div class="footer-inner">
+      <span>&copy; 2026 <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">Все права защищены.</span></span>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <button class="footer-link" type="button" onclick="switchTab('about')" data-i18n="foot_about">Информация о проекте</button>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <button class="footer-link" type="button" onclick="switchTab('privacy')" data-i18n="foot_privacy">Конфиденциальность</button>
+    </div>
   </footer>
 
   <script>
     const EMAIL = "infiniti.enterprise@outlook.com";
     const FEEDBACK_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXK7FU07biKhA6PDUYBbEriFQzHvPf9gCGML4Yl4fDDReonNh2W-vswte-ymLFQKbF/exec";
-    const TABS = ["home", "contact", "apps", "donate"];
+    const TABS = ["home", "contact", "apps", "donate", "about", "privacy"];
 
     const I18N = {
       ru: {
         doc_title: "IceUmbra - Нативные приложения для macOS",
-        meta_desc: "IceUmbra - более 15 лет разработки ПО, open-source проектов и лёгких нативных приложений для macOS 13 Ventura и выше (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).",
+        meta_desc: "IceUmbra - более 15 лет опыта в создании и тестировании ПО, open-source проектов и лёгких нативных приложений для macOS 13 Ventura и выше (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).",
         tab_home: "Главная",
         tab_contact: "Контакты",
         tab_apps: "Программы",
@@ -1745,12 +2013,12 @@
         search_empty: "Ничего не найдено. Попробуйте другой запрос.",
         hero_eyebrow: "Независимая студия ПО для macOS",
         hero_title: "Инженерный подход и чистый нативный код",
-        hero_lead: "Более 15 лет создаю программное обеспечение, open-source проекты и лёгкие нативные приложения для macOS. Никакого Electron, рекламы и лишней нагрузки - только чистый Swift, SwiftUI и AppKit.",
+        hero_lead: "Более 15 лет опыта в создании, тестировании и развитии программного обеспечения, open-source проектов и лёгких нативных приложений для macOS. Без Electron, рекламы и лишней нагрузки - только Swift, SwiftUI и AppKit.",
         chip_1: "macOS 13 Ventura и выше",
         chip_2: "Universal Binary (arm64 + x86_64)",
         chip_3: "Проверка SHA-256",
         hero_cta_apps: "Перейти к программам",
-        stat_1: "лет делаю софт, open-source и приложения для macOS",
+        stat_1: "лет опыта в создании и тестировании ПО, open-source и macOS",
         stat_2: "нативный код на Swift, SwiftUI и AppKit",
         stat_3: "архитектуры: Apple Silicon и Intel (Universal Binary)",
         stat_4: "рекламы, аналитики, трекеров и Electron",
@@ -1758,7 +2026,7 @@
         svg_q2: "Экономия памяти и батареи",
         svg_q3: "Приватность и чистота кода",
         ig1_t: "Инженерные стандарты",
-        ig1_p: "Более 15 лет разработки ПО и open-source сформировали главный принцип: программа должна быть быстрой, предсказуемой и бережно относиться к ресурсам Mac.",
+        ig1_p: "Более 15 лет разработки и тестирования ПО сформировали главный принцип: программа должна быть быстрой, предсказуемой и бережно относиться к ресурсам Mac.",
         ig2_t: "Нативная архитектура",
         ig2_p: "Программы используют встроенные системные фреймворки macOS вместо тяжёлых браузерных оболочек. Мгновенный запуск и плавная работа каждый день.",
         ig3_t: "Лёгкость - это мастерство",
@@ -1767,8 +2035,8 @@
         pil1_d: "Каждый файл релиза на GitHub публикуется с прозрачной контрольной суммой SHA-256.",
         pil2_t: "Приватность по умолчанию",
         pil2_d: "Приложения работают локально на вашем Mac без скрытой телеметрии и сбора данных.",
-        pil3_t: "Прямая связь с автором",
-        pil3_d: "Реальные ответы через форму обратной связи, почту и GitHub Issues с учётом идей.",
+        pil3_t: "Прямая обратная связь",
+        pil3_d: "Реальные ответы через форму на сайте, почту и GitHub Issues с учётом пожеланий.",
         wf_title: "Как создаются программы IceUmbra",
         wf1_t: "1. Практичная идея",
         wf1_d: "Только реальные задачи на каждый день без навязанных функций.",
@@ -1788,17 +2056,87 @@
         gh_page: "Страница на GitHub",
         gh_page_sub: "Описание, скриншоты и SHA-256",
         gatekeeper: "Первый запуск: попытайтесь открыть программу, закройте окно («Готово»), затем зайдите в Системные настройки → Конфиденциальность и безопасность → Всё равно открыть (на macOS 13-14 также работает правый клик → «Открыть»).",
-        c_text: "Независимая разработка лёгких нативных приложений для macOS. По вопросам, предложениям и сообщениям об ошибках пишите через форму обратной связи, на почту или в GitHub Issues.",
+        c_text: "Независимый проект по разработке лёгких нативных приложений для macOS. По вопросам, предложениям и сообщениям об ошибках используйте форму обратной связи, почту или GitHub Issues.",
         c_write_btn: "Написать сообщение",
         c_issues: "Сообщить об ошибке",
         don_title: "Поддержать проект финансово",
-        don_text: "Все приложения IceUmbra бесплатны и без рекламы. Если программы приносят вам пользу, вы можете поддержать развитие новых релизов через PayPal.",
+        don_text: "Все приложения IceUmbra бесплатны и без рекламы. Если программы приносят пользу, развитие новых релизов можно поддержать добровольно через PayPal.",
         don_note: "Нажмите на адрес, чтобы скопировать его в буфер обмена.",
+        about_eyebrow: "О проекте",
+        about_title: "Информация о проекте IceUmbra",
+        about_meta: "Независимая разработка бесплатного нативного ПО для macOS",
+        about_lead: "IceUmbra - независимый проект, посвящённый созданию быстрых, аккуратных и полностью бесплатных нативных приложений для macOS. В основе лежат практический инженерный опыт, чистый код и уважение к пользователям и ресурсам компьютера.",
+        about_s1_t: "Путь и опыт",
+        about_s1_p: "Знакомство с операционными системами и программным обеспечением началось более 25 лет назад с Windows. Затем последовал переход на Linux и экосистему macOS. Уже более 15 лет ведётся работа по созданию, тестированию и отладке программного обеспечения, open-source инициатив и нативных решений для macOS.",
+        about_s2_t: "Главная цель и философия",
+        about_s2_p: "Проект развивается на энтузиазме с простой и честной целью: сделать повседневную работу на Mac комфортнее и принести в мир macOS культуру свободных, лёгких и доступных программ, хорошо знакомую по открытому миру Linux.",
+        about_s3_t: "Безопасная альтернатива сомнительным сайтам",
+        about_s3_p: "Многие пользователи вынуждены искать нужные утилиты в сети и нередко сталкиваются со взломанными сборками на непроверенных ресурсах, подвергая риску свои файлы и систему. Цель IceUmbra - предоставить чистый, бесплатный и предсказуемый софт из официального источника GitHub с проверкой контрольной суммы SHA-256.",
+        about_s4_t: "Подход к разработке",
+        about_s4_p: "Каждое приложение проектируется исключительно на нативных технологиях Apple (Swift, SwiftUI, AppKit) в формате Universal Binary (Apple Silicon и Intel до macOS 26 Tahoe). Без Electron, рекламы, скрытой аналитики и навязанных подписок.",
+        about_s5_t: "Модель распространения",
+        about_s5_p: "Все программы IceUmbra распространяются бесплатно для личного использования (Freeware, закрытый исходный код, все права защищены).",
+        about_c_title: "Поддержать развитие проекта",
+        about_c_text: "IceUmbra создаётся и поддерживается на энтузиазме. Если программы оказались полезными и экономят время, выпуск новых утилит и обновлений можно добровольно поддержать через PayPal.",
+        priv_eyebrow: "Правовая информация",
+        priv_title: "Политика конфиденциальности и обработки персональных данных",
+        priv_meta: "Актуальная редакция для официального сайта IceUmbra (https://iceumbra-pro.github.io/) · 2026",
+        priv_c_title: "Вопросы по конфиденциальности",
+        priv_c_text: "Запросы об уточнении, удалении данных или отзыве согласия можно направить через форму обратной связи или на электронную почту.",
+        priv_html: `
+          <div class="doc-section">
+            <h2>1. Общие положения</h2>
+            <p>1.1. Настоящая Политика обработки персональных данных (далее - «Политика») определяет порядок сбора, хранения, обработки и защиты персональных данных пользователей официального сайта проекта IceUmbra (далее - «Оператор»), доступного в сети Интернет по адресу: https://iceumbra-pro.github.io/ (далее - «Сайт»).</p>
+            <p>1.2. Соблюдение прав и свобод человека при обработке персональных данных, включая защиту неприкосновенности частной жизни и личной тайны, является приоритетным принципом работы проекта IceUmbra.</p>
+            <p>1.3. Использование Сайта, включая просмотр страниц и добровольную отправку сообщений через форму обратной связи, означает ознакомление Пользователя с настоящей Политикой. В предусмотренных законодательством случаях обработка персональных данных осуществляется на основании согласия Пользователя или иного законного основания.</p>
+          </div>
+          <div class="doc-section">
+            <h2>2. Состав обрабатываемых данных</h2>
+            <p>2.1. Оператор обрабатывает только те персональные данные, которые Пользователь добровольно указывает при отправке сообщения через форму обратной связи:</p>
+            <ul>
+              <li>имя или псевдоним;</li>
+              <li>контактные данные для ответа: адрес электронной почты (e-mail) и/или имя пользователя в Telegram;</li>
+              <li>текст вопроса, предложения или сообщения об ошибке, а также выбранный язык интерфейса Сайта (RU, UK или EN).</li>
+            </ul>
+            <p>2.2. Сайт размещён на инфраструктуре GitHub Pages. При загрузке страниц хостинг-провайдер GitHub может автоматически обрабатывать стандартные технические журналы соединения (например, IP-адрес, тип и версию браузера, дату и время запроса) в соответствии с собственной политикой конфиденциальности GitHub.</p>
+            <p>2.3. Настольные приложения IceUmbra для macOS работают локально на компьютере Пользователя и не отправляют скрытую телеметрию, личные файлы или рекламные идентификаторы.</p>
+          </div>
+          <div class="doc-section">
+            <h2>3. Локальное хранение настроек и отсутствие рекламы</h2>
+            <p>3.1. Сайт не использует рекламные сети, рекламные трекеры и сторонние системы аналитики. На Сайте отсутствуют рекламные cookie-файлы.</p>
+            <p>3.2. Для удобства работы в локальном хранилище браузера (localStorage) сохраняется исключительно выбранный Пользователем язык интерфейса (ключ <code>iceumbra_lang</code>). Эти данные не покидают устройство Пользователя и не используются для отслеживания.</p>
+            <p>3.3. Пользователь вправе ограничить или очистить локальное хранилище и файлы cookie в настройках своего браузера в любой момент.</p>
+          </div>
+          <div class="doc-section">
+            <h2>4. Цели обработки данных</h2>
+            <ul>
+              <li>обеспечение корректной работы Сайта и предоставление доступа к информации и ссылкам на официальные релизы;</li>
+              <li>рассмотрение вопросов, предложений и сообщений об ошибках, направленных через форму обратной связи;</li>
+              <li>направление ответов Пользователям по указанным контактным данным;</li>
+              <li>улучшение качества, стабильности и удобства приложений IceUmbra.</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h2>5. Порядок хранения и защиты данных</h2>
+            <p>5.1. Передача данных между браузером Пользователя и Сайтом защищена протоколом HTTPS. Сообщения из формы обратной связи передаются по зашифрованному соединению исключительно для получения и обработки обращения.</p>
+            <p>5.2. Оператор не продаёт персональные данные Пользователей и не передаёт их третьим лицам, за исключением случаев, технически необходимых для доставки сообщения (инфраструктура обработки формы) или прямо предусмотренных действующим законодательством.</p>
+            <p>5.3. Данные обращений хранятся только в течение срока, необходимого для ответа и решения вопроса, если иной срок не установлен законодательством.</p>
+          </div>
+          <div class="doc-section">
+            <h2>6. Изменение, отзыв согласия и удаление данных</h2>
+            <p>6.1. Пользователь вправе запросить уточнение, удаление ранее отправленных данных или отозвать согласие на их обработку, направив сообщение через форму обратной связи или на электронную почту <strong>infiniti.enterprise@outlook.com</strong> с пометкой «Отзыв согласия на обработку персональных данных» или «Актуализация персональных данных».</p>
+            <p>6.2. Такие обращения рассматриваются в разумные сроки в соответствии с требованиями действующего законодательства.</p>
+          </div>
+          <div class="doc-section">
+            <h2>7. Контакты и обратная связь</h2>
+            <p>7.1. По любым вопросам, связанным с настоящей Политикой конфиденциальности и обработкой персональных данных, можно обратиться через форму обратной связи на Сайте или по адресу электронной почты: <strong>infiniti.enterprise@outlook.com</strong>.</p>
+          </div>
+        `,
         fb_title: "Обратная связь",
         fb_sub: "Поддержка IceUmbra",
         fb_close: "Закрыть",
         fb_online: "Обратная связь активна",
-        fb_intro: "Есть вопрос по программам, нашли ошибку или хотите предложить идею? Напишите - я обязательно отвечу.",
+        fb_intro: "Есть вопрос по программам, найдена ошибка или есть идея? Напишите через форму - ответ поступит в ближайшее время.",
         fb_name_lbl: "Ваше имя:",
         fb_name_ph: "Например: Александр",
         fb_contact_lbl: "E-mail или Telegram:",
@@ -1807,14 +2145,16 @@
         fb_msg_ph: "Опишите подробно ваш вопрос...",
         fb_send: "Отправить сообщение",
         fb_sending: "Отправка...",
-        fb_ok: "Сообщение отправлено! Я свяжуся с вами в ближайшее время.",
+        fb_ok: "Сообщение отправлено! Ответ поступит в ближайшее время.",
         fb_err: "Ошибка отправки. Попробуйте ещё раз или напишите на почту.",
         rights: "Все права защищены.",
+        foot_about: "Информация о проекте",
+        foot_privacy: "Конфиденциальность",
         copied: "Скопировано в буфер!"
       },
       uk: {
         doc_title: "IceUmbra - Нативні додатки для macOS",
-        meta_desc: "IceUmbra - понад 15 років розробки ПЗ, open-source проєктів і легких нативних додатків для macOS 13 Ventura і вище (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).",
+        meta_desc: "IceUmbra - понад 15 років досвіду у створенні й тестуванні ПЗ, open-source проєктів і легких нативних додатків для macOS 13 Ventura і вище (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).",
         tab_home: "Головна",
         tab_contact: "Контакти",
         tab_apps: "Програми",
@@ -1824,12 +2164,12 @@
         search_empty: "Нічого не знайдено. Спробуйте інший запит.",
         hero_eyebrow: "Незалежна студія ПЗ для macOS",
         hero_title: "Інженерний підхід і чистий нативний код",
-        hero_lead: "Понад 15 років створюю програмне забезпечення, open-source проєкти й легкі нативні додатки для macOS. Ніякого Electron, реклами й зайвого навантаження - лише чистий Swift, SwiftUI та AppKit.",
+        hero_lead: "Понад 15 років досвіду у створенні, тестуванні та розвитку програмного забезпечення, open-source проєктів і легких нативних додатків для macOS. Без Electron, реклами й зайвого навантаження - лише Swift, SwiftUI та AppKit.",
         chip_1: "macOS 13 Ventura і вище",
         chip_2: "Universal Binary (arm64 + x86_64)",
         chip_3: "Перевірка SHA-256",
         hero_cta_apps: "Перейти до програм",
-        stat_1: "років роблю софт, open-source і додатки для macOS",
+        stat_1: "років досвіду у створенні й тестуванні ПЗ, open-source і macOS",
         stat_2: "нативний код на Swift, SwiftUI та AppKit",
         stat_3: "архітектури: Apple Silicon та Intel (Universal Binary)",
         stat_4: "реклами, аналітики, трекерів і Electron",
@@ -1837,7 +2177,7 @@
         svg_q2: "Економія пам'яті та батареї",
         svg_q3: "Приватність і чистота коду",
         ig1_t: "Інженерні стандарти",
-        ig1_p: "Понад 15 років розробки ПЗ та open-source сформували головний принцип: програма має бути швидкою, передбачуваною й дбайливо ставитися до ресурсів Mac.",
+        ig1_p: "Понад 15 років розробки й тестування ПЗ сформували головний принцип: програма має бути швидкою, передбачуваною й дбайливо ставитися до ресурсів Mac.",
         ig2_t: "Нативна архітектура",
         ig2_p: "Програми використовують вбудовані системні фреймворки macOS замість важких браузерних оболонок. Миттєвий запуск і плавна робота щодня.",
         ig3_t: "Легкість - це майстерність",
@@ -1846,8 +2186,8 @@
         pil1_d: "Кожен файл релізу на GitHub публікується з прозорою контрольною сумою SHA-256.",
         pil2_t: "Приватність за замовчуванням",
         pil2_d: "Додатки працюють локально на вашому Mac без прихованої телеметрії та збору даних.",
-        pil3_t: "Прямий зв'язок з автором",
-        pil3_d: "Реальні відповіді через форму зворотного зв'язку, пошту та GitHub Issues з урахуванням ідей.",
+        pil3_t: "Прямий зворотний зв'язок",
+        pil3_d: "Реальні відповіді через форму на сайті, пошту та GitHub Issues з урахуванням побажань.",
         wf_title: "Як створюються програми IceUmbra",
         wf1_t: "1. Практична ідея",
         wf1_d: "Лише реальні завдання на кожен день без нав'язаних функцій.",
@@ -1867,17 +2207,86 @@
         gh_page: "Сторінка на GitHub",
         gh_page_sub: "Опис, скріншоти та SHA-256",
         gatekeeper: "Перший запуск: спробуйте відкрити програму, закрийте вікно («Готово»), потім зайдіть у Системні параметри → Конфіденційність і безпека → Все одно відкрити (на macOS 13-14 також працює правий клік → «Відкрити»).",
-        c_text: "Незалежна розробка легких нативних додатків для macOS. З питань, пропозицій і повідомлень про помилки пишіть через форму зворотного зв'язку, на пошту або в GitHub Issues.",
+        c_text: "Незалежний проєкт із розробки легких нативних додатків для macOS. З питань, пропозицій і повідомлень про помилки використовуйте форму зворотного зв'язку, пошту або GitHub Issues.",
         c_write_btn: "Написати повідомлення",
         c_issues: "Повідомити про помилку",
         don_title: "Підтримати проєкт фінансово",
-        don_text: "Усі додатки IceUmbra безкоштовні й без реклами. Якщо програми приносять вам користь, ви можете підтримати нові релізи через PayPal.",
+        don_text: "Усі додатки IceUmbra безкоштовні й без реклами. Якщо програми приносять користь, розвиток нових релізів можна підтримати добровільно через PayPal.",
         don_note: "Натисніть на адресу, щоб скопіювати її в буфер обміну.",
+        about_eyebrow: "Про проєкт",
+        about_title: "Інформація про проєкт IceUmbra",
+        about_meta: "Незалежна розробка безкоштовного нативного ПЗ для macOS",
+        about_lead: "IceUmbra - незалежний проєкт, присвячений створенню швидких, охайних і повністю безкоштовних нативних додатків для macOS. В основі лежать практичний інженерний досвід, чистий код і повага до користувачів та ресурсів комп'ютера.",
+        about_s1_t: "Шлях і досвід",
+        about_s1_p: "Знайомство з операційними системами та програмним забезпеченням почалося понад 25 років тому з Windows. Потім відбувся перехід на Linux та екосистему macOS. Уже понад 15 років ведеться робота зі створення, тестування й налагодження програмного забезпечення, open-source ініціатив і нативних рішень для macOS.",
+        about_s2_t: "Головна мета й філософія",
+        about_s2_p: "Проєкт розвивається на ентузіазмі з простою та чесною метою: зробити щоденну роботу на Mac комфортнішою і принести у світ macOS культуру вільних, легких і доступних програм, добре знайому за відкритим світом Linux.",
+        about_s3_t: "Безпечна альтернатива сумнівним сайтам",
+        about_s3_p: "Багато користувачів змушені шукати потрібні утиліти в мережі й нерідко натрапляють на зламані збірки на неперевірених ресурсах, наражаючи на ризик свої файли та систему. Мета IceUmbra - надати чистий, безкоштовний і передбачуваний софт з офіційного джерела GitHub із перевіркою контрольної суми SHA-256.",
+        about_s4_t: "Підхід до розробки",
+        about_s4_p: "Кожен додаток проєктується виключно на нативних технологіях Apple (Swift, SwiftUI, AppKit) у форматі Universal Binary (Apple Silicon та Intel до macOS 26 Tahoe). Без Electron, реклами, прихованої аналітики та нав'язаних підписок.",
+        about_s5_t: "Модель поширення",
+        about_s5_p: "Усі програми IceUmbra поширюються безкоштовно для особистого використання (Freeware, закритий вихідний код, усі права захищено).",
+        about_c_title: "Підтримати розвиток проєкту",
+        about_c_text: "IceUmbra створюється та підтримується на ентузіазмі. Якщо програми виявилися корисними й економлять час, випуск нових утиліт і оновлень можна добровільно підтримати через PayPal.",
+        priv_eyebrow: "Правова інформація",
+        priv_title: "Політика конфіденційності та обробки персональних даних",
+        priv_meta: "Актуальна редакція для офіційного сайту IceUmbra (https://iceumbra-pro.github.io/) · 2026",
+        priv_c_title: "Питання щодо конфіденційності",
+        priv_c_text: "Запити про уточнення, видалення даних або відкликання згоди можна надіслати через форму зворотного зв'язку або на електронну пошту.",
+        priv_html: `
+          <div class="doc-section">
+            <h2>1. Загальні положення</h2>
+            <p>1.1. Ця Політика обробки персональних даних (далі - «Політика») визначає порядок збору, зберігання, обробки та захисту персональних даних користувачів офіційного сайту проєкту IceUmbra (далі - «Оператор»), доступного в мережі Інтернет за адресою: https://iceumbra-pro.github.io/ (далі - «Сайт»).</p>
+            <p>1.2. Дотримання прав і свобод людини під час обробки персональних даних, включно із захистом недоторканності приватного життя, є пріоритетним принципом роботи проєкту IceUmbra.</p>
+            <p>1.3. Використання Сайту, включно з переглядом сторінок і добровільним надсиланням повідомлень через форму зворотного зв'язку, означає ознайомлення Користувача з цією Політикою.</p>
+          </div>
+          <div class="doc-section">
+            <h2>2. Склад даних, що обробляються</h2>
+            <p>2.1. Оператор обробляє лише ті дані, які Користувач добровільно вказує у формі зворотного зв'язку:</p>
+            <ul>
+              <li>ім'я або псевдонім;</li>
+              <li>контактні дані для відповіді: адреса електронної пошти (e-mail) та/або ім'я користувача в Telegram;</li>
+              <li>текст запитання, пропозиції або повідомлення про помилку, а також обрану мову інтерфейсу (RU, UK або EN).</li>
+            </ul>
+            <p>2.2. Сайт розміщено на інфраструктурі GitHub Pages. Під час завантаження сторінок провайдер GitHub може автоматично обробляти стандартні технічні журнали з'єднання відповідно до власної політики конфіденційності GitHub.</p>
+            <p>2.3. Десктопні додатки IceUmbra для macOS працюють локально на комп'ютері Користувача й не надсилають приховану телеметрію, особисті файли чи рекламні ідентифікатори.</p>
+          </div>
+          <div class="doc-section">
+            <h2>3. Локальне зберігання налаштувань і відсутність реклами</h2>
+            <p>3.1. Сайт не використовує рекламні мережі, рекламні трекери та сторонні системи аналітики.</p>
+            <p>3.2. У локальному сховищі браузера (localStorage) зберігається виключно обрана Користувачем мова інтерфейсу (ключ <code>iceumbra_lang</code>). Ці дані не передаються на сервер і не використовуються для відстеження.</p>
+            <p>3.3. Користувач може обмежити або очистити локальне сховище й файли cookie в налаштуваннях браузера у будь-який момент.</p>
+          </div>
+          <div class="doc-section">
+            <h2>4. Цілі обробки даних</h2>
+            <ul>
+              <li>забезпечення коректної роботи Сайту та доступу до офіційних релізів;</li>
+              <li>розгляд запитань, пропозицій і повідомлень про помилки;</li>
+              <li>надсилання відповідей Користувачам за вказаними контактами;</li>
+              <li>покращення якості, стабільності та зручності додатків IceUmbra.</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h2>5. Порядок зберігання та захисту даних</h2>
+            <p>5.1. Передача даних захищена протоколом HTTPS. Повідомлення з форми зворотного зв'язку передаються зашифрованим каналом виключно для опрацювання звернення.</p>
+            <p>5.2. Оператор не продає персональні дані та не передає їх третім особам, крім випадків, технічно необхідних для доставки повідомлення або передбачених законодавством.</p>
+            <p>5.3. Дані звернень зберігаються лише протягом строку, необхідного для відповіді та вирішення питання.</p>
+          </div>
+          <div class="doc-section">
+            <h2>6. Зміна, відкликання згоди та видалення даних</h2>
+            <p>6.1. Користувач має право запросити уточнення, видалення даних або відкликати згоду на їх обробку, надіславши повідомлення через форму зворотного зв'язку або на <strong>infiniti.enterprise@outlook.com</strong> з відповідною позначкою.</p>
+          </div>
+          <div class="doc-section">
+            <h2>7. Контакти та зворотний зв'язок</h2>
+            <p>7.1. З усіх питань щодо цієї Політики можна звернутися через форму зворотного зв'язку на Сайті або за адресою: <strong>infiniti.enterprise@outlook.com</strong>.</p>
+          </div>
+        `,
         fb_title: "Зворотний зв'язок",
         fb_sub: "Підтримка IceUmbra",
         fb_close: "Закрити",
         fb_online: "Зворотний зв'язок активний",
-        fb_intro: "Є питання щодо програм, знайшли помилку чи хочете запропонувати ідею? Напишіть - я обов'язково відповім.",
+        fb_intro: "Є питання щодо програм, знайдено помилку чи є ідея? Напишіть через форму - відповідь надійде найближчим часом.",
         fb_name_lbl: "Ваше ім'я:",
         fb_name_ph: "Наприклад: Олександр",
         fb_contact_lbl: "E-mail або Telegram:",
@@ -1886,14 +2295,16 @@
         fb_msg_ph: "Опишіть детально ваше питання...",
         fb_send: "Надіслати повідомлення",
         fb_sending: "Надсилання...",
-        fb_ok: "Повідомлення надіслано! Я зв'яжуся з вами найближчим часом.",
+        fb_ok: "Повідомлення надіслано! Відповідь надійде найближчим часом.",
         fb_err: "Помилка надсилання. Спробуйте ще раз або напишіть на пошту.",
         rights: "Усі права захищено.",
+        foot_about: "Інформація про проєкт",
+        foot_privacy: "Конфіденційність",
         copied: "Скопійовано в буфер!"
       },
       en: {
         doc_title: "IceUmbra - Native macOS Apps",
-        meta_desc: "IceUmbra - over 15 years of building software, open-source projects, and fast native apps for macOS 13 Ventura and later (Universal Binary: Apple Silicon, Intel up to macOS 26 Tahoe).",
+        meta_desc: "IceUmbra - over 15 years of experience creating and testing software, open-source projects, and fast native apps for macOS 13 Ventura and later (Universal Binary: Apple Silicon, Intel up to macOS 26 Tahoe).",
         tab_home: "Home",
         tab_contact: "Contact",
         tab_apps: "Apps",
@@ -1903,12 +2314,12 @@
         search_empty: "No results found. Try a different query.",
         hero_eyebrow: "Independent macOS Software Studio",
         hero_title: "Engineering craft and pure native code",
-        hero_lead: "Over 15 years building software, open-source projects, and lightweight native apps for macOS. No Electron, no ads, and no bloat - just pure Swift, SwiftUI, and AppKit.",
+        hero_lead: "Over 15 years of experience creating, testing, and refining software, open-source projects, and lightweight native apps for macOS. No Electron, no ads, and no bloat - just Swift, SwiftUI, and AppKit.",
         chip_1: "macOS 13 Ventura and later",
         chip_2: "Universal Binary (arm64 + x86_64)",
         chip_3: "SHA-256 Verified",
         hero_cta_apps: "Browse Apps",
-        stat_1: "years building software, open-source & macOS apps",
+        stat_1: "years creating & testing software, open-source & macOS",
         stat_2: "native Swift, SwiftUI, and AppKit code",
         stat_3: "architectures: Apple Silicon & Intel (Universal Binary)",
         stat_4: "ads, analytics, trackers, or Electron bloat",
@@ -1916,7 +2327,7 @@
         svg_q2: "Memory & battery efficiency",
         svg_q3: "Privacy & code clarity",
         ig1_t: "Engineering Standards",
-        ig1_p: "More than 15 years in software and open-source shaped one core principle: every app should be fast, predictable, and respectful of your Mac resources.",
+        ig1_p: "Over 15 years of building and testing software shaped one core principle: every app should be fast, predictable, and respectful of your Mac resources.",
         ig2_t: "Native Architecture",
         ig2_p: "Apps rely on built-in macOS frameworks instead of heavy browser runtimes. Instant launch and smooth performance every single day.",
         ig3_t: "Lightweight by Design",
@@ -1925,8 +2336,8 @@
         pil1_d: "Every release binary on GitHub includes a transparent SHA-256 checksum.",
         pil2_t: "Private by Default",
         pil2_d: "Apps run locally on your Mac with zero hidden telemetry or data collection.",
-        pil3_t: "Direct Author Support",
-        pil3_d: "Real replies via the feedback form, email, and GitHub Issues, guided by user ideas.",
+        pil3_t: "Direct Feedback",
+        pil3_d: "Real replies via the site form, email, and GitHub Issues, guided by user needs.",
         wf_title: "How IceUmbra Apps Are Built",
         wf1_t: "1. Practical Idea",
         wf1_d: "Focused everyday tools without bloated, unnecessary features.",
@@ -1946,17 +2357,86 @@
         gh_page: "GitHub Repository",
         gh_page_sub: "Details, screenshots & SHA-256",
         gatekeeper: "First launch: try opening the app, click Done, then go to System Settings → Privacy & Security → Open Anyway (on macOS 13-14, right-click → Open also works).",
-        c_text: "Independent developer of fast native apps for macOS. For feedback, suggestions, or bug reports, use the feedback form, send an email, or open an issue on GitHub.",
+        c_text: "Independent project focused on fast native apps for macOS. For questions, suggestions, or bug reports, use the feedback form, email, or GitHub Issues.",
         c_write_btn: "Send a Message",
         c_issues: "Report an Issue",
         don_title: "Support Financially",
-        don_text: "All IceUmbra apps are free and ad-free. If they make your Mac life better, you can support future releases via PayPal.",
+        don_text: "All IceUmbra apps are free and ad-free. If they make your Mac life easier, future releases can be supported voluntarily via PayPal.",
         don_note: "Click the email address above to copy it to your clipboard.",
+        about_eyebrow: "About",
+        about_title: "About the IceUmbra Project",
+        about_meta: "Independent development of free native macOS software",
+        about_lead: "IceUmbra is an independent project dedicated to crafting fast, clean, and completely free native apps for macOS. It is grounded in practical engineering experience, lean code, and respect for users and system resources.",
+        about_s1_t: "Background & Experience",
+        about_s1_p: "Hands-on work with operating systems and software began more than 25 years ago with Windows, followed by a transition to Linux and macOS. For over 15 years, effort has focused on creating, testing, and refining software, open-source initiatives, and native macOS tools.",
+        about_s2_t: "Mission & Philosophy",
+        about_s2_p: "Driven by genuine enthusiasm, the project aims to make everyday life on Mac simpler and more enjoyable by bringing the spirit of free, lightweight, accessible software familiar from the Linux world into macOS.",
+        about_s3_t: "A Safe Alternative to Shady Websites",
+        about_s3_p: "Too many users end up searching the web and risking their Macs with cracked or tampered downloads from untrusted sites. IceUmbra exists to offer clean, genuinely free software directly from official GitHub releases with SHA-256 verification.",
+        about_s4_t: "Engineering Approach",
+        about_s4_p: "Every application is built strictly with native Apple technologies (Swift, SwiftUI, AppKit) as a Universal Binary (Apple Silicon and Intel up to macOS 26 Tahoe) - with zero Electron, zero ads, zero hidden analytics, and no subscriptions.",
+        about_s5_t: "Distribution Model",
+        about_s5_p: "All IceUmbra applications are freeware for personal use (closed source, all rights reserved).",
+        about_c_title: "Support Ongoing Development",
+        about_c_text: "IceUmbra is maintained purely on enthusiasm. If these apps save you time and feel helpful, new releases and updates can be supported voluntarily via PayPal.",
+        priv_eyebrow: "Legal",
+        priv_title: "Privacy Policy & Personal Data Processing",
+        priv_meta: "Current edition for the official IceUmbra website (https://iceumbra-pro.github.io/) · 2026",
+        priv_c_title: "Privacy Questions",
+        priv_c_text: "Requests to clarify, delete, or withdraw consent for submitted contact data can be sent via the feedback form or email.",
+        priv_html: `
+          <div class="doc-section">
+            <h2>1. General Provisions</h2>
+            <p>1.1. This Privacy Policy describes how personal data is collected, stored, processed, and protected on the official IceUmbra website available at https://iceumbra-pro.github.io/ (the "Site").</p>
+            <p>1.2. Respecting user privacy and personal data rights is a core principle of the IceUmbra project.</p>
+            <p>1.3. Using the Site, including browsing pages and voluntarily sending a message via the feedback form, means you have reviewed this Policy.</p>
+          </div>
+          <div class="doc-section">
+            <h2>2. Data We Process</h2>
+            <p>2.1. Only the information voluntarily submitted through the feedback form is processed:</p>
+            <ul>
+              <li>name or nickname;</li>
+              <li>contact details for replying: email address and/or Telegram username;</li>
+              <li>message text and selected interface language (RU, UK, or EN).</li>
+            </ul>
+            <p>2.2. The Site is hosted on GitHub Pages. When loading pages, GitHub may process standard technical connection logs under GitHub's own privacy policy.</p>
+            <p>2.3. IceUmbra desktop apps for macOS run locally on your Mac and do not transmit hidden telemetry, personal files, or advertising identifiers.</p>
+          </div>
+          <div class="doc-section">
+            <h2>3. Local Storage & No Advertising</h2>
+            <p>3.1. The Site does not use ad networks, advertising cookies, trackers, or third-party analytics platforms.</p>
+            <p>3.2. Browser local storage (localStorage) stores only your chosen interface language (key <code>iceumbra_lang</code>). This value stays on your device and is not used for tracking.</p>
+            <p>3.3. You may restrict or clear local storage and cookies in your browser settings at any time.</p>
+          </div>
+          <div class="doc-section">
+            <h2>4. Purpose of Processing</h2>
+            <ul>
+              <li>operating the Site and providing links to official releases;</li>
+              <li>reviewing questions, suggestions, and bug reports submitted through the feedback form;</li>
+              <li>replying to inquiries using the contact details provided;</li>
+              <li>improving the quality, stability, and usability of IceUmbra apps.</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h2>5. Storage & Security</h2>
+            <p>5.1. All communication between your browser and the Site is encrypted over HTTPS. Feedback submissions are transmitted securely solely to receive and answer your message.</p>
+            <p>5.2. Personal data is never sold or shared with third parties except as technically required to deliver the message or required by law.</p>
+            <p>5.3. Inquiries are retained only as long as needed to respond and resolve the issue.</p>
+          </div>
+          <div class="doc-section">
+            <h2>6. Updates, Withdrawal & Deletion</h2>
+            <p>6.1. You may request correction or deletion of submitted contact information, or withdraw consent, by sending a note via the feedback form or emailing <strong>infiniti.enterprise@outlook.com</strong>.</p>
+          </div>
+          <div class="doc-section">
+            <h2>7. Contact</h2>
+            <p>7.1. For any privacy-related questions, use the feedback form on the Site or email: <strong>infiniti.enterprise@outlook.com</strong>.</p>
+          </div>
+        `,
         fb_title: "Feedback & Support",
         fb_sub: "IceUmbra Support",
         fb_close: "Close",
         fb_online: "Support is online",
-        fb_intro: "Have a question about an app, found a bug, or want to suggest an idea? Send a note and I will reply.",
+        fb_intro: "Have a question about an app, found a bug, or want to suggest an idea? Send a note and a reply will follow shortly.",
         fb_name_lbl: "Your name:",
         fb_name_ph: "e.g. Alex",
         fb_contact_lbl: "Email or Telegram:",
@@ -1965,37 +2445,45 @@
         fb_msg_ph: "Describe your question in detail...",
         fb_send: "Send Message",
         fb_sending: "Sending...",
-        fb_ok: "Message sent! I will get back to you shortly.",
+        fb_ok: "Message sent! A reply will follow shortly.",
         fb_err: "Failed to send. Please try again or send an email.",
         rights: "All rights reserved.",
+        foot_about: "About the Project",
+        foot_privacy: "Privacy Policy",
         copied: "Copied to clipboard!"
       }
     };
 
     const SEARCH_INDEX = {
       ru: [
-        { tab: "home", title: "О проекте IceUmbra и опыте", desc: "Более 15 лет разработки ПО, open-source и нативных приложений для macOS.", kw: "iceumbra главная опыт open-source swift swiftui appkit electron вес" },
+        { tab: "home", title: "Главная - IceUmbra", desc: "Более 15 лет опыта в создании и тестировании ПО, open-source и macOS.", kw: "iceumbra главная опыт open-source swift swiftui appkit electron вес" },
         { tab: "contact", title: "Контакты и обратная связь", desc: "Почта infiniti.enterprise@outlook.com, YouTube, GitHub Issues и форма.", kw: "контакты почта email youtube github issues написать сообщение поддержка ошибка" },
         { tab: "apps", title: "Гармония (Harmony) - аудиоплеер", desc: "MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF, M3U8. 10 FFT-анализаторов, 3 темы.", kw: "гармония harmony плеер музыка аудио mp3 flac alac wav m3u8 fft анализатор темы скачать dmg" },
         { tab: "apps", title: "Первый запуск (Gatekeeper)", desc: "Системные настройки - Конфиденциальность и безопасность - Всё равно открыть.", kw: "первый запуск gatekeeper не открывается разработчик ошибка безопасность" },
         { tab: "apps", title: "GitHub и SHA-256", desc: "Официальные релизы Harmony 1.0, скриншоты и проверка контрольной суммы.", kw: "github sha-256 релиз версия 1.0 universal binary intel tahoe ventura" },
-        { tab: "donate", title: "Поддержать проект финансово (PayPal)", desc: "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.", kw: "поддержать финансово донат paypal спасибо помощь" }
+        { tab: "donate", title: "Поддержать проект финансово (PayPal)", desc: "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.", kw: "поддержать финансово донат paypal спасибо помощь" },
+        { tab: "about", title: "Информация о проекте IceUmbra", desc: "История с Windows (25+ лет), Linux и macOS (15+ лет), философия бесплатного софта.", kw: "информация о проекте история windows linux macos энтузиазм бесплатные программы альтернатива" },
+        { tab: "privacy", title: "Политика конфиденциальности", desc: "Обработка данных формы обратной связи, отсутствие рекламы и телеметрии.", kw: "конфиденциальность политика персональные данные cookie localstorage защита" }
       ],
       uk: [
-        { tab: "home", title: "Про проєкт IceUmbra та досвід", desc: "Понад 15 років розробки ПЗ, open-source та нативних додатків для macOS.", kw: "iceumbra головна досвід open-source swift swiftui appkit electron вага" },
+        { tab: "home", title: "Головна - IceUmbra", desc: "Понад 15 років досвіду у створенні й тестуванні ПЗ, open-source та macOS.", kw: "iceumbra головна досвід open-source swift swiftui appkit electron вага" },
         { tab: "contact", title: "Контакти та зворотний зв'язок", desc: "Пошта infiniti.enterprise@outlook.com, YouTube, GitHub Issues та форма.", kw: "контакти пошта email youtube github issues написати повідомлення підтримка помилка" },
         { tab: "apps", title: "Гармонія (Harmony) - аудіоплеєр", desc: "MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF, M3U8. 10 FFT-аналізаторів, 3 теми.", kw: "гармонія harmony плеєр музика аудіо mp3 flac alac wav m3u8 fft аналізатор теми завантажити dmg" },
         { tab: "apps", title: "Перший запуск (Gatekeeper)", desc: "Системні параметри - Конфіденційність і безпека - Все одно відкрити.", kw: "перший запуск gatekeeper не відкривається розробник помилка безпека" },
         { tab: "apps", title: "GitHub та SHA-256", desc: "Офіційні релізи Harmony 1.0, скріншоти та перевірка контрольної суми.", kw: "github sha-256 реліз версія 1.0 universal binary intel tahoe ventura" },
-        { tab: "donate", title: "Підтримати проєкт фінансово (PayPal)", desc: "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.", kw: "підтримати фінансово донат paypal дякую допомога" }
+        { tab: "donate", title: "Підтримати проєкт фінансово (PayPal)", desc: "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.", kw: "підтримати фінансово донат paypal дякую допомога" },
+        { tab: "about", title: "Інформація про проєкт IceUmbra", desc: "Історія з Windows (25+ років), Linux і macOS (15+ років), філософія безкоштовного ПЗ.", kw: "інформація про проєкт історія windows linux macos ентузіазм безкоштовні програми альтернатива" },
+        { tab: "privacy", title: "Політика конфіденційності", desc: "Обробка даних форми зворотного зв'язку, відсутність реклами й телеметрії.", kw: "конфіденційність політика персональні дані cookie localstorage захист" }
       ],
       en: [
-        { tab: "home", title: "About IceUmbra & Experience", desc: "Over 15 years building software, open-source, and native macOS apps.", kw: "iceumbra home experience open-source swift swiftui appkit electron weight" },
+        { tab: "home", title: "Home - IceUmbra", desc: "Over 15 years creating & testing software, open-source & native macOS apps.", kw: "iceumbra home experience open-source swift swiftui appkit electron weight" },
         { tab: "contact", title: "Contact & Feedback", desc: "Email infiniti.enterprise@outlook.com, YouTube, GitHub Issues, and form.", kw: "contact email youtube github issues message support bug feedback" },
         { tab: "apps", title: "Harmony - Native Audio Player", desc: "MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF, M3U8. 10 FFT visualizers, 3 themes.", kw: "harmony audio music player mp3 flac alac wav m3u8 fft visualizer themes download dmg" },
         { tab: "apps", title: "First Launch (Gatekeeper)", desc: "System Settings - Privacy & Security - Open Anyway.", kw: "first launch gatekeeper cannot open developer warning security" },
         { tab: "apps", title: "GitHub & SHA-256", desc: "Official Harmony 1.0 releases, screenshots, and checksum verification.", kw: "github sha-256 release version 1.0 universal binary intel tahoe ventura" },
-        { tab: "donate", title: "Support Financially (PayPal)", desc: "One-click copy for PayPal address infiniti.enterprise@outlook.com.", kw: "donate support financially paypal help thanks" }
+        { tab: "donate", title: "Support Financially (PayPal)", desc: "One-click copy for PayPal address infiniti.enterprise@outlook.com.", kw: "donate support financially paypal help thanks" },
+        { tab: "about", title: "About the IceUmbra Project", desc: "25+ years since Windows, Linux & macOS (15+ years), free software philosophy.", kw: "about project history windows linux macos enthusiasm free software alternative" },
+        { tab: "privacy", title: "Privacy Policy", desc: "Feedback form handling, no advertising, no trackers or hidden telemetry.", kw: "privacy policy personal data cookie localstorage protection" }
       ]
     };
 
@@ -2063,6 +2551,9 @@
           }
         } catch (_) {}
       }
+      if (tab === "about" || tab === "privacy") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function toggleSearchBar() {
@@ -2102,7 +2593,9 @@
         home: I18N[currentLang].tab_home,
         contact: I18N[currentLang].tab_contact,
         apps: I18N[currentLang].tab_apps,
-        donate: I18N[currentLang].tab_donate
+        donate: I18N[currentLang].tab_donate,
+        about: I18N[currentLang].foot_about,
+        privacy: I18N[currentLang].foot_privacy
       };
       if (!hits.length) {
         box.innerHTML = '<div class="search-empty">' + I18N[currentLang].search_empty + '</div>';
