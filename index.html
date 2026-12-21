@@ -11,16 +11,16 @@
   <meta name="googlebot" content="index, follow">
   <meta name="yandex" content="index, follow">
   <meta name="theme-color" content="#2781df">
-  <link rel="canonical" href="https://iceumbra-pro.github.io/">
-  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io/">
-  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io/">
-  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io/">
-  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/">
+  <link rel="canonical" href="https://iceumbra-pro.github.io">
+  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io">
+  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io">
+  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io">
+  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io">
   <meta property="og:site_name" content="IceUmbra">
   <meta property="og:title" content="IceUmbra - Нативные приложения для macOS">
   <meta property="og:description" content="Более 15 лет опыта в создании и тестировании ПО, open-source и быстрых нативных утилит для macOS 13+ без Electron, рекламы и трекеров.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://iceumbra-pro.github.io/">
+  <meta property="og:url" content="https://iceumbra-pro.github.io">
   <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
   <meta property="og:image:alt" content="IceUmbra - нативные приложения для macOS">
   <meta property="og:locale" content="ru_RU">
@@ -40,14 +40,14 @@
       {
         "@type": "WebSite",
         "name": "IceUmbra",
-        "url": "https://iceumbra-pro.github.io/",
+        "url": "https://iceumbra-pro.github.io",
         "inLanguage": ["ru", "uk", "en"],
         "description": "Официальный сайт проекта IceUmbra: бесплатные нативные приложения для macOS 13 Ventura и выше."
       },
       {
         "@type": "Person",
         "name": "IceUmbra",
-        "url": "https://iceumbra-pro.github.io/",
+        "url": "https://iceumbra-pro.github.io",
         "email": "mailto:infiniti.enterprise@outlook.com",
         "knowsAbout": ["Swift", "SwiftUI", "AppKit", "macOS", "Linux", "Open Source", "Native Software Engineering"],
         "sameAs": [
@@ -63,7 +63,7 @@
         "applicationCategory": "MultimediaApplication",
         "softwareVersion": "1.0",
         "isAccessibleForFree": true,
-        "url": "https://iceumbra-pro.github.io/#apps",
+        "url": "https://iceumbra-pro.github.io#apps",
         "downloadUrl": "https://github.com/iceumbra-pro/Harmony/releases/download/v1.0/Harmony-1.0.dmg",
         "author": { "@type": "Person", "name": "IceUmbra" },
         "offers": {
@@ -468,8 +468,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #1964b8 0%, #3c94ee 55%, #1f9d5f 100%);
-      opacity: 0.9;
+      background: var(--accent);
     }
 
     .hero-eyebrow {
@@ -826,27 +825,6 @@
         drop-shadow(0 7px 11px rgba(0, 0, 0, 0.16));
     }
 
-    /* Subtle folded ribbon ears wrapping over the top border */
-    .ribbon-wrap::before,
-    .ribbon-wrap::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 6px;
-      height: 8px;
-      z-index: -1;
-    }
-
-    .ribbon-wrap::before {
-      left: -5px;
-      background: linear-gradient(135deg, transparent 48%, #5b0c10 52%);
-    }
-
-    .ribbon-wrap::after {
-      right: -5px;
-      background: linear-gradient(225deg, transparent 48%, #5b0c10 52%);
-    }
-
     .ribbon {
       position: relative;
       width: 44px;
@@ -1093,7 +1071,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #1964b8 0%, #3c94ee 60%, #1f9d5f 100%);
+      background: var(--accent);
     }
 
     .doc-eyebrow {
@@ -1905,7 +1883,7 @@
 
         <div class="doc-section">
           <h2 data-i18n="about_s1_t">Путь и опыт</h2>
-          <p data-i18n="about_s1_p">Знакомство с операционными системами и программным обеспечением началось более 25 лет назад с Windows. Затем последовал переход на Linux и экосистему macOS. Уже более 15 лет ведётся работа по созданию, тестированию и отладке программного обеспечения, open-source инициатив и нативных решений для macOS.</p>
+          <p data-i18n="about_s1_p">Как разработчик и создатель проекта IceUmbra, я начал свой путь с операционных систем и программного обеспечения более 25 лет назад - с Windows. Затем перешёл на Linux и экосистему macOS. Уже более 15 лет я занимаюсь созданием, тестированием и отладкой программного обеспечения, open-source проектов и нативных решений для macOS.</p>
         </div>
 
         <div class="doc-section">
@@ -1949,7 +1927,7 @@
       <article class="doc-card">
         <div class="doc-eyebrow" data-i18n="priv_eyebrow">Правовая информация</div>
         <h1 data-i18n="priv_title">Политика конфиденциальности и обработки персональных данных</h1>
-        <div class="doc-meta" data-i18n="priv_meta">Актуальная редакция для официального сайта IceUmbra (https://iceumbra-pro.github.io/) · 2026</div>
+        <div class="doc-meta" data-i18n="priv_meta">Актуальная редакция для официального сайта IceUmbra (https://iceumbra-pro.github.io) · 2026</div>
         <div id="privacy-body" data-i18n="priv_html"></div>
         <div class="doc-callout">
           <h3 data-i18n="priv_c_title">Вопросы по конфиденциальности</h3>
@@ -2044,9 +2022,9 @@
     <div class="footer-inner">
       <span>&copy; 2026 <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">Все права защищены.</span></span>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <button class="footer-link" type="button" onclick="switchTab('about')" data-i18n="foot_about">Информация о проекте</button>
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
       <button class="footer-link" type="button" onclick="switchTab('privacy')" data-i18n="foot_privacy">Конфиденциальность</button>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <button class="footer-link" type="button" onclick="switchTab('about')" data-i18n="foot_about">Информация о проекте</button>
     </div>
   </footer>
 
@@ -2122,7 +2100,7 @@
         about_meta: "Независимая разработка бесплатного нативного ПО для macOS",
         about_lead: "IceUmbra - независимый проект, посвящённый созданию быстрых, аккуратных и полностью бесплатных нативных приложений для macOS. В основе лежат практический инженерный опыт, чистый код и уважение к пользователям и ресурсам компьютера.",
         about_s1_t: "Путь и опыт",
-        about_s1_p: "Знакомство с операционными системами и программным обеспечением началось более 25 лет назад с Windows. Затем последовал переход на Linux и экосистему macOS. Уже более 15 лет ведётся работа по созданию, тестированию и отладке программного обеспечения, open-source инициатив и нативных решений для macOS.",
+        about_s1_p: "Как разработчик и создатель проекта IceUmbra, я начал свой путь с операционных систем и программного обеспечения более 25 лет назад - с Windows. Затем перешёл на Linux и экосистему macOS. Уже более 15 лет я занимаюсь созданием, тестированием и отладкой программного обеспечения, open-source проектов и нативных решений для macOS.",
         about_s2_t: "Главная цель и философия",
         about_s2_p: "Проект развивается на энтузиазме с простой и честной целью: сделать повседневную работу на Mac комфортнее и принести в мир macOS культуру свободных, лёгких и доступных программ, хорошо знакомую по открытому миру Linux.",
         about_s3_t: "Безопасная альтернатива сомнительным сайтам",
@@ -2135,13 +2113,13 @@
         about_c_text: "IceUmbra создаётся и поддерживается на энтузиазме. Если программы оказались полезными и экономят время, выпуск новых утилит и обновлений можно добровольно поддержать через PayPal.",
         priv_eyebrow: "Правовая информация",
         priv_title: "Политика конфиденциальности и обработки персональных данных",
-        priv_meta: "Актуальная редакция для официального сайта IceUmbra (https://iceumbra-pro.github.io/) · 2026",
+        priv_meta: "Актуальная редакция для официального сайта IceUmbra (https://iceumbra-pro.github.io) · 2026",
         priv_c_title: "Вопросы по конфиденциальности",
         priv_c_text: "Запросы об уточнении, удалении данных или отзыве согласия можно направить через форму обратной связи или на электронную почту.",
         priv_html: `
           <div class="doc-section">
             <h2>1. Общие положения</h2>
-            <p>1.1. Настоящая Политика обработки персональных данных (далее - «Политика») определяет порядок сбора, хранения, обработки и защиты персональных данных пользователей официального сайта проекта IceUmbra (далее - «Оператор»), доступного в сети Интернет по адресу: https://iceumbra-pro.github.io/ (далее - «Сайт»).</p>
+            <p>1.1. Настоящая Политика обработки персональных данных (далее - «Политика») определяет порядок сбора, хранения, обработки и защиты персональных данных пользователей официального сайта проекта IceUmbra (далее - «Оператор»), доступного в сети Интернет по адресу: https://iceumbra-pro.github.io (далее - «Сайт»).</p>
             <p>1.2. Соблюдение прав и свобод человека при обработке персональных данных, включая защиту неприкосновенности частной жизни и личной тайны, является приоритетным принципом работы проекта IceUmbra.</p>
             <p>1.3. Использование Сайта, включая просмотр страниц и добровольную отправку сообщений через форму обратной связи, означает ознакомление Пользователя с настоящей Политикой. В предусмотренных законодательством случаях обработка персональных данных осуществляется на основании согласия Пользователя или иного законного основания.</p>
           </div>
@@ -2273,7 +2251,7 @@
         about_meta: "Незалежна розробка безкоштовного нативного ПЗ для macOS",
         about_lead: "IceUmbra - незалежний проєкт, присвячений створенню швидких, охайних і повністю безкоштовних нативних додатків для macOS. В основі лежать практичний інженерний досвід, чистий код і повага до користувачів та ресурсів комп'ютера.",
         about_s1_t: "Шлях і досвід",
-        about_s1_p: "Знайомство з операційними системами та програмним забезпеченням почалося понад 25 років тому з Windows. Потім відбувся перехід на Linux та екосистему macOS. Уже понад 15 років ведеться робота зі створення, тестування й налагодження програмного забезпечення, open-source ініціатив і нативних рішень для macOS.",
+        about_s1_p: "Як розробник і творець проєкту IceUmbra, я розпочав свій шлях з операційних систем і програмного забезпечення понад 25 років тому - з Windows. Потім перейшов на Linux та екосистему macOS. Уже понад 15 років я займаюся створенням, тестуванням і налагодженням програмного забезпечення, open-source проєктів і нативних рішень для macOS.",
         about_s2_t: "Головна мета й філософія",
         about_s2_p: "Проєкт розвивається на ентузіазмі з простою та чесною метою: зробити щоденну роботу на Mac комфортнішою і принести у світ macOS культуру вільних, легких і доступних програм, добре знайому за відкритим світом Linux.",
         about_s3_t: "Безпечна альтернатива сумнівним сайтам",
@@ -2286,13 +2264,13 @@
         about_c_text: "IceUmbra створюється та підтримується на ентузіазмі. Якщо програми виявилися корисними й економлять час, випуск нових утиліт і оновлень можна добровільно підтримати через PayPal.",
         priv_eyebrow: "Правова інформація",
         priv_title: "Політика конфіденційності та обробки персональних даних",
-        priv_meta: "Актуальна редакція для офіційного сайту IceUmbra (https://iceumbra-pro.github.io/) · 2026",
+        priv_meta: "Актуальна редакція для офіційного сайту IceUmbra (https://iceumbra-pro.github.io) · 2026",
         priv_c_title: "Питання щодо конфіденційності",
         priv_c_text: "Запити про уточнення, видалення даних або відкликання згоди можна надіслати через форму зворотного зв'язку або на електронну пошту.",
         priv_html: `
           <div class="doc-section">
             <h2>1. Загальні положення</h2>
-            <p>1.1. Ця Політика обробки персональних даних (далі - «Політика») визначає порядок збору, зберігання, обробки та захисту персональних даних користувачів офіційного сайту проєкту IceUmbra (далі - «Оператор»), доступного в мережі Інтернет за адресою: https://iceumbra-pro.github.io/ (далі - «Сайт»).</p>
+            <p>1.1. Ця Політика обробки персональних даних (далі - «Політика») визначає порядок збору, зберігання, обробки та захисту персональних даних користувачів офіційного сайту проєкту IceUmbra (далі - «Оператор»), доступного в мережі Інтернет за адресою: https://iceumbra-pro.github.io (далі - «Сайт»).</p>
             <p>1.2. Дотримання прав і свобод людини під час обробки персональних даних, включно із захистом недоторканності приватного життя, є пріоритетним принципом роботи проєкту IceUmbra.</p>
             <p>1.3. Використання Сайту, включно з переглядом сторінок і добровільним надсиланням повідомлень через форму зворотного зв'язку, означає ознайомлення Користувача з цією Політикою.</p>
           </div>
@@ -2423,7 +2401,7 @@
         about_meta: "Independent development of free native macOS software",
         about_lead: "IceUmbra is an independent project dedicated to crafting fast, clean, and completely free native apps for macOS. It is grounded in practical engineering experience, lean code, and respect for users and system resources.",
         about_s1_t: "Background & Experience",
-        about_s1_p: "Hands-on work with operating systems and software began more than 25 years ago with Windows, followed by a transition to Linux and macOS. For over 15 years, effort has focused on creating, testing, and refining software, open-source initiatives, and native macOS tools.",
+        about_s1_p: "As the developer and creator of the IceUmbra project, I began my journey with operating systems and software more than 25 years ago on Windows. Later, I moved to Linux and the macOS ecosystem. For over 15 years, I have been building, testing, and refining software, open-source projects, and native solutions for macOS.",
         about_s2_t: "Mission & Philosophy",
         about_s2_p: "Driven by genuine enthusiasm, the project aims to make everyday life on Mac simpler and more enjoyable by bringing the spirit of free, lightweight, accessible software familiar from the Linux world into macOS.",
         about_s3_t: "A Safe Alternative to Shady Websites",
@@ -2436,13 +2414,13 @@
         about_c_text: "IceUmbra is maintained purely on enthusiasm. If these apps save you time and feel helpful, new releases and updates can be supported voluntarily via PayPal.",
         priv_eyebrow: "Legal",
         priv_title: "Privacy Policy & Personal Data Processing",
-        priv_meta: "Current edition for the official IceUmbra website (https://iceumbra-pro.github.io/) · 2026",
+        priv_meta: "Current edition for the official IceUmbra website (https://iceumbra-pro.github.io) · 2026",
         priv_c_title: "Privacy Questions",
         priv_c_text: "Requests to clarify, delete, or withdraw consent for submitted contact data can be sent via the feedback form or email.",
         priv_html: `
           <div class="doc-section">
             <h2>1. General Provisions</h2>
-            <p>1.1. This Privacy Policy describes how personal data is collected, stored, processed, and protected on the official IceUmbra website available at https://iceumbra-pro.github.io/ (the "Site").</p>
+            <p>1.1. This Privacy Policy describes how personal data is collected, stored, processed, and protected on the official IceUmbra website available at https://iceumbra-pro.github.io (the "Site").</p>
             <p>1.2. Respecting user privacy and personal data rights is a core principle of the IceUmbra project.</p>
             <p>1.3. Using the Site, including browsing pages and voluntarily sending a message via the feedback form, means you have reviewed this Policy.</p>
           </div>
