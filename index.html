@@ -246,9 +246,9 @@
       opacity: 0.88;
     }
 
-    .tab-btn:hover {
+    .tab-btn:not(.active):hover {
       color: #1f2023;
-      background: rgba(0, 0, 0, 0.025);
+      background: transparent;
     }
 
     .tab-btn.active {
@@ -278,7 +278,7 @@
     }
 
     .search-toggle-btn svg { width: 16px; height: 16px; display: block; }
-    .search-toggle-btn:hover { background: #f1f2f4; color: #1f2023; }
+    .search-toggle-btn:not(.active):hover { background: transparent; color: #1f2023; }
     .search-toggle-btn.active { background: var(--accent-soft); color: var(--accent-dark); border-color: #c5def7; }
 
     /* Expandable Site Search Bar */
@@ -610,15 +610,219 @@
     .ig-visual {
       background: #f8fafc;
       border: 1px solid #e6ecf2;
-      border-radius: 7px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 20px 18px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 122px;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
     }
 
-    .ig-visual svg { width: 100%; height: auto; display: block; }
+    @media (min-width: 881px) {
+      .ig-visual { height: 292px; }
+    }
+
+    .cmp-chart {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cmp-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 13px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e6ecf2;
+    }
+
+    .cmp-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .cmp-leg-item.is-other {
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .cmp-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .cmp-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #2781df;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .cmp-dot.is-green { background: #1f9d5f; }
+    .cmp-dot.is-other { background: #94a3b8; }
+
+    .cmp-groups {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cmp-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .cmp-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .cmp-vals {
+      font-size: 10.6px;
+      font-weight: 600;
+      color: #64748b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cmp-vals b {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .cmp-vals .is-sep {
+      color: #94a3b8;
+      margin: 0 3px;
+    }
+
+    @media (max-width: 420px) {
+      .cmp-label-row { flex-wrap: wrap; white-space: normal; }
+    }
+
+    .cmp-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmp-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #e6ebf2;
+      overflow: hidden;
+    }
+
+    .cmp-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .cmp-fill.is-blue { width: 100%; background: linear-gradient(90deg, #3c94ee 0%, #2781df 100%); }
+    .cmp-fill.is-green { width: 100%; background: linear-gradient(90deg, #27b870 0%, #1f9d5f 100%); }
+    .cmp-fill.is-indigo { width: 100%; background: linear-gradient(90deg, #2781df 0%, #1964b8 100%); }
+    .cmp-fill.is-other-1 { width: 56%; background: #94a3b8; }
+    .cmp-fill.is-other-2 { width: 40%; background: #94a3b8; }
+    .cmp-fill.is-other-3 { width: 48%; background: #94a3b8; }
+
+    .cmp-fill.is-size-iu { width: 8%; min-width: 14px; background: linear-gradient(90deg, #27b870 0%, #1f9d5f 100%); }
+    .cmp-fill.is-size-el { width: 92%; background: #94a3b8; }
+    .cmp-fill.is-ram-iu { width: 16%; background: linear-gradient(90deg, #27b870 0%, #1f9d5f 100%); }
+    .cmp-fill.is-ram-el { width: 86%; background: #94a3b8; }
+    .cmp-fill.is-boot-iu { width: 14%; background: linear-gradient(90deg, #27b870 0%, #1f9d5f 100%); }
+    .cmp-fill.is-boot-el { width: 78%; background: #94a3b8; }
+
+    .stack-layers {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0;
+    }
+
+    .stack-layer {
+      border-radius: 9px;
+      padding: 12px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stack-layer.is-top {
+      background: linear-gradient(180deg, #3c94ee 0%, #2781df 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(39, 129, 223, 0.22);
+    }
+
+    .stack-layer.is-mid {
+      background: #e9f2fc;
+      border: 1px solid #b6d4f7;
+      color: #1e3a8a;
+    }
+
+    .stack-layer.is-base {
+      background: #eaeff5;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+
+    .stack-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .stack-sub {
+      font-size: 10.7px;
+      font-weight: 500;
+      line-height: 1.25;
+      opacity: 0.88;
+    }
+
+    .stack-arrow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #94a3b8;
+      line-height: 1;
+    }
+
+    .stack-arrow svg {
+      width: 14px;
+      height: 10px;
+      display: block;
+    }
+
+    .ig-visual > svg { width: 100%; height: auto; display: block; }
 
     /* Trust / Quality Pillars Strip */
     .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -1633,50 +1837,131 @@
 
         <div class="infographic-grid">
           <article class="ig-card">
-            <div class="ig-visual" aria-hidden="true">
-              <svg viewBox="0 0 280 118" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="16" y="23" font-size="10.2" font-weight="600" fill="#334155" data-i18n="svg_q1">Отклик интерфейса</text>
-                <rect x="16" y="29" width="248" height="9" rx="4.5" fill="#e5e7eb"/>
-                <rect x="16" y="29" width="242" height="9" rx="4.5" fill="#2781df"/>
-                <text x="16" y="56" font-size="10.2" font-weight="600" fill="#334155" data-i18n="svg_q2">Экономия памяти и батареи</text>
-                <rect x="16" y="62" width="248" height="9" rx="4.5" fill="#e5e7eb"/>
-                <rect x="16" y="62" width="234" height="9" rx="4.5" fill="#1f9d5f"/>
-                <text x="16" y="89" font-size="10.2" font-weight="600" fill="#334155" data-i18n="svg_q3">Приватность и чистота кода</text>
-                <rect x="16" y="95" width="248" height="9" rx="4.5" fill="#e5e7eb"/>
-                <rect x="16" y="95" width="248" height="9" rx="4.5" fill="#1964b8"/>
-              </svg>
+            <div class="ig-visual">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item">
+                    <span class="cmp-dots" aria-hidden="true">
+                      <span class="cmp-dot"></span>
+                      <span class="cmp-dot is-green"></span>
+                    </span>
+                    <span>IceUmbra</span>
+                  </span>
+                  <span class="cmp-leg-item is-other">
+                    <span class="cmp-dot is-other" aria-hidden="true"></span>
+                    <span data-i18n="svg_leg_other">Другие</span>
+                  </span>
+                </div>
+                <div class="cmp-groups">
+                  <div>
+                    <div class="cmp-label" data-i18n="svg_q1">Отклик интерфейса</div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-blue"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-other-1"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label" data-i18n="svg_q2">Экономия памяти и батареи</div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-green"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-other-2"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label" data-i18n="svg_q3">Приватность и чистота кода</div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-indigo"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-other-3"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <h2 data-i18n="ig1_t">Инженерные стандарты</h2>
             <p data-i18n="ig1_p">Более 15 лет разработки и тестирования ПО сформировали главный принцип: программа должна быть быстрой, предсказуемой и бережно относиться к ресурсам Mac.</p>
           </article>
 
           <article class="ig-card">
-            <div class="ig-visual" aria-hidden="true">
-              <svg viewBox="0 0 280 118" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="14" width="240" height="25" rx="6" fill="#2781df"/>
-                <text x="140" y="30.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SwiftUI / AppKit UI</text>
-                <rect x="20" y="46.5" width="240" height="25" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
-                <text x="140" y="63" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1e3a8a">Swift · AVFoundation · Accelerate · IOKit</text>
-                <rect x="20" y="79" width="240" height="25" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
-                <text x="140" y="95.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">macOS 13+ (Apple Silicon &amp; Intel)</text>
-              </svg>
+            <div class="ig-visual">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item">
+                    <span class="cmp-dot" aria-hidden="true"></span>
+                    <span data-i18n="stack_leg">Технологии Apple</span>
+                  </span>
+                </div>
+                <div class="stack-layers">
+                  <div class="stack-layer is-top">
+                    <div class="stack-title">SwiftUI / AppKit UI</div>
+                    <div class="stack-sub" data-i18n="stack_s1">Интерфейс и окна macOS</div>
+                  </div>
+                  <div class="stack-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 14 10" fill="none"><path d="M7 1v7M4 5.5 7 8.5l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="stack-layer is-mid">
+                    <div class="stack-title" data-i18n="stack_t2">Системные фреймворки</div>
+                    <div class="stack-sub">Swift · AVFoundation · Accelerate · IOKit</div>
+                  </div>
+                  <div class="stack-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 14 10" fill="none"><path d="M7 1v7M4 5.5 7 8.5l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="stack-layer is-base">
+                    <div class="stack-title">macOS 13+ · Universal Binary</div>
+                    <div class="stack-sub" data-i18n="stack_s3">Apple Silicon · Intel до 26 Tahoe</div>
+                  </div>
+                </div>
+              </div>
             </div>
             <h2 data-i18n="ig2_t">Нативная архитектура</h2>
             <p data-i18n="ig2_p">Программы используют встроенные системные фреймворки macOS вместо тяжёлых браузерных оболочек. Мгновенный запуск и плавная работа каждый день.</p>
           </article>
 
           <article class="ig-card">
-            <div class="ig-visual" aria-hidden="true">
-              <svg viewBox="0 0 280 118" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="16" y="31" font-size="10.5" font-weight="700" fill="#15803d">IceUmbra (Native Swift)</text>
-                <rect x="16" y="39" width="248" height="16" rx="8" fill="#e5e7eb"/>
-                <rect x="16" y="39" width="18" height="16" rx="8" fill="#1f9d5f"/>
-                <text x="264" y="31" text-anchor="end" font-size="10.5" font-weight="700" fill="#15803d">0.3 - 2 MB</text>
-                <text x="16" y="78" font-size="10.5" font-weight="600" fill="#64748b">Electron / Chromium</text>
-                <rect x="16" y="86" width="248" height="16" rx="8" fill="#e5e7eb"/>
-                <rect x="16" y="86" width="224" height="16" rx="8" fill="#94a3b8"/>
-                <text x="264" y="78" text-anchor="end" font-size="10.5" font-weight="600" fill="#64748b">80 - 150+ MB</text>
-              </svg>
+            <div class="ig-visual">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item">
+                    <span class="cmp-dot is-green" aria-hidden="true"></span>
+                    <span>Native Swift</span>
+                  </span>
+                  <span class="cmp-leg-item is-other">
+                    <span class="cmp-dot is-other" aria-hidden="true"></span>
+                    <span>Electron</span>
+                  </span>
+                </div>
+                <div class="cmp-groups">
+                  <div>
+                    <div class="cmp-label-row">
+                      <span data-i18n="wt_l1">Размер (.dmg)</span>
+                      <span class="cmp-vals"><b data-i18n="wt_v1_iu">0.3-2.5 МБ</b><span class="is-sep">/</span><span data-i18n="wt_v1_el">80-150+ МБ</span></span>
+                    </div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-size-iu"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-size-el"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label-row">
+                      <span data-i18n="wt_l2">Память (RAM)</span>
+                      <span class="cmp-vals"><b data-i18n="wt_v2_iu">20-50 МБ</b><span class="is-sep">/</span><span data-i18n="wt_v2_el">200-500+ МБ</span></span>
+                    </div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-ram-iu"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-ram-el"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label-row">
+                      <span data-i18n="wt_l3">Запуск</span>
+                      <span class="cmp-vals"><b data-i18n="wt_v3_iu">&lt;0.5 с</b><span class="is-sep">/</span><span data-i18n="wt_v3_el">2-5+ с</span></span>
+                    </div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-boot-iu"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-boot-el"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <h2 data-i18n="ig3_t">Лёгкость - это мастерство</h2>
             <p data-i18n="ig3_p">Малый вес установщика достигается чистым машинным кодом (arm64 + x86_64) и удалением лишнего мусора. Всё тяжёлое уже встроено в саму macOS.</p>
@@ -2091,6 +2376,20 @@
         svg_q1: "Отклик интерфейса",
         svg_q2: "Экономия памяти и батареи",
         svg_q3: "Приватность и чистота кода",
+        svg_leg_other: "Другие",
+        stack_leg: "Технологии Apple",
+        stack_s1: "Интерфейс и окна macOS",
+        stack_t2: "Системные фреймворки",
+        stack_s3: "Apple Silicon · Intel до 26 Tahoe",
+        wt_l1: "Размер (.dmg)",
+        wt_v1_iu: "0.3-2.5 МБ",
+        wt_v1_el: "80-150+ МБ",
+        wt_l2: "Память (RAM)",
+        wt_v2_iu: "20-50 МБ",
+        wt_v2_el: "200-500+ МБ",
+        wt_l3: "Запуск",
+        wt_v3_iu: "<0.5 с",
+        wt_v3_el: "2-5+ с",
         ig1_t: "Инженерные стандарты",
         ig1_p: "Более 15 лет разработки и тестирования ПО сформировали главный принцип: программа должна быть быстрой, предсказуемой и бережно относиться к ресурсам Mac.",
         ig2_t: "Нативная архитектура",
@@ -2306,6 +2605,20 @@
         svg_q1: "Відгук інтерфейсу",
         svg_q2: "Економія пам'яті та батареї",
         svg_q3: "Приватність і чистота коду",
+        svg_leg_other: "Інші",
+        stack_leg: "Технології Apple",
+        stack_s1: "Інтерфейс і вікна macOS",
+        stack_t2: "Системні фреймворки",
+        stack_s3: "Apple Silicon · Intel до 26 Tahoe",
+        wt_l1: "Розмір (.dmg)",
+        wt_v1_iu: "0.3-2.5 МБ",
+        wt_v1_el: "80-150+ МБ",
+        wt_l2: "Пам'ять (RAM)",
+        wt_v2_iu: "20-50 МБ",
+        wt_v2_el: "200-500+ МБ",
+        wt_l3: "Запуск",
+        wt_v3_iu: "<0.5 с",
+        wt_v3_el: "2-5+ с",
         ig1_t: "Інженерні стандарти",
         ig1_p: "Понад 15 років розробки й тестування ПЗ сформували головний принцип: програма має бути швидкою, передбачуваною й дбайливо ставитися до ресурсів Mac.",
         ig2_t: "Нативна архітектура",
@@ -2520,6 +2833,20 @@
         svg_q1: "Interface responsiveness",
         svg_q2: "Memory & battery efficiency",
         svg_q3: "Privacy & code clarity",
+        svg_leg_other: "Others",
+        stack_leg: "Apple Technologies",
+        stack_s1: "Native UI & macOS windows",
+        stack_t2: "System Frameworks",
+        stack_s3: "Apple Silicon · Intel up to 26 Tahoe",
+        wt_l1: "Size (.dmg)",
+        wt_v1_iu: "0.3-2.5 MB",
+        wt_v1_el: "80-150+ MB",
+        wt_l2: "Memory (RAM)",
+        wt_v2_iu: "20-50 MB",
+        wt_v2_el: "200-500+ MB",
+        wt_l3: "Launch",
+        wt_v3_iu: "<0.5 s",
+        wt_v3_el: "2-5+ s",
         ig1_t: "Engineering Standards",
         ig1_p: "Over 15 years of building and testing software shaped one core principle: every app should be fast, predictable, and respectful of your Mac resources.",
         ig2_t: "Native Architecture",
