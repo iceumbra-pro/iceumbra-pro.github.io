@@ -27,9 +27,6 @@
       --green: #1f9d5f;
       --ribbon-top: #cf363c;
       --ribbon-bot: #a61f25;
-      --avatar-ring: #0f3b87;
-      --avatar-ring-glow: rgba(15, 59, 135, 0.75);
-      --avatar-aura-glow: rgba(36, 107, 224, 0.32);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.04);
     }
 
@@ -79,8 +76,9 @@
       height: 38px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--avatar-ring);
-      box-shadow: 0 0 9px var(--avatar-ring-glow), 0 2px 16px var(--avatar-aura-glow);
+      display: block;
+      border: none;
+      box-shadow: none;
     }
 
     .wordmark {
@@ -359,8 +357,8 @@
       height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--avatar-ring);
-      box-shadow: 0 0 12px var(--avatar-ring-glow), 0 2px 26px var(--avatar-aura-glow);
+      border: none;
+      box-shadow: none;
       margin-bottom: 14px;
     }
 
