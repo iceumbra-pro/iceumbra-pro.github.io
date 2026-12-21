@@ -88,7 +88,7 @@
             "name": "Бесплатны ли программы IceUmbra?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да, все приложения IceUmbra распространяются бесплатно (Freeware), без рекламы, аналитики и встроенных покупок."
+              "text": "Да, все приложения IceUmbra распространяются бесплатно, без рекламы, аналитики и встроенных покупок. Часть программ имеет закрытый исходный код (Freeware, все права защищены), а open-source проекты публикуются под строгой свободной лицензией GNU AGPLv3."
             }
           }
         ]
@@ -440,6 +440,43 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ====== UNIFIED PRIMARY / MESSAGE BUTTONS ====== */
+    .btn-primary,
+    .msg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(180deg, #3c94ee 0%, var(--accent) 55%, var(--accent-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(25, 100, 184, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-primary:hover,
+    .msg-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(25, 100, 184, 0.32);
+    }
+
+    .btn-primary svg,
+    .msg-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
     /* ====== HOME PAGE (STUDIO & INFOGRAPHICS) ====== */
     .home-wrap {
       display: flex;
@@ -538,43 +575,6 @@
       gap: 10px;
       align-items: center;
     }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: none;
-      background: linear-gradient(180deg, #3c94ee 0%, var(--accent) 55%, var(--accent-dark) 100%);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(25, 100, 184, 0.25);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(25, 100, 184, 0.32); }
-    .btn-primary svg { width: 15px; height: 15px; }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: #2c3036;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-    .btn-secondary:hover { background: var(--accent-soft); border-color: #b7d6f5; color: var(--accent-dark); }
-    .btn-secondary svg { width: 15px; height: 15px; }
 
     .hero-visual {
       display: flex;
@@ -970,14 +970,17 @@
     .copy-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 9px;
-      padding: 10px 18px;
+      height: 40px;
+      padding: 0 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #f8f9fb;
       color: #1f2023;
       font-size: 13.5px;
       font-weight: 600;
+      line-height: 1;
       cursor: pointer;
       transition: all 0.16s ease;
     }
@@ -986,32 +989,9 @@
     .copy-pill.copied { border-color: var(--green); background: #ebf9f1; color: var(--green); }
     .copy-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    .contact-open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .contact-btn-wrap {
       margin-top: 14px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(180deg, #3c94ee 0%, var(--accent) 55%, var(--accent-dark) 100%);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(25, 100, 184, 0.28);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
     }
-
-    .contact-open-btn:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-      box-shadow: 0 5px 14px rgba(25, 100, 184, 0.34);
-    }
-
-    .contact-open-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .link-list {
       margin-top: 22px;
@@ -1578,7 +1558,7 @@
                 </svg>
                 <span data-i18n="hero_cta_apps">Перейти к программам</span>
               </button>
-              <button class="btn-secondary" type="button" onclick="openSupportWidget()">
+              <button class="msg-btn" type="button" onclick="openSupportWidget()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
@@ -1773,9 +1753,9 @@
           <span class="copy-label">infiniti.enterprise@outlook.com</span>
         </button>
 
-        <div>
-          <button class="contact-open-btn" type="button" onclick="openSupportWidget()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="contact-btn-wrap">
+          <button class="msg-btn" type="button" onclick="openSupportWidget()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
             <span data-i18n="c_write_btn">Написать сообщение</span>
@@ -1903,7 +1883,7 @@
 
         <div class="doc-section">
           <h2 data-i18n="about_s5_t">Модель распространения</h2>
-          <p data-i18n="about_s5_p">Все программы IceUmbra распространяются бесплатно для личного использования (Freeware, закрытый исходный код, все права защищены).</p>
+          <p data-i18n="about_s5_p">Все программы IceUmbra бесплатны для использования, без рекламы и встроенных покупок, однако исходный код открыт не у всех проектов. Часть приложений распространяется с закрытым исходным кодом (Freeware, все права защищены), а open-source проекты публикуются под строгой свободной лицензией GNU AGPLv3 (любые изменённые версии и производные работы должны также открываться под той же лицензией с сохранением авторства).</p>
         </div>
 
         <div class="doc-callout">
@@ -1916,7 +1896,12 @@
               </svg>
               <span class="copy-label">infiniti.enterprise@outlook.com</span>
             </button>
-            <button class="btn-secondary" type="button" onclick="openSupportWidget()" data-i18n="c_write_btn">Написать сообщение</button>
+            <button class="msg-btn" type="button" onclick="openSupportWidget()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span data-i18n="c_write_btn">Написать сообщение</span>
+            </button>
           </div>
         </div>
       </article>
@@ -1933,7 +1918,12 @@
           <h3 data-i18n="priv_c_title">Вопросы по конфиденциальности</h3>
           <p data-i18n="priv_c_text">Запросы об уточнении, удалении данных или отзыве согласия можно направить через форму обратной связи или на электронную почту.</p>
           <div class="doc-callout-actions">
-            <button class="btn-primary" type="button" onclick="openSupportWidget()" data-i18n="c_write_btn">Написать сообщение</button>
+            <button class="msg-btn" type="button" onclick="openSupportWidget()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span data-i18n="c_write_btn">Написать сообщение</span>
+            </button>
             <button class="copy-pill" onclick="copyEmail(this)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -2108,7 +2098,7 @@
         about_s4_t: "Подход к разработке",
         about_s4_p: "Каждое приложение проектируется исключительно на нативных технологиях Apple (Swift, SwiftUI, AppKit) в формате Universal Binary (Apple Silicon и Intel до macOS 26 Tahoe). Без Electron, рекламы, скрытой аналитики и навязанных подписок.",
         about_s5_t: "Модель распространения",
-        about_s5_p: "Все программы IceUmbra распространяются бесплатно для личного использования (Freeware, закрытый исходный код, все права защищены).",
+        about_s5_p: "Все программы IceUmbra бесплатны для использования, без рекламы и встроенных покупок, однако исходный код открыт не у всех проектов. Часть приложений распространяется с закрытым исходным кодом (Freeware, все права защищены), а open-source проекты публикуются под строгой свободной лицензией GNU AGPLv3 (любые изменённые версии и производные работы должны также открываться под той же лицензией с сохранением авторства).",
         about_c_title: "Поддержать развитие проекта",
         about_c_text: "IceUmbra создаётся и поддерживается на энтузиазме. Если программы оказались удобными и приносят пользу, выпуск новых утилит и обновлений можно добровольно поддержать через PayPal.",
         priv_eyebrow: "Правовая информация",
@@ -2129,7 +2119,7 @@
             <ul>
               <li>имя или псевдоним;</li>
               <li>контактные данные для ответа: адрес электронной почты (e-mail) и/или имя пользователя в Telegram;</li>
-              <li>текст вопроса, предложения или сообщения об ошибке, а также выбранный язык интерфейса Сайта (RU, UK или EN).</li>
+              <li>текст вопроса, предложения или сообщения об ошибке.</li>
             </ul>
             <p>2.2. Сайт размещён на инфраструктуре GitHub Pages. При загрузке страниц хостинг-провайдер GitHub может автоматически обрабатывать стандартные технические журналы соединения (например, IP-адрес, тип и версию браузера, дату и время запроса) в соответствии с собственной политикой конфиденциальности GitHub.</p>
             <p>2.3. Настольные приложения IceUmbra для macOS работают локально на компьютере Пользователя и не отправляют скрытую телеметрию, личные файлы или рекламные идентификаторы.</p>
@@ -2259,7 +2249,7 @@
         about_s4_t: "Підхід до розробки",
         about_s4_p: "Кожен додаток проєктується виключно на нативних технологіях Apple (Swift, SwiftUI, AppKit) у форматі Universal Binary (Apple Silicon та Intel до macOS 26 Tahoe). Без Electron, реклами, прихованої аналітики та нав'язаних підписок.",
         about_s5_t: "Модель поширення",
-        about_s5_p: "Усі програми IceUmbra поширюються безкоштовно для особистого використання (Freeware, закритий вихідний код, усі права захищено).",
+        about_s5_p: "Усі програми IceUmbra безкоштовні для використання, без реклами та вбудованих покупок, однак вихідний код відкритий не в усіх проєктах. Частина додатків поширюється із закритим вихідним кодом (Freeware, усі права захищено), а open-source проєкти публікуються під суворою вільною ліцензією GNU AGPLv3 (будь-які змінені версії та похідні роботи також мають відкриватися під тією самою ліцензією зі збереженням авторства).",
         about_c_title: "Підтримати розвиток проєкту",
         about_c_text: "IceUmbra створюється та підтримується на ентузіазмі. Якщо програми виявилися зручними й приносять користь, випуск нових утиліт і оновлень можна добровільно підтримати через PayPal.",
         priv_eyebrow: "Правова інформація",
@@ -2280,7 +2270,7 @@
             <ul>
               <li>ім'я або псевдонім;</li>
               <li>контактні дані для відповіді: адреса електронної пошти (e-mail) та/або ім'я користувача в Telegram;</li>
-              <li>текст запитання, пропозиції або повідомлення про помилку, а також обрану мову інтерфейсу (RU, UK або EN).</li>
+              <li>текст запитання, пропозиції або повідомлення про помилку.</li>
             </ul>
             <p>2.2. Сайт розміщено на інфраструктурі GitHub Pages. Під час завантаження сторінок провайдер GitHub може автоматично обробляти стандартні технічні журнали з'єднання відповідно до власної політики конфіденційності GitHub.</p>
             <p>2.3. Десктопні додатки IceUmbra для macOS працюють локально на комп'ютері Користувача й не надсилають приховану телеметрію, особисті файли чи рекламні ідентифікатори.</p>
@@ -2409,7 +2399,7 @@
         about_s4_t: "Engineering Approach",
         about_s4_p: "Every application is built strictly with native Apple technologies (Swift, SwiftUI, AppKit) as a Universal Binary (Apple Silicon and Intel up to macOS 26 Tahoe) - with zero Electron, zero ads, zero hidden analytics, and no subscriptions.",
         about_s5_t: "Distribution Model",
-        about_s5_p: "All IceUmbra applications are freeware for personal use (closed source, all rights reserved).",
+        about_s5_p: "All IceUmbra programs are free to use with no ads or in-app purchases, though source code is not open for every project. Some apps are distributed as closed-source Freeware (all rights reserved), while open-source projects are released under the strict copyleft GNU AGPLv3 license (any modified versions or derivative works must also remain open source under the same license with attribution preserved).",
         about_c_title: "Support Ongoing Development",
         about_c_text: "IceUmbra is maintained purely on enthusiasm. If these apps feel convenient and bring real value, new releases and updates can be supported voluntarily via PayPal.",
         priv_eyebrow: "Legal",
@@ -2430,7 +2420,7 @@
             <ul>
               <li>name or nickname;</li>
               <li>contact details for replying: email address and/or Telegram username;</li>
-              <li>message text and selected interface language (RU, UK, or EN).</li>
+              <li>message text.</li>
             </ul>
             <p>2.2. The Site is hosted on GitHub Pages. When loading pages, GitHub may process standard technical connection logs under GitHub's own privacy policy.</p>
             <p>2.3. IceUmbra desktop apps for macOS run locally on your Mac and do not transmit hidden telemetry, personal files, or advertising identifiers.</p>
@@ -2495,7 +2485,7 @@
         { tab: "apps", title: "Первый запуск (Gatekeeper)", desc: "Системные настройки - Конфиденциальность и безопасность - Всё равно открыть.", kw: "первый запуск gatekeeper не открывается разработчик ошибка безопасность" },
         { tab: "apps", title: "GitHub и SHA-256", desc: "Официальные релизы Harmony 1.0, скриншоты и проверка контрольной суммы.", kw: "github sha-256 релиз версия 1.0 universal binary intel tahoe ventura" },
         { tab: "donate", title: "Поддержать проект финансово (PayPal)", desc: "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.", kw: "поддержать финансово донат paypal спасибо помощь" },
-        { tab: "about", title: "Информация о проекте IceUmbra", desc: "История с Windows (25+ лет), Linux и macOS (15+ лет), философия бесплатного софта.", kw: "информация о проекте история windows linux macos энтузиазм бесплатные программы альтернатива" },
+        { tab: "about", title: "Информация о проекте IceUmbra", desc: "История с Windows (25+ лет), Linux и macOS (15+ лет), Freeware и GNU AGPLv3.", kw: "информация о проекте история windows linux macos энтузиазм бесплатные программы альтернатива лицензия agplv3 freeware закрытый открытый код" },
         { tab: "privacy", title: "Политика конфиденциальности", desc: "Обработка данных формы обратной связи, отсутствие рекламы и телеметрии.", kw: "конфиденциальность политика персональные данные cookie localstorage защита" }
       ],
       uk: [
@@ -2505,7 +2495,7 @@
         { tab: "apps", title: "Перший запуск (Gatekeeper)", desc: "Системні параметри - Конфіденційність і безпека - Все одно відкрити.", kw: "перший запуск gatekeeper не відкривається розробник помилка безпека" },
         { tab: "apps", title: "GitHub та SHA-256", desc: "Офіційні релізи Harmony 1.0, скріншоти та перевірка контрольної суми.", kw: "github sha-256 реліз версія 1.0 universal binary intel tahoe ventura" },
         { tab: "donate", title: "Підтримати проєкт фінансово (PayPal)", desc: "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.", kw: "підтримати фінансово донат paypal дякую допомога" },
-        { tab: "about", title: "Інформація про проєкт IceUmbra", desc: "Історія з Windows (25+ років), Linux і macOS (15+ років), філософія безкоштовного ПЗ.", kw: "інформація про проєкт історія windows linux macos ентузіазм безкоштовні програми альтернатива" },
+        { tab: "about", title: "Інформація про проєкт IceUmbra", desc: "Історія з Windows (25+ років), Linux і macOS (15+ років), Freeware та GNU AGPLv3.", kw: "інформація про проєкт історія windows linux macos ентузіазм безкоштовні програми альтернатива ліцензія agplv3 freeware закритий відкритий код" },
         { tab: "privacy", title: "Політика конфіденційності", desc: "Обробка даних форми зворотного зв'язку, відсутність реклами й телеметрії.", kw: "конфіденційність політика персональні дані cookie localstorage захист" }
       ],
       en: [
@@ -2515,7 +2505,7 @@
         { tab: "apps", title: "First Launch (Gatekeeper)", desc: "System Settings - Privacy & Security - Open Anyway.", kw: "first launch gatekeeper cannot open developer warning security" },
         { tab: "apps", title: "GitHub & SHA-256", desc: "Official Harmony 1.0 releases, screenshots, and checksum verification.", kw: "github sha-256 release version 1.0 universal binary intel tahoe ventura" },
         { tab: "donate", title: "Support Financially (PayPal)", desc: "One-click copy for PayPal address infiniti.enterprise@outlook.com.", kw: "donate support financially paypal help thanks" },
-        { tab: "about", title: "About the IceUmbra Project", desc: "25+ years since Windows, Linux & macOS (15+ years), free software philosophy.", kw: "about project history windows linux macos enthusiasm free software alternative" },
+        { tab: "about", title: "About the IceUmbra Project", desc: "25+ years since Windows, Linux & macOS (15+ years), Freeware & GNU AGPLv3.", kw: "about project history windows linux macos enthusiasm free software alternative license agplv3 freeware closed open source" },
         { tab: "privacy", title: "Privacy Policy", desc: "Feedback form handling, no advertising, no trackers or hidden telemetry.", kw: "privacy policy personal data cookie localstorage protection" }
       ]
     };
@@ -2740,7 +2730,6 @@
         formData.append("message", message);
         formData.append("website", website);
         formData.append("site", "IceUmbra");
-        formData.append("lang", currentLang.toUpperCase());
 
         fetch(FEEDBACK_SCRIPT_URL, {
           method: "POST",
