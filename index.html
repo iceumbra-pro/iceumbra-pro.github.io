@@ -2,15 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>IceUmbra - Нативные приложения для macOS</title>
   <meta name="description" content="IceUmbra - более 15 лет опыта в создании и тестировании ПО, open-source проектов и лёгких нативных приложений для macOS 13 Ventura и выше (Universal Binary: Apple Silicon, Intel до macOS 26 Tahoe).">
-  <meta name="keywords" content="IceUmbra, macOS приложения, нативные программы Mac, Swift, SwiftUI, AppKit, Universal Binary, аудиоплеер Гармония, Harmony macOS, бесплатный софт macOS, open-source">
+  <meta name="keywords" content="IceUmbra, macOS приложения, нативные программы Mac, Swift, SwiftUI, AppKit, Universal Binary, аудиоплеер Гармония, Harmony macOS, бесплатный софт macOS, open-source, GNU AGPLv3, Freeware, инструкция по установке macOS, Gatekeeper">
   <meta name="author" content="IceUmbra">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="googlebot" content="index, follow">
   <meta name="yandex" content="index, follow">
   <meta name="theme-color" content="#2781df">
+  <meta name="apple-mobile-web-app-title" content="IceUmbra">
   <link rel="canonical" href="https://iceumbra-pro.github.io">
   <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io">
   <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io">
@@ -80,7 +81,7 @@
             "name": "Как выполнить первый запуск приложений IceUmbra на macOS?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Попытайтесь открыть приложение, закройте окно уведомления (Готово), затем откройте Системные настройки - Конфиденциальность и безопасность - Всё равно открыть (на macOS 13-14 также работает правый клик - Открыть)."
+              "text": "Перетащите программу из файла .dmg в папку Программы (Applications) и попробуйте открыть её. Закройте уведомление (Готово), затем откройте Системные настройки - Конфиденциальность и безопасность - Всё равно открыть (на macOS 13-14 также работает правый клик - Открыть). Повторять это не нужно."
             }
           },
           {
@@ -122,13 +123,17 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M0 5L5 0L10 5L5 10Z' fill='none' stroke='%23f1f1ef' stroke-width='0.75'/%3E%3C/svg%3E");
       background-size: 10px 10px;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      min-height: 100dvh;
     }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
 
     /* Top Header & Wordmark */
     .top-header {
@@ -219,9 +224,9 @@
       border: 1px solid transparent;
       border-bottom: none;
       border-radius: 6px 6px 0 0;
-      padding: 10px 18px 11px;
+      padding: 10px 14px 11px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13.3px;
       font-weight: 500;
       color: #55585f;
       cursor: pointer;
@@ -230,7 +235,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: color 0.15s ease, background 0.15s ease;
     }
 
@@ -262,7 +267,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       padding: 8px 10px;
-      margin-left: 6px;
+      margin-left: 4px;
       margin-bottom: 4px;
       color: #55585f;
       cursor: pointer;
@@ -316,9 +321,7 @@
       transition: color 0.16s ease;
     }
 
-    .search-bar-box:focus-within > svg {
-      color: var(--accent);
-    }
+    .search-bar-box:focus-within > svg { color: var(--accent); }
 
     .search-input {
       flex: 1;
@@ -333,9 +336,7 @@
       min-width: 0;
     }
 
-    .search-input::placeholder {
-      color: #8b929e;
-    }
+    .search-input::placeholder { color: #8b929e; }
 
     .search-kbd {
       font-family: inherit;
@@ -368,12 +369,7 @@
       transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .search-clear svg {
-      width: 14px;
-      height: 14px;
-      display: block;
-    }
-
+    .search-clear svg { width: 14px; height: 14px; display: block; }
     .search-clear:hover { background: #f0f2f5; color: #1f2023; }
 
     .search-results {
@@ -477,12 +473,8 @@
       flex-shrink: 0;
     }
 
-    /* ====== HOME PAGE (STUDIO & INFOGRAPHICS) ====== */
-    .home-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    /* ====== HOME PAGE ====== */
+    .home-wrap { display: flex; flex-direction: column; gap: 20px; }
 
     .hero-card {
       position: relative;
@@ -524,12 +516,7 @@
       margin-bottom: 15px;
     }
 
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
     .hero-card h1 {
       font-size: 31px;
@@ -547,12 +534,7 @@
       margin-bottom: 20px;
     }
 
-    .hero-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 
     .hero-chip {
       display: inline-flex;
@@ -568,20 +550,9 @@
     }
 
     .hero-chip svg { width: 13px; height: 13px; color: var(--accent-dark); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
     .hero-visual svg {
       width: 100%;
       max-width: 350px;
@@ -591,11 +562,7 @@
     }
 
     /* Key Numbers Strip */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
     .stat-card {
       background: var(--surface);
@@ -619,19 +586,10 @@
     }
 
     .stat-card.is-green .stat-num { color: var(--green); }
-
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
     /* 3 Infographic Cards */
-    .infographic-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .infographic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
     .ig-card {
       background: var(--surface);
@@ -646,19 +604,8 @@
     }
 
     .ig-card:hover { transform: translateY(-2px); border-color: #c6d8ec; }
-
-    .ig-card h2 {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #1f2023;
-      line-height: 1.3;
-    }
-
-    .ig-card p {
-      font-size: 12.8px;
-      line-height: 1.56;
-      color: var(--muted);
-    }
+    .ig-card h2 { font-size: 15.5px; font-weight: 700; color: #1f2023; line-height: 1.3; }
+    .ig-card p { font-size: 12.8px; line-height: 1.56; color: var(--muted); }
 
     .ig-visual {
       background: #f8fafc;
@@ -671,18 +618,10 @@
       min-height: 122px;
     }
 
-    .ig-visual svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .ig-visual svg { width: 100%; height: auto; display: block; }
 
     /* Trust / Quality Pillars Strip */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
     .pillar-card {
       background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
@@ -707,12 +646,7 @@
       border: 1px solid #cfe3f8;
     }
 
-    .pillar-icon.is-green {
-      background: #ebf9f1;
-      color: var(--green);
-      border-color: #bfead2;
-    }
-
+    .pillar-icon.is-green { background: #ebf9f1; color: var(--green); border-color: #bfead2; }
     .pillar-icon svg { width: 17px; height: 17px; }
     .pillar-title { font-size: 13.2px; font-weight: 700; color: #1f2023; margin-bottom: 3px; }
     .pillar-desc { font-size: 12px; color: var(--muted); line-height: 1.44; }
@@ -736,11 +670,7 @@
       text-align: center;
     }
 
-    .workflow-steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .workflow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
     .wf-step {
       display: flex;
@@ -778,11 +708,7 @@
       align-items: start;
     }
 
-    .shot-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
+    .shot-wrap { display: flex; justify-content: center; align-items: flex-start; }
 
     .shot-img {
       width: 100%;
@@ -795,10 +721,7 @@
     }
 
     @media (min-width: 781px) {
-      .shot-wrap {
-        margin-top: -18px;
-        margin-left: -14px;
-      }
+      .shot-wrap { margin-top: -18px; margin-left: -14px; }
     }
 
     /* Classic Right Info Card + Floating 3D Swallowtail Ribbon */
@@ -811,7 +734,6 @@
       overflow: visible;
     }
 
-    /* Outer wrapper holds drop-shadow so clip-path NEVER cuts the shadow! */
     .ribbon-wrap {
       position: absolute;
       top: -8px;
@@ -855,12 +777,7 @@
       pointer-events: none;
     }
 
-    .ribbon-star {
-      font-style: normal;
-      font-size: 9px;
-      line-height: 1;
-      color: rgba(68, 6, 10, 0.85);
-    }
+    .ribbon-star { font-style: normal; font-size: 9px; line-height: 1; color: rgba(68, 6, 10, 0.85); }
 
     .ribbon span {
       writing-mode: vertical-rl;
@@ -874,20 +791,8 @@
       text-shadow: 0 -1px 0 rgba(62, 6, 10, 0.36);
     }
 
-    .card-body {
-      padding: 22px 22px 18px;
-      min-height: 184px;
-      border-radius: 5px 5px 0 0;
-    }
-
-    .card-body p {
-      font-size: 13px;
-      line-height: 1.56;
-      color: #34363b;
-      margin-bottom: 12px;
-      padding-right: 60px;
-    }
-
+    .card-body { padding: 22px 22px 18px; min-height: 184px; border-radius: 5px 5px 0 0; }
+    .card-body p { font-size: 13px; line-height: 1.56; color: #34363b; margin-bottom: 12px; padding-right: 60px; }
     .card-body p:last-of-type { margin-bottom: 0; }
 
     .downloads-title {
@@ -942,6 +847,19 @@
       background: #fafaf9;
     }
 
+    .card-note-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      cursor: pointer;
+    }
+    .card-note-link:hover { text-decoration: underline; }
+
     /* Centered Single Cards (Contact & Donate) */
     .center-card {
       max-width: 490px;
@@ -972,26 +890,26 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      height: 40px;
-      padding: 0 18px;
+      max-width: 100%;
+      min-height: 40px;
+      padding: 8px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #f8f9fb;
       color: #1f2023;
       font-size: 13.5px;
       font-weight: 600;
-      line-height: 1;
+      line-height: 1.2;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
+    .copy-label { overflow-wrap: anywhere; }
     .copy-pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
     .copy-pill.copied { border-color: var(--green); background: #ebf9f1; color: var(--green); }
     .copy-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    .contact-btn-wrap {
-      margin-top: 14px;
-    }
+    .contact-btn-wrap { margin-top: 14px; }
 
     .link-list {
       margin-top: 22px;
@@ -1008,13 +926,7 @@
     .text-link { font-size: 13px; font-weight: 600; color: var(--accent-dark); text-decoration: none; cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; }
     .text-link:hover { text-decoration: underline; }
 
-    .paypal-head {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      margin-bottom: 10px;
-    }
+    .paypal-head { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 10px; }
 
     .paypal-word,
     .paypal-dollar {
@@ -1031,7 +943,7 @@
     .paypal-dollar { font-size: 23px; }
     .donate-note { font-size: 12px; color: var(--muted); margin-top: 14px; margin-bottom: 0; }
 
-    /* ====== DOC / INFO PAGES (ABOUT & PRIVACY) ====== */
+    /* ====== DOC / INFO / MINI-BLOG PAGES ====== */
     .doc-card {
       max-width: 820px;
       margin: 0 auto;
@@ -1087,43 +999,140 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .doc-lead {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #343840;
-      margin-bottom: 24px;
-    }
-
-    .doc-section {
-      margin-bottom: 22px;
-    }
-
+    .doc-lead { font-size: 14.5px; line-height: 1.65; color: #343840; margin-bottom: 24px; }
+    .doc-section { margin-bottom: 22px; }
     .doc-section:last-child { margin-bottom: 0; }
-
-    .doc-section h2 {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: #1f2023;
-      margin-bottom: 8px;
-    }
-
-    .doc-section p {
-      font-size: 13.6px;
-      line-height: 1.64;
-      color: #3d4148;
-      margin-bottom: 9px;
-    }
-
+    .doc-section h2 { font-size: 16.5px; font-weight: 700; color: #1f2023; margin-bottom: 8px; }
+    .doc-section p { font-size: 13.6px; line-height: 1.64; color: #3d4148; margin-bottom: 9px; overflow-wrap: break-word; }
     .doc-section p:last-child { margin-bottom: 0; }
+    .doc-section ul { margin: 8px 0 10px 20px; color: #3d4148; font-size: 13.5px; line-height: 1.6; }
+    .doc-section li { margin-bottom: 5px; }
 
-    .doc-section ul {
-      margin: 8px 0 10px 20px;
-      color: #3d4148;
-      font-size: 13.5px;
-      line-height: 1.6;
+    /* Mini-Blog Guide Styles */
+    .blog-post + .blog-post { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--border-soft); }
+    .blog-post-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+
+    .blog-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #d1e4f9;
     }
 
-    .doc-section li { margin-bottom: 5px; }
+    .blog-tag.is-green { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+    .blog-post h2 { font-size: 19px; font-weight: 700; color: #1f2023; line-height: 1.3; margin-bottom: 10px; }
+    .blog-post-intro { font-size: 13.8px; line-height: 1.6; color: #41464f; margin-bottom: 18px; }
+
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: #fafaf9;
+      border: 1px solid var(--border-soft);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #cfe3f8;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .step-content { min-width: 0; font-size: 13.5px; line-height: 1.58; color: #353941; }
+    .step-content strong { color: #1c1f24; }
+
+    .info-note-box {
+      padding: 14px 16px;
+      border-radius: 9px;
+      background: #f5f9ff;
+      border: 1px solid #d5e6fa;
+      margin-bottom: 14px;
+      font-size: 13.2px;
+      line-height: 1.58;
+      color: #2f3b4c;
+    }
+
+    .info-note-box strong { color: #183a66; display: block; margin-bottom: 4px; font-size: 13.5px; }
+    .info-note-box.is-soft { background: #fafaf9; border-color: var(--border-soft); color: #3f444c; }
+    .info-note-box.is-soft strong { color: #1f2023; }
+
+    .guide-details {
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      background: #fafaf9;
+      padding: 11px 15px;
+      margin-top: 14px;
+    }
+
+    .guide-details summary {
+      cursor: pointer;
+      font-size: 13.2px;
+      font-weight: 600;
+      color: #2c3138;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .guide-details summary::-webkit-details-marker { display: none; }
+    .guide-details summary::after { content: "+"; font-size: 16px; font-weight: 600; color: var(--accent-dark); flex-shrink: 0; }
+    .guide-details[open] summary::after { content: "-"; }
+
+    .guide-details-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      line-height: 1.56;
+      color: #424750;
+    }
+
+    .code-line {
+      display: block;
+      margin: 8px 0;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: #eef2f6;
+      border: 1px solid #d7dfe8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.2px;
+      color: #1e293b;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .blog-soon {
+      margin-top: 22px;
+      padding: 13px 16px;
+      border: 1px dashed #d3d7de;
+      border-radius: 9px;
+      background: #fcfcfb;
+      font-size: 12.8px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
 
     .doc-callout {
       margin-top: 24px;
@@ -1137,32 +1146,15 @@
       gap: 10px;
     }
 
-    .doc-callout h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1f2023;
-    }
-
-    .doc-callout p {
-      font-size: 13.2px;
-      line-height: 1.58;
-      color: #414852;
-      margin: 0;
-    }
-
-    .doc-callout-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .doc-callout h3 { font-size: 15px; font-weight: 700; color: #1f2023; }
+    .doc-callout p { font-size: 13.2px; line-height: 1.58; color: #414852; margin: 0; }
+    .doc-callout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; max-width: 100%; }
 
     /* Floating Support Button (Bottom-Right) */
     .support-fab {
       position: fixed;
       right: 24px;
-      bottom: 24px;
+      bottom: max(24px, env(safe-area-inset-bottom));
       width: 62px;
       height: 62px;
       border-radius: 50%;
@@ -1183,12 +1175,7 @@
       box-shadow: 0 10px 26px rgba(25, 100, 184, 0.44), 0 3px 8px rgba(0, 0, 0, 0.16);
     }
 
-    .support-fab.is-hidden {
-      opacity: 0;
-      transform: scale(0.75);
-      pointer-events: none;
-    }
-
+    .support-fab.is-hidden { opacity: 0; transform: scale(0.75); pointer-events: none; }
     .support-fab svg { width: 40px; height: 40px; display: block; }
 
     .fab-online-dot {
@@ -1214,11 +1201,13 @@
     .support-popup {
       position: fixed;
       right: 24px;
-      bottom: 24px;
+      bottom: max(24px, env(safe-area-inset-bottom));
       width: 368px;
       max-width: calc(100vw - 32px);
       max-height: calc(100vh - 44px);
+      max-height: calc(100dvh - 32px - env(safe-area-inset-bottom));
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -1231,11 +1220,7 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .support-popup.is-open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
+    .support-popup.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 
     .sp-header {
       display: flex;
@@ -1271,8 +1256,8 @@
       border: none;
       background: transparent;
       color: #6b7280;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 7px;
       cursor: pointer;
       display: flex;
@@ -1380,7 +1365,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border-soft);
-      padding: 20px;
+      padding: 20px 20px max(20px, env(safe-area-inset-bottom));
       text-align: center;
       font-size: 11.8px;
       color: var(--muted);
@@ -1423,22 +1408,37 @@
     }
 
     @media (max-width: 780px) {
+      .top-inner { display: flex; flex-direction: column; align-items: center; padding: 20px 16px 14px; }
       .lang-switch { position: static; margin-top: 14px; }
-      .top-inner { padding: 20px 16px 14px; }
       .wordmark { font-size: 30px; }
-      main { padding: 24px 16px 44px; }
+      main { padding: 24px 16px 40px; }
       .search-bar-wrap { padding: 0 16px; margin: 14px auto -8px; }
+      .search-input { font-size: 16px; }
       .search-kbd { display: none; }
-      .doc-card { padding: 26px 20px; }
-      .doc-card h1 { font-size: 22px; }
+      .sp-group input[type="text"], .sp-group textarea { font-size: 16px; }
+      .sp-group input[type="text"] { height: 42px; }
+      .hero-card h1 { font-size: 25px; }
+      .doc-card { padding: 26px 18px; }
+      .doc-card h1 { font-size: 21px; }
+      .blog-post h2 { font-size: 17px; }
+      .step-item { padding: 12px 12px; gap: 11px; }
+      .center-card { padding: 26px 18px; }
       .app-grid { grid-template-columns: 1fr; gap: 16px; }
-      .tab-btn { padding: 8px 11px 9px; font-size: 12.6px; gap: 5px; }
+      .tab-btn { padding: 8px 10px 9px; font-size: 12.5px; gap: 5px; }
       .tab-btn svg { width: 14px; height: 14px; }
       .search-toggle-btn { margin-left: 2px; padding: 7px 8px; }
       .workflow-steps { grid-template-columns: 1fr; }
-      .support-fab { right: 16px; bottom: 16px; width: 58px; height: 58px; }
-      .support-fab svg { width: 37px; height: 37px; }
-      .support-popup { right: 16px; bottom: 16px; width: calc(100vw - 32px); }
+      footer { padding: 18px 16px max(88px, calc(76px + env(safe-area-inset-bottom))); }
+      .support-fab { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 56px; height: 56px; }
+      .support-fab svg { width: 36px; height: 36px; }
+      .support-popup { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: calc(100vw - 32px); }
+    }
+
+    @media (max-width: 420px) {
+      .hero-card { padding: 24px 16px; }
+      .hero-card h1 { font-size: 22px; }
+      .copy-pill { font-size: 12.5px; padding: 8px 14px; }
+      .btn-primary, .msg-btn { padding: 0 16px; font-size: 13px; }
     }
   </style>
 </head>
@@ -1485,6 +1485,16 @@
         <span data-i18n="tab_apps">Программы</span>
       </button>
 
+      <button class="tab-btn" data-tab="info" onclick="switchTab('info')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+          <path d="M8 7h8"/>
+          <path d="M8 11h6"/>
+        </svg>
+        <span data-i18n="tab_info">Дополнительная информация</span>
+      </button>
+
       <button class="tab-btn" data-tab="donate" onclick="switchTab('donate')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/>
@@ -1511,7 +1521,7 @@
       <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Поиск" aria-label="Поиск" data-i18n-ph="search_ph" oninput="renderSearchResults()">
       <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
       <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Закрыть">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6 6 18"/>
           <path d="m6 6 12 12"/>
         </svg>
@@ -1825,10 +1835,42 @@
           </ul>
 
           <div class="card-note" data-i18n="gatekeeper">
-            Первый запуск: попытайтесь открыть программу, закройте окно («Готово»), затем зайдите в Системные настройки → Конфиденциальность и безопасность → Всё равно открыть (на macOS 13-14 также работает правый клик → «Открыть»).
+            Первый запуск: попытайтесь открыть программу, закройте окно («Готово»), затем зайдите в Системные настройки → Конфиденциальность и безопасность → Всё равно открыть (на macOS 13-14 также работает правый клик → «Открыть»). <button class="card-note-link" type="button" onclick="switchTab('info')">Подробная инструкция →</button>
           </div>
         </aside>
       </div>
+    </section>
+
+    <!-- ADDITIONAL INFO / MINI-BLOG -->
+    <section id="panel-info" class="panel">
+      <article class="doc-card">
+        <div class="doc-eyebrow" data-i18n="info_eyebrow">Инструкции и заметки</div>
+        <h1 data-i18n="info_title">Дополнительная информация</h1>
+        <div class="doc-meta" data-i18n="info_meta">Понятные руководства по установке, первому запуску и работе с программами IceUmbra на macOS</div>
+
+        <div id="info-posts" data-i18n="info_html"></div>
+
+        <div class="blog-soon" data-i18n="info_soon">В этом разделе будут регулярно добавляться новые инструкции, ответы на частые вопросы и полезные советы для пользователей macOS.</div>
+
+        <div class="doc-callout">
+          <h3 data-i18n="info_c_title">Нужна помощь с установкой?</h3>
+          <p data-i18n="info_c_text">Если на каком-то шаге возник вопрос или на вашей версии macOS окно выглядит иначе, просто напишите через форму - подскажу всё по шагам.</p>
+          <div class="doc-callout-actions">
+            <button class="msg-btn" type="button" onclick="openSupportWidget()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span data-i18n="c_write_btn">Написать сообщение</span>
+            </button>
+            <button class="copy-pill" onclick="copyEmail(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="copy-label">infiniti.enterprise@outlook.com</span>
+            </button>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- DONATE -->
@@ -2021,7 +2063,7 @@
   <script>
     const EMAIL = "infiniti.enterprise@outlook.com";
     const FEEDBACK_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXK7FU07biKhA6PDUYBbEriFQzHvPf9gCGML4Yl4fDDReonNh2W-vswte-ymLFQKbF/exec";
-    const TABS = ["home", "contact", "apps", "donate", "about", "privacy"];
+    const TABS = ["home", "contact", "apps", "info", "donate", "about", "privacy"];
 
     const I18N = {
       ru: {
@@ -2030,6 +2072,7 @@
         tab_home: "Главная",
         tab_contact: "Контакты",
         tab_apps: "Программы",
+        tab_info: "Дополнительная информация",
         tab_donate: "Поддержать проект финансово",
         search_label: "Поиск",
         search_ph: "Поиск",
@@ -2078,7 +2121,70 @@
         h_v1_sub: "macOS 13+ - Apple Silicon, Intel до 26 Tahoe",
         gh_page: "Страница на GitHub",
         gh_page_sub: "Описание, скриншоты и SHA-256",
-        gatekeeper: "Первый запуск: попытайтесь открыть программу, закройте окно («Готово»), затем зайдите в Системные настройки → Конфиденциальность и безопасность → Всё равно открыть (на macOS 13-14 также работает правый клик → «Открыть»).",
+        gatekeeper: "Первый запуск: попытайтесь открыть программу, закройте окно («Готово»), затем зайдите в Системные настройки → Конфиденциальность и безопасность → Всё равно открыть (на macOS 13-14 также работает правый клик → «Открыть»). <button class=\"card-note-link\" type=\"button\" onclick=\"switchTab('info')\">Подробная инструкция →</button>",
+        info_eyebrow: "Инструкции и заметки",
+        info_title: "Дополнительная информация",
+        info_meta: "Понятные руководства по установке, первому запуску и работе с программами IceUmbra на macOS",
+        info_html: `
+          <article class="blog-post">
+            <div class="blog-post-tags">
+              <span class="blog-tag">Инструкция</span>
+              <span class="blog-tag">macOS 13-26</span>
+              <span class="blog-tag is-green">Займёт 1 минуту</span>
+            </div>
+            <h2>Как установить и запустить программы IceUmbra на macOS</h2>
+            <p class="blog-post-intro">Приложения IceUmbra устанавливаются очень просто. При самом первом запуске macOS один раз попросит подтвердить открытие - это обычное стандартное уведомление системы, а не ошибка. Просто выполните шаги ниже:</p>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">1</span>
+                <div class="step-content"><strong>Скачайте файл .dmg.</strong> Перейдите в раздел «Программы» и нажмите на версию программы, чтобы загрузить официальный установочный файл с GitHub (например, <code>Harmony-1.0.dmg</code>).</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div class="step-content"><strong>Перетащите программу в папку «Программы».</strong> Дважды кликните по скачанному файлу <code>.dmg</code> и перенесите значок приложения в папку <strong>Applications (Программы)</strong>. После этого окно образа можно закрыть, а сам <code>.dmg</code> удалить в Корзину.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">3</span>
+                <div class="step-content"><strong>Попробуйте запустить программу.</strong> Откройте папку «Программы» и нажмите на приложение. Если macOS покажет окно с уведомлением, спокойно нажмите кнопку <strong>«Готово»</strong> (ничего страшного не произошло).</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">4</span>
+                <div class="step-content"><strong>Откройте «Системные настройки».</strong> Нажмите на значок яблока &#63743; в левом верхнем углу экрана → выберите <strong>Системные настройки</strong> → перейдите в раздел <strong>Конфиденциальность и безопасность</strong>.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">5</span>
+                <div class="step-content"><strong>Разрешите запуск.</strong> Прокрутите страницу немного вниз до блока <strong>«Безопасность»</strong>. Там будет строка о заблокированном приложении - нажмите кнопку <strong>«Всё равно открыть»</strong> и подтвердите действие паролем от Mac или Touch ID.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">6</span>
+                <div class="step-content"><strong>Готово!</strong> Программа откроется и будет готова к работе. Повторять эти шаги не понадобится: в дальнейшем она всегда будет запускаться обычным двойным кликом.</div>
+              </li>
+            </ol>
+
+            <div class="info-note-box is-soft">
+              <strong>Быстрый способ для macOS 13 Ventura и macOS 14 Sonoma</strong>
+              В папке «Программы» нажмите на значок приложения <strong>правой кнопкой мыши</strong> (или удерживайте <code>Control</code> при клике) → выберите <strong>«Открыть»</strong> → в появившемся окне подтвердите нажатием <strong>«Открыть»</strong>.
+            </div>
+
+            <div class="info-note-box">
+              <strong>Почему macOS так спрашивает?</strong>
+              Бесплатные независимые приложения IceUmbra не используют платную годовую подписку Apple Developer. Поэтому встроенная защита системы (Gatekeeper) просто один раз просит подтвердить, что вы сами скачали программу и разрешаете её открыть. После первого подтверждения macOS запоминает ваш выбор.
+            </div>
+
+            <details class="guide-details">
+              <summary>Для продвинутых пользователей: проверка контрольной суммы SHA-256</summary>
+              <div class="guide-details-body">
+                При желании можно убедиться, что скачанный файл полностью совпадает с оригиналом из GitHub Releases. Откройте «Терминал» и выполните команду (подставив имя файла):
+                <code class="code-line">shasum -a 256 ~/Downloads/Harmony-1.0.dmg</code>
+                Сравните получившуюся строку символов со значением SHA-256 на странице релиза в GitHub - они должны полностью совпадать.
+              </div>
+            </details>
+          </article>
+        `,
+        info_soon: "В этом разделе будут регулярно добавляться новые инструкции, ответы на частые вопросы и полезные советы для пользователей macOS.",
+        info_c_title: "Нужна помощь с установкой?",
+        info_c_text: "Если на каком-то шаге возник вопрос или на вашей версии macOS окно выглядит иначе, просто напишите через форму - подскажу всё по шагам.",
         c_text: "Независимый проект по разработке лёгких нативных приложений для macOS. По вопросам, предложениям и сообщениям об ошибках используйте форму обратной связи, почту или GitHub Issues.",
         c_write_btn: "Написать сообщение",
         c_issues: "Сообщить об ошибке",
@@ -2181,6 +2287,7 @@
         tab_home: "Головна",
         tab_contact: "Контакти",
         tab_apps: "Програми",
+        tab_info: "Додаткова інформація",
         tab_donate: "Підтримати проєкт фінансово",
         search_label: "Пошук",
         search_ph: "Пошук",
@@ -2229,7 +2336,70 @@
         h_v1_sub: "macOS 13+ - Apple Silicon, Intel до 26 Tahoe",
         gh_page: "Сторінка на GitHub",
         gh_page_sub: "Опис, скріншоти та SHA-256",
-        gatekeeper: "Перший запуск: спробуйте відкрити програму, закрийте вікно («Готово»), потім зайдіть у Системні параметри → Конфіденційність і безпека → Все одно відкрити (на macOS 13-14 також працює правий клік → «Відкрити»).",
+        gatekeeper: "Перший запуск: спробуйте відкрити програму, закрийте вікно («Готово»), потім зайдіть у Системні параметри → Конфіденційність і безпека → Все одно відкрити (на macOS 13-14 також працює правий клік → «Відкрити»). <button class=\"card-note-link\" type=\"button\" onclick=\"switchTab('info')\">Детальна інструкція →</button>",
+        info_eyebrow: "Інструкції та нотатки",
+        info_title: "Додаткова інформація",
+        info_meta: "Зрозумілі інструкції зі встановлення, першого запуску та роботи з програмами IceUmbra на macOS",
+        info_html: `
+          <article class="blog-post">
+            <div class="blog-post-tags">
+              <span class="blog-tag">Інструкція</span>
+              <span class="blog-tag">macOS 13-26</span>
+              <span class="blog-tag is-green">Займе 1 хвилину</span>
+            </div>
+            <h2>Як встановити й запустити програми IceUmbra на macOS</h2>
+            <p class="blog-post-intro">Додатки IceUmbra встановлюються дуже просто. Під час найпершого запуску macOS один раз попросить підтвердити відкриття - це звичайне стандартне сповіщення системи, а не помилка. Просто виконайте кроки нижче:</p>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">1</span>
+                <div class="step-content"><strong>Завантажте файл .dmg.</strong> Перейдіть у розділ «Програми» та натисніть на версію додатка, щоб завантажити офіційний файл із GitHub (наприклад, <code>Harmony-1.0.dmg</code>).</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div class="step-content"><strong>Перетягніть програму в папку «Програми».</strong> Двічі клікніть по завантаженому <code>.dmg</code> і перенесіть значок додатка в папку <strong>Applications (Програми)</strong>. Після цього вікно образу можна закрити, а сам <code>.dmg</code> видалити у Кошик.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">3</span>
+                <div class="step-content"><strong>Спробуйте запустити програму.</strong> Відкрийте папку «Програми» та натисніть на додаток. Якщо macOS покаже вікно зі сповіщенням, спокійно натисніть <strong>«Готово»</strong> (нічого страшного не сталося).</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">4</span>
+                <div class="step-content"><strong>Відкрийте «Системні параметри».</strong> Натисніть значок яблука &#63743; у лівому верхньому кутку екрана → <strong>Системні параметри</strong> → розділ <strong>Конфіденційність і безпека</strong>.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">5</span>
+                <div class="step-content"><strong>Дозвольте запуск.</strong> Прогорніть сторінку вниз до блоку <strong>«Безпека»</strong>. Там з'явиться рядок про додаток - натисніть <strong>«Все одно відкрити»</strong> та підтвердіть дію паролем Mac або Touch ID.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">6</span>
+                <div class="step-content"><strong>Готово!</strong> Програма відкриється. Повторювати ці кроки не знадобиться: надалі вона завжди запускатиметься звичайним подвійним кліком.</div>
+              </li>
+            </ol>
+
+            <div class="info-note-box is-soft">
+              <strong>Швидкий спосіб для macOS 13 Ventura та macOS 14 Sonoma</strong>
+              У папці «Програми» натисніть на іконку додатка <strong>правою кнопкою миші</strong> (або <code>Control</code> + клік) → оберіть <strong>«Відкрити»</strong> → у вікні підтвердіть <strong>«Відкрити»</strong>.
+            </div>
+
+            <div class="info-note-box">
+              <strong>Чому macOS так запитує?</strong>
+              Безкоштовні незалежні додатки IceUmbra не використовують платну річну підписку Apple Developer. Тому вбудований захист системи (Gatekeeper) лише один раз просить підтвердити, що ви самі завантажили програму та дозволяєте її відкрити. Після першого підтвердження macOS запам'ятовує ваш вибір.
+            </div>
+
+            <details class="guide-details">
+              <summary>Для досвідчених користувачів: перевірка контрольної суми SHA-256</summary>
+              <div class="guide-details-body">
+                За бажанням можна перевірити, що завантажений файл повністю збігається з оригіналом із GitHub Releases. Відкрийте «Термінал» і виконайте команду:
+                <code class="code-line">shasum -a 256 ~/Downloads/Harmony-1.0.dmg</code>
+                Порівняйте отриманий рядок зі значенням SHA-256 на сторінці релізу в GitHub - вони мають повністю збігатися.
+              </div>
+            </details>
+          </article>
+        `,
+        info_soon: "У цьому розділі регулярно додаватимуться нові інструкції, відповіді на часті запитання та корисні поради для користувачів macOS.",
+        info_c_title: "Потрібна допомога зі встановленням?",
+        info_c_text: "Якщо на якомусь кроці виникло питання або на вашій версії macOS вікно виглядає інакше, просто напишіть через форму - підкажу все по кроках.",
         c_text: "Незалежний проєкт із розробки легких нативних додатків для macOS. З питань, пропозицій і повідомлень про помилки використовуйте форму зворотного зв'язку, пошту або GitHub Issues.",
         c_write_btn: "Написати повідомлення",
         c_issues: "Повідомити про помилку",
@@ -2331,6 +2501,7 @@
         tab_home: "Home",
         tab_contact: "Contact",
         tab_apps: "Apps",
+        tab_info: "More Info",
         tab_donate: "Support Financially",
         search_label: "Search",
         search_ph: "Search",
@@ -2379,7 +2550,70 @@
         h_v1_sub: "macOS 13+ - Apple Silicon, Intel up to 26 Tahoe",
         gh_page: "GitHub Repository",
         gh_page_sub: "Details, screenshots & SHA-256",
-        gatekeeper: "First launch: try opening the app, click Done, then go to System Settings → Privacy & Security → Open Anyway (on macOS 13-14, right-click → Open also works).",
+        gatekeeper: "First launch: try opening the app, click Done, then go to System Settings → Privacy & Security → Open Anyway (on macOS 13-14, right-click → Open also works). <button class=\"card-note-link\" type=\"button\" onclick=\"switchTab('info')\">Full guide →</button>",
+        info_eyebrow: "Guides & Notes",
+        info_title: "Additional Information",
+        info_meta: "Simple step-by-step guides for installing, launching, and using IceUmbra apps on macOS",
+        info_html: `
+          <article class="blog-post">
+            <div class="blog-post-tags">
+              <span class="blog-tag">Guide</span>
+              <span class="blog-tag">macOS 13-26</span>
+              <span class="blog-tag is-green">Takes 1 minute</span>
+            </div>
+            <h2>How to Install and Launch IceUmbra Apps on macOS</h2>
+            <p class="blog-post-intro">Installing IceUmbra apps is quick and simple. On the very first launch, macOS asks you to confirm opening once - this is a standard system check, not an error. Just follow the steps below:</p>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">1</span>
+                <div class="step-content"><strong>Download the .dmg file.</strong> Go to the Apps tab and download the official installer from GitHub (for example, <code>Harmony-1.0.dmg</code>).</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div class="step-content"><strong>Move the app to Applications.</strong> Double-click the downloaded <code>.dmg</code> and drag the app icon into the <strong>Applications</strong> folder. You can then close the image window and move the <code>.dmg</code> to the Trash.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">3</span>
+                <div class="step-content"><strong>Try opening the app.</strong> Launch it from Applications. If macOS displays a notice window, simply click <strong>Done</strong> - nothing is broken.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">4</span>
+                <div class="step-content"><strong>Open System Settings.</strong> Click the Apple logo &#63743; in the top-left corner → <strong>System Settings</strong> → <strong>Privacy &amp; Security</strong>.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">5</span>
+                <div class="step-content"><strong>Allow launch.</strong> Scroll down to the <strong>Security</strong> section. You will see a note about the app - click <strong>Open Anyway</strong> and confirm with your Mac password or Touch ID.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">6</span>
+                <div class="step-content"><strong>All set!</strong> The app will open normally. You only have to do this <strong>once</strong> - after that, it opens with a regular double-click.</div>
+              </li>
+            </ol>
+
+            <div class="info-note-box is-soft">
+              <strong>Shortcut for macOS 13 Ventura &amp; macOS 14 Sonoma</strong>
+              In Applications, <strong>right-click</strong> (or <code>Control</code>-click) the app icon → choose <strong>Open</strong> → click <strong>Open</strong> again to confirm.
+            </div>
+
+            <div class="info-note-box">
+              <strong>Why does macOS ask?</strong>
+              Free independent IceUmbra apps do not use a paid annual Apple Developer subscription. macOS Gatekeeper simply asks once to confirm that you downloaded the app intentionally. Once confirmed, macOS remembers your choice.
+            </div>
+
+            <details class="guide-details">
+              <summary>For advanced users: verify SHA-256 checksum</summary>
+              <div class="guide-details-body">
+                If you want to verify that the downloaded file matches the official GitHub release, open Terminal and run:
+                <code class="code-line">shasum -a 256 ~/Downloads/Harmony-1.0.dmg</code>
+                Compare the output string with the SHA-256 checksum listed on the GitHub release page - they should match completely.
+              </div>
+            </details>
+          </article>
+        `,
+        info_soon: "New guides, answers to common questions, and helpful macOS tips will be added to this section regularly.",
+        info_c_title: "Need help with installation?",
+        info_c_text: "If you have a question on any step or your macOS version looks slightly different, send a message through the form and I will walk you through it.",
         c_text: "Independent project focused on fast native apps for macOS. For questions, suggestions, or bug reports, use the feedback form, email, or GitHub Issues.",
         c_write_btn: "Send a Message",
         c_issues: "Report an Issue",
@@ -2426,7 +2660,7 @@
             <p>2.3. IceUmbra desktop apps for macOS run locally on your Mac and do not transmit hidden telemetry, personal files, or advertising identifiers.</p>
           </div>
           <div class="doc-section">
-            <h2>3. Local Storage & No Advertising</h2>
+            <h2>3. Local Storage &amp; No Advertising</h2>
             <p>3.1. The Site does not use ad networks, advertising cookies, trackers, or third-party analytics platforms.</p>
             <p>3.2. Browser local storage (localStorage) stores only your chosen interface language (key <code>iceumbra_lang</code>). This value stays on your device and is not used for tracking.</p>
             <p>3.3. You may restrict or clear local storage and cookies in your browser settings at any time.</p>
@@ -2441,13 +2675,13 @@
             </ul>
           </div>
           <div class="doc-section">
-            <h2>5. Storage & Security</h2>
+            <h2>5. Storage &amp; Security</h2>
             <p>5.1. All communication between your browser and the Site is encrypted over HTTPS. Feedback submissions are transmitted securely solely to receive and answer your message.</p>
             <p>5.2. Personal data is never sold or shared with third parties except as technically required to deliver the message or required by law.</p>
             <p>5.3. Inquiries are retained only as long as needed to respond and resolve the issue.</p>
           </div>
           <div class="doc-section">
-            <h2>6. Updates, Withdrawal & Deletion</h2>
+            <h2>6. Updates, Withdrawal &amp; Deletion</h2>
             <p>6.1. You may request correction or deletion of submitted contact information, or withdraw consent, by sending a note via the feedback form or emailing <strong>infiniti.enterprise@outlook.com</strong>.</p>
           </div>
           <div class="doc-section">
@@ -2482,8 +2716,8 @@
         { tab: "home", title: "Главная - IceUmbra", desc: "Более 15 лет опыта в создании и тестировании ПО, open-source и macOS.", kw: "iceumbra главная опыт open-source swift swiftui appkit electron вес" },
         { tab: "contact", title: "Контакты и обратная связь", desc: "Почта infiniti.enterprise@outlook.com, YouTube, GitHub Issues и форма.", kw: "контакты почта email youtube github issues написать сообщение поддержка ошибка" },
         { tab: "apps", title: "Гармония (Harmony) - аудиоплеер", desc: "MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF, M3U8. 10 FFT-анализаторов, 3 темы.", kw: "гармония harmony плеер музыка аудио mp3 flac alac wav m3u8 fft анализатор темы скачать dmg" },
-        { tab: "apps", title: "Первый запуск (Gatekeeper)", desc: "Системные настройки - Конфиденциальность и безопасность - Всё равно открыть.", kw: "первый запуск gatekeeper не открывается разработчик ошибка безопасность" },
         { tab: "apps", title: "GitHub и SHA-256", desc: "Официальные релизы Harmony 1.0, скриншоты и проверка контрольной суммы.", kw: "github sha-256 релиз версия 1.0 universal binary intel tahoe ventura" },
+        { tab: "info", title: "Как установить и запустить программы на macOS", desc: "Пошаговая инструкция: .dmg, Программы, Всё равно открыть, проверка SHA-256.", kw: "инструкция установка первый запуск gatekeeper не открывается не подписано разработчик всё равно открыть разрешить безопасность системные настройки applications dmg sha-256 shasum блог дополнительная информация помощь" },
         { tab: "donate", title: "Поддержать проект финансово (PayPal)", desc: "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.", kw: "поддержать финансово донат paypal спасибо помощь" },
         { tab: "about", title: "Информация о проекте IceUmbra", desc: "История с Windows (25+ лет), Linux и macOS (15+ лет), Freeware и GNU AGPLv3.", kw: "информация о проекте история windows linux macos энтузиазм бесплатные программы альтернатива лицензия agplv3 freeware закрытый открытый код" },
         { tab: "privacy", title: "Политика конфиденциальности", desc: "Обработка данных формы обратной связи, отсутствие рекламы и телеметрии.", kw: "конфиденциальность политика персональные данные cookie localstorage защита" }
@@ -2492,8 +2726,8 @@
         { tab: "home", title: "Головна - IceUmbra", desc: "Понад 15 років досвіду у створенні й тестуванні ПЗ, open-source та macOS.", kw: "iceumbra головна досвід open-source swift swiftui appkit electron вага" },
         { tab: "contact", title: "Контакти та зворотний зв'язок", desc: "Пошта infiniti.enterprise@outlook.com, YouTube, GitHub Issues та форма.", kw: "контакти пошта email youtube github issues написати повідомлення підтримка помилка" },
         { tab: "apps", title: "Гармонія (Harmony) - аудіоплеєр", desc: "MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF, M3U8. 10 FFT-аналізаторів, 3 теми.", kw: "гармонія harmony плеєр музика аудіо mp3 flac alac wav m3u8 fft аналізатор теми завантажити dmg" },
-        { tab: "apps", title: "Перший запуск (Gatekeeper)", desc: "Системні параметри - Конфіденційність і безпека - Все одно відкрити.", kw: "перший запуск gatekeeper не відкривається розробник помилка безпека" },
         { tab: "apps", title: "GitHub та SHA-256", desc: "Офіційні релізи Harmony 1.0, скріншоти та перевірка контрольної суми.", kw: "github sha-256 реліз версія 1.0 universal binary intel tahoe ventura" },
+        { tab: "info", title: "Як встановити й запустити програми на macOS", desc: "Покрокова інструкція: .dmg, Програми, Все одно відкрити, перевірка SHA-256.", kw: "інструкція встановлення перший запуск gatekeeper не відкривається не підписано розробник все одно відкрити дозволити безпека системні параметри applications dmg sha-256 shasum блог додаткова інформація допомога" },
         { tab: "donate", title: "Підтримати проєкт фінансово (PayPal)", desc: "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.", kw: "підтримати фінансово донат paypal дякую допомога" },
         { tab: "about", title: "Інформація про проєкт IceUmbra", desc: "Історія з Windows (25+ років), Linux і macOS (15+ років), Freeware та GNU AGPLv3.", kw: "інформація про проєкт історія windows linux macos ентузіазм безкоштовні програми альтернатива ліцензія agplv3 freeware закритий відкритий код" },
         { tab: "privacy", title: "Політика конфіденційності", desc: "Обробка даних форми зворотного зв'язку, відсутність реклами й телеметрії.", kw: "конфіденційність політика персональні дані cookie localstorage захист" }
@@ -2502,8 +2736,8 @@
         { tab: "home", title: "Home - IceUmbra", desc: "Over 15 years creating & testing software, open-source & native macOS apps.", kw: "iceumbra home experience open-source swift swiftui appkit electron weight" },
         { tab: "contact", title: "Contact & Feedback", desc: "Email infiniti.enterprise@outlook.com, YouTube, GitHub Issues, and form.", kw: "contact email youtube github issues message support bug feedback" },
         { tab: "apps", title: "Harmony - Native Audio Player", desc: "MP3, FLAC, M4A, AAC, WAV, AIFF, ALAC, MP4, CAF, M3U8. 10 FFT visualizers, 3 themes.", kw: "harmony audio music player mp3 flac alac wav m3u8 fft visualizer themes download dmg" },
-        { tab: "apps", title: "First Launch (Gatekeeper)", desc: "System Settings - Privacy & Security - Open Anyway.", kw: "first launch gatekeeper cannot open developer warning security" },
         { tab: "apps", title: "GitHub & SHA-256", desc: "Official Harmony 1.0 releases, screenshots, and checksum verification.", kw: "github sha-256 release version 1.0 universal binary intel tahoe ventura" },
+        { tab: "info", title: "How to Install & Launch IceUmbra Apps on macOS", desc: "Step-by-step guide: .dmg, Applications, Open Anyway, SHA-256 verification.", kw: "guide install first launch gatekeeper cannot open unsigned developer open anyway allow security system settings applications dmg sha-256 shasum blog more info help" },
         { tab: "donate", title: "Support Financially (PayPal)", desc: "One-click copy for PayPal address infiniti.enterprise@outlook.com.", kw: "donate support financially paypal help thanks" },
         { tab: "about", title: "About the IceUmbra Project", desc: "25+ years since Windows, Linux & macOS (15+ years), Freeware & GNU AGPLv3.", kw: "about project history windows linux macos enthusiasm free software alternative license agplv3 freeware closed open source" },
         { tab: "privacy", title: "Privacy Policy", desc: "Feedback form handling, no advertising, no trackers or hidden telemetry.", kw: "privacy policy personal data cookie localstorage protection" }
@@ -2576,7 +2810,7 @@
           }
         } catch (_) {}
       }
-      if (tab === "about" || tab === "privacy") {
+      if (tab === "info" || tab === "about" || tab === "privacy") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
@@ -2622,6 +2856,7 @@
         home: I18N[currentLang].tab_home,
         contact: I18N[currentLang].tab_contact,
         apps: I18N[currentLang].tab_apps,
+        info: I18N[currentLang].tab_info,
         donate: I18N[currentLang].tab_donate,
         about: I18N[currentLang].foot_about,
         privacy: I18N[currentLang].foot_privacy
