@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <!-- Google tag + Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      gtag("consent", "default", {
+        analytics_storage: saved === "accepted" ? "granted" : "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>IceUmbra - Нативные приложения для macOS</title>
@@ -1354,7 +1372,65 @@
     .doc-callout p { font-size: 13.2px; line-height: 1.58; color: #414852; margin: 0; }
     .doc-callout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; max-width: 100%; }
 
-    /* Floating Support Button (Bottom-Right) */
+    /* Cookie Consent Banner (Bottom-Left, Minimal) */
+    .cookie-banner {
+      position: fixed;
+      left: 24px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      max-width: calc(100vw - 120px);
+      background: var(--surface);
+      border: 1px solid #d8dce2;
+      border-radius: 10px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.12), 0 1px 4px rgba(0, 0, 0, 0.04);
+      padding: 10px 12px 10px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 910;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cookie-banner.is-visible { display: flex; }
+    .cookie-banner.is-open { opacity: 1; transform: translateY(0); }
+
+    .ck-text {
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    .ck-btn-accept {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #3c94ee 0%, var(--accent) 55%, var(--accent-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 7px rgba(25, 100, 184, 0.24);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    }
+
+    .ck-btn-accept:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(25, 100, 184, 0.30);
+    }
+
+        /* Mobile Safety & Polish */
+    body { overflow-x: clip; }
+    h1, h2, h3 { overflow-wrap: break-word; }
+
+        /* Floating Support Button (Bottom-Right) */
     .support-fab {
       position: fixed;
       right: 24px;
@@ -1644,6 +1720,36 @@
       .copy-pill { font-size: 12.5px; padding: 8px 14px; }
       .btn-primary, .msg-btn { padding: 0 16px; font-size: 13px; }
     }
+    @media (max-width: 780px) {
+      .lang-btn { padding: 7px 12px; font-size: 11.5px; }
+      .btn-primary, .msg-btn { max-width: 100%; }
+      .support-fab { transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease, bottom 0.2s ease; }
+      .cookie-banner {
+        left: 12px;
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        max-width: none;
+        padding: 10px 12px 10px 14px;
+        gap: 10px;
+      }
+      .ck-text { font-size: 12.5px; }
+      .ck-btn-accept { height: 36px; padding: 0 15px; font-size: 12.8px; }
+      body.cookie-open .support-fab {
+        bottom: calc(var(--cookie-h, 64px) + 18px + env(safe-area-inset-bottom));
+      }
+      body.cookie-open footer {
+        padding-bottom: calc(var(--cookie-h, 64px) + 80px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 360px) {
+      .tab-btn { padding: 7px 8px 8px; font-size: 11.8px; }
+      .cookie-banner { padding: 9px 10px 9px 12px; gap: 8px; }
+      .ck-text { font-size: 12px; }
+      .ck-btn-accept { padding: 0 12px; font-size: 12.2px; }
+      .hero-card h1 { font-size: 20px; }
+      .doc-card h1 { font-size: 19px; }
+    }
   </style>
   <meta name="yandex-verification" content="9287afb22d2f23a0" />
 </head>
@@ -1832,7 +1938,7 @@
           </div>
           <div class="stat-card is-green">
             <div class="stat-num">0</div>
-            <div class="stat-lbl" data-i18n="stat_4">рекламы, аналитики, трекеров и Electron</div>
+            <div class="stat-lbl" data-i18n="stat_4">рекламы, подписок и Electron</div>
           </div>
         </div>
 
@@ -2336,6 +2442,12 @@
     </div>
   </section>
 
+  <!-- Cookie Consent Banner (Bottom-Left) -->
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie" aria-live="polite">
+    <span class="ck-text" data-i18n="ck_text">Наш сайт использует файлы cookie.</span>
+    <button type="button" class="ck-btn-accept" onclick="setCookieConsent('accepted')" data-i18n="ck_accept">Принять</button>
+  </aside>
+
   <footer>
     <div class="footer-inner">
       <span>&copy; 2026 <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">Все права защищены.</span></span>
@@ -2373,7 +2485,7 @@
         stat_1: "лет опыта в создании и тестировании ПО, open-source и macOS",
         stat_2: "нативный код на Swift, SwiftUI и AppKit",
         stat_3: "архитектуры: Apple Silicon и Intel (Universal Binary)",
-        stat_4: "рекламы, аналитики, трекеров и Electron",
+        stat_4: "рекламы, подписок и Electron",
         svg_q1: "Отклик интерфейса",
         svg_q2: "Экономия памяти и батареи",
         svg_q3: "Приватность и чистота кода",
@@ -2515,46 +2627,51 @@
         priv_html: `
           <div class="doc-section">
             <h2>1. Общие положения</h2>
-            <p>1.1. Настоящая Политика обработки персональных данных (далее - «Политика») определяет порядок сбора, хранения, обработки и защиты персональных данных пользователей официального сайта проекта IceUmbra (далее - «Оператор»), доступного в сети Интернет по адресу: https://iceumbra-pro.github.io (далее - «Сайт»).</p>
-            <p>1.2. Соблюдение прав и свобод человека при обработке персональных данных, включая защиту неприкосновенности частной жизни и личной тайны, является приоритетным принципом работы проекта IceUmbra.</p>
-            <p>1.3. Использование Сайта, включая просмотр страниц и добровольную отправку сообщений через форму обратной связи, означает ознакомление Пользователя с настоящей Политикой. В предусмотренных законодательством случаях обработка персональных данных осуществляется на основании согласия Пользователя или иного законного основания.</p>
+            <p>1.1. Настоящая Политика конфиденциальности и обработки персональных данных (далее - «Политика») определяет порядок сбора, хранения, обработки и защиты данных пользователей официального сайта проекта IceUmbra (далее - «Оператор»), доступного по адресу: https://iceumbra-pro.github.io (далее - «Сайт»).</p>
+            <p>1.2. Соблюдение прав и свобод человека при обработке данных, включая неприкосновенность частной жизни, является приоритетным принципом работы проекта IceUmbra.</p>
+            <p>1.3. Использование Сайта, включая просмотр страниц и добровольную отправку сообщений через форму обратной связи, означает ознакомление Пользователя с настоящей Политикой. Подключение аналитических файлов cookie осуществляется только с согласия Пользователя.</p>
           </div>
           <div class="doc-section">
             <h2>2. Состав обрабатываемых данных</h2>
-            <p>2.1. Оператор обрабатывает только те персональные данные, которые Пользователь добровольно указывает при отправке сообщения через форму обратной связи:</p>
+            <p>2.1. Через форму обратной связи обрабатываются только те данные, которые Пользователь указывает добровольно:</p>
             <ul>
               <li>имя или псевдоним;</li>
               <li>контактные данные для ответа: адрес электронной почты (e-mail) и/или имя пользователя в Telegram;</li>
               <li>текст вопроса, предложения или сообщения об ошибке.</li>
             </ul>
             <p>2.2. Сайт размещён на инфраструктуре GitHub Pages. При загрузке страниц хостинг-провайдер GitHub может автоматически обрабатывать стандартные технические журналы соединения (например, IP-адрес, тип и версию браузера, дату и время запроса) в соответствии с собственной политикой конфиденциальности GitHub.</p>
-            <p>2.3. Настольные приложения IceUmbra для macOS работают локально на компьютере Пользователя и не отправляют скрытую телеметрию, личные файлы или рекламные идентификаторы.</p>
+            <p>2.3. При условии согласия Пользователя через баннер cookie на Сайте активируется система веб-аналитики <strong>Google Analytics 4</strong> (тег Google <code>GTM-W9GZZ55X</code>). Она может обрабатывать обезличенные статистические сведения: просмотренные страницы, время посещения, источник перехода, тип устройства, браузер, язык интерфейса и приблизительный регион.</p>
+            <p>2.4. Настольные приложения IceUmbra для macOS работают локально на компьютере Пользователя и <strong>не содержат рекламы, аналитики и скрытой телеметрии</strong>, а также не передают личные файлы или рекламные идентификаторы.</p>
           </div>
           <div class="doc-section">
-            <h2>3. Локальное хранение настроек и отсутствие рекламы</h2>
-            <p>3.1. Сайт не использует рекламные сети, рекламные трекеры и сторонние системы аналитики. На Сайте отсутствуют рекламные cookie-файлы.</p>
-            <p>3.2. Для удобства работы в локальном хранилище браузера (localStorage) сохраняется исключительно выбранный Пользователем язык интерфейса (ключ <code>iceumbra_lang</code>). Эти данные не покидают устройство Пользователя и не используются для отслеживания.</p>
-            <p>3.3. Пользователь вправе ограничить или очистить локальное хранилище и файлы cookie в настройках своего браузера в любой момент.</p>
+            <h2>3. Файлы cookie, локальное хранилище и отсутствие рекламы</h2>
+            <p>3.1. На Сайте <strong>отсутствуют рекламные сети</strong>, рекламные cookie-файлы, системы ремаркетинга и передача данных рекламодателям. Параметры рекламного хранения в Google Consent Mode всегда отключены.</p>
+            <p>3.2. В локальном хранилище браузера (localStorage) сохраняются только два служебных параметра, которые не покидают устройство Пользователя:</p>
+            <ul>
+              <li><code>iceumbra_lang</code> - выбранный язык интерфейса сайта (RU, UK или EN);</li>
+              <li><code>iceumbra_cookie_consent</code> - отметка о принятии уведомления о cookie.</li>
+            </ul>
+            <p>3.3. Аналитические cookie-файлы Google Analytics 4 включаются <strong>после нажатия кнопки «Принять»</strong> в уведомлении о cookie. Вы также можете ограничить или очистить файлы cookie и локальное хранилище в настройках вашего браузера в любой момент.</p>
           </div>
           <div class="doc-section">
             <h2>4. Цели обработки данных</h2>
             <ul>
-              <li>обеспечение корректной работы Сайта и предоставление доступа к информации и ссылкам на официальные релизы;</li>
+              <li>обеспечение корректной работы Сайта и доступа к информации и ссылкам на официальные релизы;</li>
               <li>рассмотрение вопросов, предложений и сообщений об ошибках, направленных через форму обратной связи;</li>
               <li>направление ответов Пользователям по указанным контактным данным;</li>
-              <li>улучшение качества, стабильности и удобства приложений IceUmbra.</li>
+              <li>обобщённый анализ посещаемости Сайта (только при наличии согласия) для улучшения структуры, документации и приложений IceUmbra.</li>
             </ul>
           </div>
           <div class="doc-section">
             <h2>5. Порядок хранения и защиты данных</h2>
             <p>5.1. Передача данных между браузером Пользователя и Сайтом защищена протоколом HTTPS. Сообщения из формы обратной связи передаются по зашифрованному соединению исключительно для получения и обработки обращения.</p>
-            <p>5.2. Оператор не продаёт персональные данные Пользователей и не передаёт их третьим лицам, за исключением случаев, технически необходимых для доставки сообщения (инфраструктура обработки формы) или прямо предусмотренных действующим законодательством.</p>
+            <p>5.2. Оператор не продаёт персональные данные Пользователей и не передаёт их третьим лицам, за исключением случаев, технически необходимых для работы используемых сервисов (GitHub Pages, инфраструктура доставки формы и - при согласии Пользователя - Google Analytics 4) или прямо предусмотренных действующим законодательством.</p>
             <p>5.3. Данные обращений хранятся только в течение срока, необходимого для ответа и решения вопроса, если иной срок не установлен законодательством.</p>
           </div>
           <div class="doc-section">
             <h2>6. Изменение, отзыв согласия и удаление данных</h2>
             <p>6.1. Пользователь вправе запросить уточнение, удаление ранее отправленных данных или отозвать согласие на их обработку, направив сообщение через форму обратной связи или на электронную почту <strong>infiniti.enterprise@outlook.com</strong> с пометкой «Отзыв согласия на обработку персональных данных» или «Актуализация персональных данных».</p>
-            <p>6.2. Такие обращения рассматриваются в разумные сроки в соответствии с требованиями действующего законодательства.</p>
+            <p>6.2. Ограничить или удалить сохранённые файлы cookie и локальное хранилище можно в любой момент в настройках вашего браузера.</p>
           </div>
           <div class="doc-section">
             <h2>7. Контакты и обратная связь</h2>
@@ -2579,6 +2696,9 @@
         rights: "Все права защищены.",
         foot_about: "Информация о проекте",
         foot_privacy: "Конфиденциальность",
+        ck_aria: "Уведомление о cookie",
+        ck_text: "Наш сайт использует файлы cookie.",
+        ck_accept: "Принять",
         copied: "Скопировано в буфер!"
       },
       uk: {
@@ -2602,7 +2722,7 @@
         stat_1: "років досвіду у створенні й тестуванні ПЗ, open-source і macOS",
         stat_2: "нативний код на Swift, SwiftUI та AppKit",
         stat_3: "архітектури: Apple Silicon та Intel (Universal Binary)",
-        stat_4: "реклами, аналітики, трекерів і Electron",
+        stat_4: "реклами, підписок і Electron",
         svg_q1: "Відгук інтерфейсу",
         svg_q2: "Економія пам'яті та батареї",
         svg_q3: "Приватність і чистота коду",
@@ -2744,26 +2864,31 @@
         priv_html: `
           <div class="doc-section">
             <h2>1. Загальні положення</h2>
-            <p>1.1. Ця Політика обробки персональних даних (далі - «Політика») визначає порядок збору, зберігання, обробки та захисту персональних даних користувачів офіційного сайту проєкту IceUmbra (далі - «Оператор»), доступного в мережі Інтернет за адресою: https://iceumbra-pro.github.io (далі - «Сайт»).</p>
-            <p>1.2. Дотримання прав і свобод людини під час обробки персональних даних, включно із захистом недоторканності приватного життя, є пріоритетним принципом роботи проєкту IceUmbra.</p>
-            <p>1.3. Використання Сайту, включно з переглядом сторінок і добровільним надсиланням повідомлень через форму зворотного зв'язку, означає ознайомлення Користувача з цією Політикою.</p>
+            <p>1.1. Ця Політика конфіденційності та обробки персональних даних (далі - «Політика») визначає порядок збору, зберігання, обробки та захисту даних користувачів офіційного сайту проєкту IceUmbra (далі - «Оператор»), доступного за адресою: https://iceumbra-pro.github.io (далі - «Сайт»).</p>
+            <p>1.2. Дотримання прав і свобод людини під час обробки даних, включно із захистом недоторканності приватного життя, є пріоритетним принципом роботи проєкту IceUmbra.</p>
+            <p>1.3. Використання Сайту, включно з переглядом сторінок і добровільним надсиланням повідомлень через форму зворотного зв'язку, означає ознайомлення Користувача з цією Політикою. Аналітичні файли cookie активуються лише за згодою Користувача.</p>
           </div>
           <div class="doc-section">
             <h2>2. Склад даних, що обробляються</h2>
-            <p>2.1. Оператор обробляє лише ті дані, які Користувач добровільно вказує у формі зворотного зв'язку:</p>
+            <p>2.1. Через форму зворотного зв'язку обробляються лише ті дані, які Користувач вказує добровільно:</p>
             <ul>
               <li>ім'я або псевдонім;</li>
               <li>контактні дані для відповіді: адреса електронної пошти (e-mail) та/або ім'я користувача в Telegram;</li>
               <li>текст запитання, пропозиції або повідомлення про помилку.</li>
             </ul>
-            <p>2.2. Сайт розміщено на інфраструктурі GitHub Pages. Під час завантаження сторінок провайдер GitHub може автоматично обробляти стандартні технічні журнали з'єднання відповідно до власної політики конфіденційності GitHub.</p>
-            <p>2.3. Десктопні додатки IceUmbra для macOS працюють локально на комп'ютері Користувача й не надсилають приховану телеметрію, особисті файли чи рекламні ідентифікатори.</p>
+            <p>2.2. Сайт розміщено на інфраструктурі GitHub Pages. Під час завантаження сторінок провайдер GitHub може автоматично обробляти стандартні технічні журнали з'єднання (наприклад, IP-адресу, тип і версію браузера, дату та час запиту) відповідно до власної політики конфіденційності GitHub.</p>
+            <p>2.3. За умови згоди Користувача через банер cookie на Сайті активується система веб-аналітики <strong>Google Analytics 4</strong> (тег Google <code>GTM-W9GZZ55X</code>). Вона може обробляти знеособлені статистичні відомості: переглянуті сторінки, тривалість візиту, джерело переходу, тип пристрою, браузер, мову інтерфейсу та орієнтовний регіон.</p>
+            <p>2.4. Десктопні додатки IceUmbra для macOS працюють локально на комп'ютері Користувача та <strong>не містять реклами, аналітики й прихованої телеметрії</strong>, а також не передають особисті файли чи рекламні ідентифікатори.</p>
           </div>
           <div class="doc-section">
-            <h2>3. Локальне зберігання налаштувань і відсутність реклами</h2>
-            <p>3.1. Сайт не використовує рекламні мережі, рекламні трекери та сторонні системи аналітики.</p>
-            <p>3.2. У локальному сховищі браузера (localStorage) зберігається виключно обрана Користувачем мова інтерфейсу (ключ <code>iceumbra_lang</code>). Ці дані не передаються на сервер і не використовуються для відстеження.</p>
-            <p>3.3. Користувач може обмежити або очистити локальне сховище й файли cookie в налаштуваннях браузера у будь-який момент.</p>
+            <h2>3. Файли cookie, локальне сховище та відсутність реклами</h2>
+            <p>3.1. На Сайті <strong>відсутні рекламні мережі</strong>, рекламні cookie-файли, системи ремаркетингу та передача даних рекламодавцям. Параметри рекламного зберігання в Google Consent Mode завжди вимкнено.</p>
+            <p>3.2. У локальному сховищі браузера (localStorage) зберігаються лише два службові параметри, які не покидають пристрій Користувача:</p>
+            <ul>
+              <li><code>iceumbra_lang</code> - обрана мова інтерфейсу сайту (RU, UK або EN);</li>
+              <li><code>iceumbra_cookie_consent</code> - позначка про прийняття сповіщення про cookie.</li>
+            </ul>
+            <p>3.3. Аналітичні cookie-файли Google Analytics 4 вмикаються <strong>після натискання кнопки «Прийняти»</strong> у сповіщенні про cookie. Ви також можете обмежити або очистити файли cookie та локальне сховище в налаштуваннях вашого браузера у будь-який момент.</p>
           </div>
           <div class="doc-section">
             <h2>4. Цілі обробки даних</h2>
@@ -2771,18 +2896,19 @@
               <li>забезпечення коректної роботи Сайту та доступу до офіційних релізів;</li>
               <li>розгляд запитань, пропозицій і повідомлень про помилки;</li>
               <li>надсилання відповідей Користувачам за вказаними контактами;</li>
-              <li>покращення якості, стабільності та зручності додатків IceUmbra.</li>
+              <li>узагальнений аналіз відвідуваності Сайту (лише за наявності згоди) для покращення структури, документації та додатків IceUmbra.</li>
             </ul>
           </div>
           <div class="doc-section">
             <h2>5. Порядок зберігання та захисту даних</h2>
             <p>5.1. Передача даних захищена протоколом HTTPS. Повідомлення з форми зворотного зв'язку передаються зашифрованим каналом виключно для опрацювання звернення.</p>
-            <p>5.2. Оператор не продає персональні дані та не передає їх третім особам, крім випадків, технічно необхідних для доставки повідомлення або передбачених законодавством.</p>
+            <p>5.2. Оператор не продає персональні дані та не передає їх третім особам, крім випадків, технічно необхідних для роботи сервісів (GitHub Pages, інфраструктура доставки форми та - за згодою Користувача - Google Analytics 4) або передбачених законодавством.</p>
             <p>5.3. Дані звернень зберігаються лише протягом строку, необхідного для відповіді та вирішення питання.</p>
           </div>
           <div class="doc-section">
             <h2>6. Зміна, відкликання згоди та видалення даних</h2>
             <p>6.1. Користувач має право запросити уточнення, видалення даних або відкликати згоду на їх обробку, надіславши повідомлення через форму зворотного зв'язку або на <strong>infiniti.enterprise@outlook.com</strong> з відповідною позначкою.</p>
+            <p>6.2. Обмежити або видалити збережені файли cookie та локальне сховище можна у будь-який момент у налаштуваннях вашого браузера.</p>
           </div>
           <div class="doc-section">
             <h2>7. Контакти та зворотний зв'язок</h2>
@@ -2807,6 +2933,9 @@
         rights: "Усі права захищено.",
         foot_about: "Інформація про проєкт",
         foot_privacy: "Конфіденційність",
+        ck_aria: "Сповіщення про cookie",
+        ck_text: "Наш сайт використовує файли cookie.",
+        ck_accept: "Прийняти",
         copied: "Скопійовано в буфер!"
       },
       en: {
@@ -2830,7 +2959,7 @@
         stat_1: "years creating & testing software, open-source & macOS",
         stat_2: "native Swift, SwiftUI, and AppKit code",
         stat_3: "architectures: Apple Silicon & Intel (Universal Binary)",
-        stat_4: "ads, analytics, trackers, or Electron bloat",
+        stat_4: "ads, subscriptions, or Electron bloat",
         svg_q1: "Interface responsiveness",
         svg_q2: "Memory & battery efficiency",
         svg_q3: "Privacy & code clarity",
@@ -2972,9 +3101,9 @@
         priv_html: `
           <div class="doc-section">
             <h2>1. General Provisions</h2>
-            <p>1.1. This Privacy Policy describes how personal data is collected, stored, processed, and protected on the official IceUmbra website available at https://iceumbra-pro.github.io (the "Site").</p>
+            <p>1.1. This Privacy Policy describes how data is collected, stored, processed, and protected on the official IceUmbra website available at https://iceumbra-pro.github.io (the "Site").</p>
             <p>1.2. Respecting user privacy and personal data rights is a core principle of the IceUmbra project.</p>
-            <p>1.3. Using the Site, including browsing pages and voluntarily sending a message via the feedback form, means you have reviewed this Policy.</p>
+            <p>1.3. Using the Site, including browsing pages and voluntarily sending a message via the feedback form, means you have reviewed this Policy. Analytics cookies are enabled only with your consent.</p>
           </div>
           <div class="doc-section">
             <h2>2. Data We Process</h2>
@@ -2984,14 +3113,19 @@
               <li>contact details for replying: email address and/or Telegram username;</li>
               <li>message text.</li>
             </ul>
-            <p>2.2. The Site is hosted on GitHub Pages. When loading pages, GitHub may process standard technical connection logs under GitHub's own privacy policy.</p>
-            <p>2.3. IceUmbra desktop apps for macOS run locally on your Mac and do not transmit hidden telemetry, personal files, or advertising identifiers.</p>
+            <p>2.2. The Site is hosted on GitHub Pages. When loading pages, GitHub may process standard technical connection logs (such as IP address, browser type, and request timestamp) under GitHub's own privacy policy.</p>
+            <p>2.3. Only if you give consent via the cookie banner, the Site enables <strong>Google Analytics 4</strong> (Google tag <code>GTM-W9GZZ55X</code>). It may process aggregated visit statistics such as pages viewed, visit duration, referrer, device type, browser, interface language, and approximate region.</p>
+            <p>2.4. IceUmbra desktop apps for macOS run locally on your Mac and contain <strong>no ads, no analytics, and no hidden telemetry</strong>, and never transmit personal files or advertising identifiers.</p>
           </div>
           <div class="doc-section">
-            <h2>3. Local Storage &amp; No Advertising</h2>
-            <p>3.1. The Site does not use ad networks, advertising cookies, trackers, or third-party analytics platforms.</p>
-            <p>3.2. Browser local storage (localStorage) stores only your chosen interface language (key <code>iceumbra_lang</code>). This value stays on your device and is not used for tracking.</p>
-            <p>3.3. You may restrict or clear local storage and cookies in your browser settings at any time.</p>
+            <h2>3. Cookies, Local Storage &amp; No Advertising</h2>
+            <p>3.1. The Site does <strong>not use advertising networks</strong>, advertising cookies, remarketing, or ad profiling. Google Consent Mode advertising storage flags remain permanently disabled.</p>
+            <p>3.2. Browser local storage (localStorage) keeps only two essential preferences strictly on your device:</p>
+            <ul>
+              <li><code>iceumbra_lang</code> - your selected interface language (RU, UK, or EN);</li>
+              <li><code>iceumbra_cookie_consent</code> - marker that you accepted the cookie notice.</li>
+            </ul>
+            <p>3.3. Google Analytics 4 cookies are enabled <strong>after you click Accept</strong> in the cookie notice. You can also restrict or clear cookies and local storage in your browser settings at any time.</p>
           </div>
           <div class="doc-section">
             <h2>4. Purpose of Processing</h2>
@@ -2999,18 +3133,19 @@
               <li>operating the Site and providing links to official releases;</li>
               <li>reviewing questions, suggestions, and bug reports submitted through the feedback form;</li>
               <li>replying to inquiries using the contact details provided;</li>
-              <li>improving the quality, stability, and usability of IceUmbra apps.</li>
+              <li>measuring aggregated Site traffic (only with your consent) to improve documentation and IceUmbra apps.</li>
             </ul>
           </div>
           <div class="doc-section">
             <h2>5. Storage &amp; Security</h2>
             <p>5.1. All communication between your browser and the Site is encrypted over HTTPS. Feedback submissions are transmitted securely solely to receive and answer your message.</p>
-            <p>5.2. Personal data is never sold or shared with third parties except as technically required to deliver the message or required by law.</p>
+            <p>5.2. Personal data is never sold or shared with third parties except as technically required to operate the Site services (GitHub Pages, form delivery infrastructure, and - with your consent - Google Analytics 4) or required by law.</p>
             <p>5.3. Inquiries are retained only as long as needed to respond and resolve the issue.</p>
           </div>
           <div class="doc-section">
             <h2>6. Updates, Withdrawal &amp; Deletion</h2>
             <p>6.1. You may request correction or deletion of submitted contact information, or withdraw consent, by sending a note via the feedback form or emailing <strong>infiniti.enterprise@outlook.com</strong>.</p>
+            <p>6.2. You can restrict or delete stored cookies and local storage at any time in your browser settings.</p>
           </div>
           <div class="doc-section">
             <h2>7. Contact</h2>
@@ -3035,6 +3170,9 @@
         rights: "All rights reserved.",
         foot_about: "About the Project",
         foot_privacy: "Privacy Policy",
+        ck_aria: "Cookie notice",
+        ck_text: "This site uses cookies.",
+        ck_accept: "Accept",
         copied: "Copied to clipboard!"
       }
     };
@@ -3048,7 +3186,7 @@
         { tab: "info", title: "Как установить и запустить программы на macOS", desc: "Пошаговая инструкция: .dmg, Программы, Всё равно открыть, проверка SHA-256.", kw: "инструкция установка первый запуск gatekeeper не открывается не подписано разработчик всё равно открыть разрешить безопасность системные настройки applications dmg sha-256 shasum блог дополнительная информация помощь" },
         { tab: "donate", title: "Поддержать проект финансово (PayPal)", desc: "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.", kw: "поддержать финансово донат paypal спасибо помощь" },
         { tab: "about", title: "Информация о проекте IceUmbra", desc: "История с Windows (25+ лет), Linux и macOS (15+ лет), Freeware и GNU AGPLv3.", kw: "информация о проекте история windows linux macos энтузиазм бесплатные программы альтернатива лицензия agplv3 freeware закрытый открытый код" },
-        { tab: "privacy", title: "Политика конфиденциальности", desc: "Обработка данных формы обратной связи, отсутствие рекламы и телеметрии.", kw: "конфиденциальность политика персональные данные cookie localstorage защита" }
+        { tab: "privacy", title: "Политика конфиденциальности", desc: "Форма обратной связи, cookie и Google Analytics 4 с согласия, отсутствие рекламы.", kw: "конфиденциальность политика персональные данные cookie localstorage google analytics аналитика согласие защита" }
       ],
       uk: [
         { tab: "home", title: "Головна - IceUmbra", desc: "Понад 15 років досвіду у створенні й тестуванні ПЗ, open-source та macOS.", kw: "iceumbra головна досвід open-source swift swiftui appkit electron вага" },
@@ -3058,7 +3196,7 @@
         { tab: "info", title: "Як встановити й запустити програми на macOS", desc: "Покрокова інструкція: .dmg, Програми, Все одно відкрити, перевірка SHA-256.", kw: "інструкція встановлення перший запуск gatekeeper не відкривається не підписано розробник все одно відкрити дозволити безпека системні параметри applications dmg sha-256 shasum блог додаткова інформація допомога" },
         { tab: "donate", title: "Підтримати проєкт фінансово (PayPal)", desc: "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.", kw: "підтримати фінансово донат paypal дякую допомога" },
         { tab: "about", title: "Інформація про проєкт IceUmbra", desc: "Історія з Windows (25+ років), Linux і macOS (15+ років), Freeware та GNU AGPLv3.", kw: "інформація про проєкт історія windows linux macos ентузіазм безкоштовні програми альтернатива ліцензія agplv3 freeware закритий відкритий код" },
-        { tab: "privacy", title: "Політика конфіденційності", desc: "Обробка даних форми зворотного зв'язку, відсутність реклами й телеметрії.", kw: "конфіденційність політика персональні дані cookie localstorage захист" }
+        { tab: "privacy", title: "Політика конфіденційності", desc: "Форма зворотного зв'язку, cookie та Google Analytics 4 за згодою, відсутність реклами.", kw: "конфіденційність політика персональні дані cookie localstorage google analytics аналітика згода захист" }
       ],
       en: [
         { tab: "home", title: "Home - IceUmbra", desc: "Over 15 years creating & testing software, open-source & native macOS apps.", kw: "iceumbra home experience open-source swift swiftui appkit electron weight" },
@@ -3068,7 +3206,7 @@
         { tab: "info", title: "How to Install & Launch IceUmbra Apps on macOS", desc: "Step-by-step guide: .dmg, Applications, Open Anyway, SHA-256 verification.", kw: "guide install first launch gatekeeper cannot open unsigned developer open anyway allow security system settings applications dmg sha-256 shasum blog more info help" },
         { tab: "donate", title: "Support Financially (PayPal)", desc: "One-click copy for PayPal address infiniti.enterprise@outlook.com.", kw: "donate support financially paypal help thanks" },
         { tab: "about", title: "About the IceUmbra Project", desc: "25+ years since Windows, Linux & macOS (15+ years), Freeware & GNU AGPLv3.", kw: "about project history windows linux macos enthusiasm free software alternative license agplv3 freeware closed open source" },
-        { tab: "privacy", title: "Privacy Policy", desc: "Feedback form handling, no advertising, no trackers or hidden telemetry.", kw: "privacy policy personal data cookie localstorage protection" }
+        { tab: "privacy", title: "Privacy Policy", desc: "Feedback form, cookies & opt-in Google Analytics 4, no advertising.", kw: "privacy policy personal data cookie localstorage google analytics consent settings protection" }
       ]
     };
 
@@ -3113,6 +3251,9 @@
       if (fab) { fab.setAttribute("aria-label", I18N[lang].fb_title); fab.setAttribute("title", I18N[lang].fb_title); }
       const closeBtn = document.getElementById("sp-close-btn");
       if (closeBtn) closeBtn.setAttribute("aria-label", I18N[lang].fb_close);
+      const ckBanner = document.getElementById("cookie-banner");
+      if (ckBanner) ckBanner.setAttribute("aria-label", I18N[lang].ck_aria);
+      if (typeof updateCookieOffset === "function") updateCookieOffset();
       renderSearchResults();
     }
 
@@ -3318,6 +3459,58 @@
           submitBtn.disabled = false;
         });
       });
+    })();
+
+    function updateCookieOffset() {
+      const banner = document.getElementById("cookie-banner");
+      if (!banner || !banner.classList.contains("is-visible")) return;
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty("--cookie-h", h + "px");
+    }
+
+    function openCookieBanner() {
+      const banner = document.getElementById("cookie-banner");
+      if (!banner) return;
+      banner.classList.add("is-visible");
+      document.body.classList.add("cookie-open");
+      updateCookieOffset();
+      requestAnimationFrame(() => {
+        banner.classList.add("is-open");
+        updateCookieOffset();
+      });
+    }
+
+    function closeCookieBanner() {
+      const banner = document.getElementById("cookie-banner");
+      if (!banner) return;
+      banner.classList.remove("is-open");
+      document.body.classList.remove("cookie-open");
+      setTimeout(() => {
+        if (!banner.classList.contains("is-open")) banner.classList.remove("is-visible");
+      }, 240);
+    }
+
+    function setCookieConsent(choice) {
+      const val = choice === "accepted" ? "accepted" : "declined";
+      try { localStorage.setItem("iceumbra_cookie_consent", val); } catch (_) {}
+      if (typeof gtag === "function") {
+        gtag("consent", "update", {
+          analytics_storage: val === "accepted" ? "granted" : "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
+      }
+      closeCookieBanner();
+    }
+
+    (function initCookieBanner() {
+      let saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      if (saved !== "accepted" && saved !== "declined") {
+        openCookieBanner();
+      }
+      window.addEventListener("resize", updateCookieOffset);
     })();
 
     setLang(currentLang);
