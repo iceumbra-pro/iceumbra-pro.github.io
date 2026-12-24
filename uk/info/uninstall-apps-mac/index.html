@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      gtag("consent", "default", {
+        analytics_storage: saved === "accepted" ? "granted" : "denied",
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <title>Видалення програм на Mac: CatCleaner vs AppCleaner | IceUmbra</title>
+  <meta name="description" content="Як повністю видалити програму на Mac без залишків і кешу: де ховаються файли, чесне порівняння з AppCleaner і чому безкоштовний CatCleaner (1.98 МБ) кращий для macOS 13+.">
+  <meta name="keywords" content="видалення програм на Mac, як повністю видалити додаток на macOS, альтернатива AppCleaner, аналог AppCleaner, деінсталятор macOS, видалити залишки програм Mac, кеш і контейнери macOS, CatCleaner, IceUmbra">
+  <meta name="author" content="IceUmbra">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="yandex" content="index, follow">
+  <meta name="apple-mobile-web-app-title" content="IceUmbra">
+  <meta name="theme-color" content="#2781df">
+  <link rel="canonical" href="https://iceumbra-pro.github.io/uk/info/uninstall-apps-mac/">
+  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io/info/uninstall-apps-mac/">
+  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io/uk/info/uninstall-apps-mac/">
+  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io/en/info/uninstall-apps-mac/">
+  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/en/info/uninstall-apps-mac/">
+  <meta property="og:site_name" content="IceUmbra">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Видалення програм на Mac: CatCleaner vs AppCleaner | IceUmbra">
+  <meta property="og:description" content="Як повністю видалити програму на Mac без залишків і кешу: де ховаються файли, чесне порівняння з AppCleaner і чому безкоштовний CatCleaner (1.98 МБ) кращий для macOS 13+.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iceumbra-pro.github.io/uk/info/uninstall-apps-mac/">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image:alt" content="Видалення програм на Mac: порівняння з AppCleaner і CatCleaner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Видалення програм на Mac: CatCleaner vs AppCleaner | IceUmbra">
+  <meta name="twitter:description" content="Як повністю видалити програму на Mac без залишків і кешу: де ховаються файли, чесне порівняння з AppCleaner і чому безкоштовний CatCleaner (1.98 МБ) кращий для macOS 13+.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:image:alt" content="Видалення програм на Mac: порівняння з AppCleaner і CatCleaner">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="icon" type="image/png" href="../../../IceUmbraLogo.png">
+  <link rel="apple-touch-icon" href="../../../IceUmbraLogo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Видалення програм на Mac: чому залишаються залишки й чим CatCleaner кращий за AppCleaner",
+      "description": "Як повністю видалити програму на Mac без залишків і кешу: де ховаються файли, чесне порівняння з AppCleaner і чому безкоштовний CatCleaner (1.98 МБ) кращий для macOS 13+.",
+      "inLanguage": "uk",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra",
+        "url": "https://iceumbra-pro.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IceUmbra",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://iceumbra-pro.github.io/IceUmbraLogo.png"
+        }
+      },
+      "mainEntityOfPage": "https://iceumbra-pro.github.io/uk/info/uninstall-apps-mac/",
+      "image": "https://iceumbra-pro.github.io/IceUmbraLogo.png"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чи безпечно видаляти програми через CatCleaner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Так. За замовчуванням обрано безпечний режим переміщення в Кошик, а вбудований захист системи блокує видалення критично важливих файлів macOS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чим CatCleaner кращий за стандартне видалення через Launchpad або Кошик?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Звичайне видалення стирає лише пакет .app, залишаючи на диску кеш, контейнери й налаштування. CatCleaner акуратно знаходить і прибирає всі пов'язані залишки одразу."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи працює CatCleaner на нових Mac з Apple Silicon (M1-M5) та Intel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Так, реліз зібрано у форматі Universal Binary (arm64 + x86_64): Apple Silicon (macOS 13 Ventura - 27 Golden Gate і вище) та Intel (macOS 13 Ventura - 26 Tahoe)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://iceumbra-pro.github.io/uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Міні-блог",
+          "item": "https://iceumbra-pro.github.io/uk/#info"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Видалення програм на Mac",
+          "item": "https://iceumbra-pro.github.io/uk/info/uninstall-apps-mac/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="yandex-verification" content="9287afb22d2f23a0" />
+  <link rel="stylesheet" href="../../../assets/style.css?v=3">
+</head>
+<body class="page-guide" data-root="../../">
+  <header class="top-header">
+    <div class="top-inner">
+      <button id="mob-menu-btn" class="mob-icon-btn mob-menu-btn" type="button" onclick="openMobileMenu()" aria-label="Меню" aria-expanded="false" aria-controls="mob-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async">
+        <span class="wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Пошук" aria-expanded="false" aria-controls="search-bar-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../../../info/uninstall-apps-mac/" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn active" data-lang="uk" href="../../../uk/info/uninstall-apps-mac/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)" aria-current="true">UK</a>
+        <a class="lang-btn" data-lang="en" href="../../../en/info/uninstall-apps-mac/" hreflang="en" onclick="return iuSwitchLang(event, this.href)">EN</a>
+      </div>
+    </div>
+    <nav class="tabs-bar" aria-label="Навігація">
+      <a class="tab-btn" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Головна</span></a>
+      <a class="tab-btn" href="../../#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Контакти</span></a>
+      <a class="tab-btn active" aria-current="page" href="../../#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Міні-блог</span></a>
+      <a class="tab-btn" href="../../#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Додатки</span></a>
+      <a class="tab-btn" href="../../#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Підтримати проєкт фінансово</span></a>
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Пошук" aria-expanded="false" aria-controls="search-bar-wrap" title="Пошук">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <!-- Mobile Slide Menu (drawer) -->
+  <div id="mob-overlay" class="mob-overlay" onclick="closeMobileMenu()" aria-hidden="true"></div>
+  <aside id="mob-drawer" class="mob-drawer" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
+    <div class="mob-drawer-head">
+      <a class="brand mob-brand" href="../../" onclick="closeMobileMenu()">
+        <img class="brand-logo mob-brand-logo" src="../../../IceUmbraLogo.png" alt="IceUmbra" width="30" height="30" decoding="async" onerror="this.style.display='none'">
+        <span class="wordmark mob-wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-close-btn" class="mob-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Закрити">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mob-drawer-scroll">
+      <nav class="mob-nav" aria-label="Меню">
+        <a class="mob-nav-btn" href="../../" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Головна</span></a>
+        <a class="mob-nav-btn" href="../../#contact" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Контакти</span></a>
+        <a class="mob-nav-btn active" href="../../#info" onclick="closeMobileMenu()" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Міні-блог</span></a>
+        <a class="mob-nav-btn" href="../../#apps" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Додатки</span></a>
+        <a class="mob-nav-btn" href="../../#donate" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Підтримати проєкт фінансово</span></a>
+      </nav>
+    </div>
+    <div class="mob-drawer-foot">
+      <div class="lang-switch mob-lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../../../info/uninstall-apps-mac/" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn active" data-lang="uk" href="../../../uk/info/uninstall-apps-mac/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)" aria-current="true">UK</a>
+        <a class="lang-btn" data-lang="en" href="../../../en/info/uninstall-apps-mac/" hreflang="en" onclick="return iuSwitchLang(event, this.href)">EN</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Expandable Live Search Bar -->
+  <div id="search-bar-wrap" class="search-bar-wrap" role="search">
+    <div class="search-bar-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Пошук" aria-label="Пошук" data-i18n-ph="search_ph" oninput="renderSearchResults()">
+      <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Закрити">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results" style="display:none;"></div>
+  </div>
+
+  <main>
+    <div class="sub-nav">
+      <div class="breadcrumbs">
+        <a href="../../" data-i18n="tab_home">Головна</a> <span>/</span>
+        <a href="../../#info" data-i18n="tab_info">Міні-блог</a> <span>/</span>
+        <span data-i18n="crumb">Видалення програм на Mac</span>
+      </div>
+    </div>
+
+    <article class="doc-card" id="article-content">
+<div class="blog-post-tags"><span class="blog-tag">Стаття</span><span class="blog-tag">macOS 13+</span><span class="blog-tag is-green">Альтернатива AppCleaner</span></div>
+          <h1>Видалення програм на Mac: чому залишаються залишки й чим CatCleaner кращий за AppCleaner</h1>
+          <p class="blog-post-intro">Коли ви просто перетягуєте програму в Кошик на macOS, видаляється лише сам значок додатка. А гігабайти кешу, старі налаштування, контейнери й фонові агенти лишаються на диску. Розберемося, де саме ховаються ці «хвости», чесно порівняємо класичний AppCleaner із сучасним <strong>CatCleaner</strong> і покажемо, як навести ідеальний порядок за кілька кліків.</p>
+          <div class="ig-visual article-svg-wrap">
+  <svg viewBox="0 0 640 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="macOS Library leftover folders map">
+    <rect x="14" y="42" width="154" height="128" rx="12" fill="#ffffff" stroke="#c5def7" stroke-width="1.6"/>
+    <rect x="65" y="64" width="52" height="52" rx="14" fill="#eef5fc" stroke="#2781df" stroke-width="1.5"/>
+    <path d="M91 77l14 8v16l-14 8-14-8V85l14-8Z" fill="#2781df" opacity="0.22" stroke="#1964b8" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="91" y="137" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#1c1f24">AppName.app</text>
+    <text x="91" y="155" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="500" fill="#64686f">Видаляється Кошиком</text>
+    <path d="M168 106C198 106 196 48 228 48" stroke="#9ec5f0" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M168 106H228" stroke="#9ec5f0" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M168 106C198 106 196 164 228 164" stroke="#9ec5f0" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="228" y="26" width="190" height="44" rx="9" fill="#ffffff" stroke="#d5e1ee" stroke-width="1.4"/>
+    <circle cx="248" cy="48" r="5" fill="#2781df"/>
+    <text x="331" y="52.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.8" font-weight="600" fill="#222326">Caches</text>
+    <rect x="434" y="26" width="192" height="44" rx="9" fill="#ffffff" stroke="#d5e1ee" stroke-width="1.4"/>
+    <circle cx="454" cy="48" r="5" fill="#2781df"/>
+    <text x="538" y="52.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.8" font-weight="600" fill="#222326">Preferences</text>
+    <rect x="228" y="84" width="190" height="44" rx="9" fill="#ffffff" stroke="#d5e1ee" stroke-width="1.4"/>
+    <circle cx="248" cy="106" r="5" fill="#1964b8"/>
+    <text x="331" y="110.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.8" font-weight="600" fill="#222326">Containers</text>
+    <rect x="434" y="84" width="192" height="44" rx="9" fill="#ffffff" stroke="#d5e1ee" stroke-width="1.4"/>
+    <circle cx="454" cy="106" r="5" fill="#1964b8"/>
+    <text x="538" y="110.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.6" font-weight="600" fill="#222326">Group Containers</text>
+    <rect x="228" y="142" width="190" height="44" rx="9" fill="#ffffff" stroke="#d5e1ee" stroke-width="1.4"/>
+    <circle cx="248" cy="164" r="5" fill="#1f9d5f"/>
+    <text x="331" y="168.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.2" font-weight="600" fill="#222326">Application Support</text>
+    <rect x="434" y="142" width="192" height="44" rx="9" fill="#ffffff" stroke="#d5e1ee" stroke-width="1.4"/>
+    <circle cx="454" cy="164" r="5" fill="#1f9d5f"/>
+    <text x="538" y="168.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.8" font-weight="600" fill="#222326">LaunchAgents</text>
+    <text x="427" y="205" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="600" fill="#15803d">Приховані залишки в ~/Library - їх безпечно знаходить і прибирає CatCleaner</text>
+  </svg>
+</div>
+          <div class="doc-section">
+            <h2>Де macOS ховає залишкові файли програм</h2>
+            <p>Навіть невеликі утиліти та браузери з часом створюють цілу мережу службових папок усередині домашнього каталогу <code>~/Library</code>. Без спеціального деінсталятора вони роками займають місце й іноді заважають встановленню нових версій:</p>
+            <div class="feat-grid"><div class="feat-item"><strong>Caches</strong><span>Тимчасові файли, мініатюри й кеш браузерів - нерідко від сотень мегабайтів до кількох гігабайтів.</span></div><div class="feat-item"><strong>Preferences</strong><span>Файли налаштувань (.plist) зі збереженими параметрами та слідами давно видалених програм.</span></div><div class="feat-item"><strong>Containers</strong><span>Ізольовані пісочниці додатків із Mac App Store і сучасних macOS-утиліт.</span></div><div class="feat-item"><strong>Group Containers</strong><span>Спільні дані, якими кілька модулів однієї програми діляться між собою.</span></div><div class="feat-item"><strong>Application Support</strong><span>Бази даних, плагіни, шаблони, резервні копії та інші важкі ресурси програм.</span></div><div class="feat-item"><strong>LaunchAgents</strong><span>Фонові завдання автозапуску, які можуть дарма працювати в пам'яті навіть після видалення програми.</span></div></div>
+          </div>
+          <div class="doc-section">
+            <h2>Чесне порівняння: Кошик, AppCleaner і CatCleaner</h2>
+            <p>Класичний <strong>AppCleaner</strong> від FreeMacSoft давно відомий як зручна безкоштовна утиліта. Проте сучасні версії macOS (13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe і 27 Golden Gate) стали суворішими до контейнерів і системних файлів. <strong>CatCleaner</strong> створено з нуля саме під сучасний macOS як легкий, швидкий і ще краще захищений деінсталятор:</p>
+            <div class="ig-visual article-cmp-wrap">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item"><span class="cmp-dot is-green" aria-hidden="true"></span><span>CatCleaner (IceUmbra)</span></span>
+                  <span class="cmp-leg-item is-other"><span class="cmp-dot is-other" aria-hidden="true"></span><span>AppCleaner</span></span>
+                  <span class="cmp-leg-item is-other"><span class="cmp-dot is-other is-dim" aria-hidden="true"></span><span>Звичайний Кошик</span></span>
+                </div>
+                <div class="cmp-groups"><div>
+          <div class="cmp-label-row">
+            <span>Пошук залишків і контейнерів</span>
+            <span class="cmp-vals"><b>Максимум</b><span class="is-sep">/</span><span>Добре</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:78%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:12%;"></div></div>
+          </div>
+        </div><div>
+          <div class="cmp-label-row">
+            <span>Захист системних файлів macOS</span>
+            <span class="cmp-vals"><b>Вбудований</b><span class="is-sep">/</span><span>Базовий</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:65%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:100%;"></div></div>
+          </div>
+        </div><div>
+          <div class="cmp-label-row">
+            <span>Режими видалення (Кошик / назавжди)</span>
+            <span class="cmp-vals"><b>2 режими</b><span class="is-sep">/</span><span>Лише Кошик</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:55%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:45%;"></div></div>
+          </div>
+        </div><div>
+          <div class="cmp-label-row">
+            <span>Теми та мови (RU / UK / EN)</span>
+            <span class="cmp-vals"><b>2 теми, 3 мови</b><span class="is-sep">/</span><span>Базовий вигляд</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:50%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:35%;"></div></div>
+          </div>
+        </div></div>
+              </div>
+            </div>
+            <ul><li><strong>Глибокий пошук залишків:</strong> CatCleaner знаходить кеш, налаштування, контейнери, Group Containers, логи, збережені стани вікон і LaunchAgents, показуючи зрозумілий список перед видаленням.</li><li><strong>Надійний захист системи:</strong> вбудовані перевірки не дадуть випадково зачепити системні компоненти Apple та критичні файли macOS.</li><li><strong>2 режими на вибір:</strong> безпечне переміщення в Кошик за замовчуванням (завжди можна повернути!) або необов'язкове остаточне видалення для досвідчених користувачів.</li><li><strong>Нативна швидкість і легкість:</strong> чистий Universal Binary (arm64 + x86_64) на Swift, SwiftUI та AppKit важить усього <strong>1.98 МБ</strong> - без реклами, підписок, аналітики й Electron.</li><li><strong>Затишний сучасний інтерфейс:</strong> світла й темна теми, українська, російська й англійська мови на льоту та рудий котик.</li></ul>
+          </div>
+          <div class="doc-section">
+            <h2>Покроково: як повністю видалити програму на Mac з CatCleaner</h2>
+            <ol class="step-list"><li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Завантажте CatCleaner з офіційного GitHub.</strong> Відкрийте сторінку <a href="../../catcleaner/">CatCleaner</a>, завантажте безкоштовний образ <code>CatCleaner-1.0.dmg</code> (1.98 МБ) і перетягніть додаток у папку «Програми». При першому запуску один раз підтвердьте відкриття за <a href="../install-macos/">цією інструкцією</a>.</div></li><li class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Перетягніть непотрібну програму у вікно CatCleaner.</strong> Або просто оберіть її зі вбудованого списку додатків - CatCleaner за секунду просканує <code>~/Library</code> і збере всі пов'язані файли.</div></li><li class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Спокійно перевірте знайдені файли.</strong> Усі пункти згруповані зрозуміло й наочно - зніміть позначку з потрібного, якщо хочете зберегти налаштування, а решту залиште вибраним.</div></li><li class="step-item"><span class="step-num">4</span><div class="step-content"><strong>Натисніть «Видалити».</strong> За замовчуванням файли безпечно перемістяться в Кошик - очистьте його, коли переконаєтеся, що все гаразд. Диск вільний, а система чиста!</div></li></ol>
+          </div>
+          <div class="info-note-box has-actions">
+            <strong>Спробуйте безкоштовний CatCleaner просто зараз</strong>
+            <p>1.98 МБ, Universal Binary (Apple Silicon і Intel, macOS 13+), без реклами й прихованої телеметрії. Контрольна сума SHA-256 на GitHub.</p>
+            <div class="teaser-actions">
+              <a class="btn-primary" href="../../catcleaner/">Детальніше про CatCleaner</a>
+              <a class="btn-secondary" href="https://github.com/iceumbra-pro/CatCleaner/releases/download/v1.0/CatCleaner-1.0.dmg" target="_blank" rel="noopener noreferrer">Завантажити CatCleaner 1.0 (.dmg)</a>
+            </div>
+          </div>
+          <details class="guide-details"><summary>Чи безпечно видаляти програми через CatCleaner?</summary><div class="guide-details-body">Так. За замовчуванням обрано безпечний режим переміщення в Кошик, а вбудований захист системи блокує видалення критично важливих файлів macOS.</div></details><details class="guide-details"><summary>Чим CatCleaner кращий за стандартне видалення через Launchpad або Кошик?</summary><div class="guide-details-body">Звичайне видалення стирає лише пакет .app, залишаючи на диску кеш, контейнери й налаштування. CatCleaner акуратно знаходить і прибирає всі пов'язані залишки одразу.</div></details><details class="guide-details"><summary>Чи працює CatCleaner на нових Mac з Apple Silicon (M1-M5) та Intel?</summary><div class="guide-details-body">Так, реліз зібрано у форматі Universal Binary (arm64 + x86_64): Apple Silicon (macOS 13 Ventura - 27 Golden Gate і вище) та Intel (macOS 13 Ventura - 26 Tahoe).</div></details>
+    </article>
+  </main>
+
+  <button id="support-fab" class="support-fab" type="button" onclick="openSupportWidget()" aria-label="Зворотний зв'язок" title="Зворотний зв'язок">
+    <span class="fab-online-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2276d2"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2276d2"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2276d2" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2276d2" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2276d2" stroke-width="0.6"/></svg>
+  </button>
+
+  <section id="support-popup" class="support-popup" role="dialog" aria-modal="false">
+    <div class="sp-header">
+      <div class="sp-head-left">
+        <div class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2781df"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2781df"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2781df" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2781df" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2781df" stroke-width="0.6"/></svg></div>
+        <div><div class="sp-title" data-i18n="fb_title">Зворотний зв'язок</div><div class="sp-sub" data-i18n="fb_sub">Підтримка IceUmbra</div></div>
+      </div>
+      <button class="sp-close" type="button" onclick="closeSupportWidget()" aria-label="Закрити">&times;</button>
+    </div>
+    <div class="sp-body">
+      <div class="sp-online-pill"><span class="sp-pulse-dot" aria-hidden="true"></span><span data-i18n="fb_online">Зворотний зв'язок активний</span></div>
+      <p class="sp-intro" data-i18n="fb_intro">Є питання, знайшли помилку чи хочете запропонувати ідею? Заповніть форму - ми відповімо найближчим часом.</p>
+      <form id="iu-feedback-form" class="sp-form">
+        <input class="sp-honeypot" id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <div class="sp-group"><label for="fb-name" data-i18n="fb_name_lbl">Ваше ім'я:</label><input id="fb-name" type="text" required placeholder="Наприклад: Олександр" data-i18n-ph="fb_name_ph"></div>
+        <div class="sp-group"><label for="fb-contact" data-i18n="fb_contact_lbl">E-mail або Telegram:</label><input id="fb-contact" type="text" required placeholder="Введіть ваш e-mail або @username" data-i18n-ph="fb_contact_ph"></div>
+        <div class="sp-group"><label for="fb-message" data-i18n="fb_msg_lbl">Ваше питання або пропозиція:</label><textarea id="fb-message" rows="4" required placeholder="Опишіть детально ваше питання..." data-i18n-ph="fb_msg_ph"></textarea></div>
+        <button id="fb-submit-btn" class="sp-submit" type="submit" data-i18n="fb_send">Надіслати повідомлення</button>
+        <div id="fb-status" class="sp-status" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
+    <span class="ck-text" data-i18n="ck_text">Наш сайт використовує файли cookie.</span>
+    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Прийняти</button>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; <span id="copy-year">2026</span> <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">Усі права захищено.</span></span><a href="../../#privacy" data-i18n="foot_privacy">Конфіденційність</a><a href="../../#about" data-i18n="foot_about">Інформація про проєкт</a>
+    </div>
+  </footer>
+
+  <script src="../../../assets/site.js?v=4"></script>
+</body>
+</html>

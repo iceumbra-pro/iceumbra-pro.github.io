@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      gtag("consent", "default", {
+        analytics_storage: saved === "accepted" ? "granted" : "denied",
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <title>MacBook Overheating & Temps: Conky Alternative | IceUmbra</title>
+  <meta name="description" content="Normal MacBook Air and Pro CPU temperatures, why chronic overheating hurts your Mac, Conky comparison, and why free Dashboard (0.75 MB) is the best native monitor for macOS 13+.">
+  <meta name="keywords" content="MacBook temperature, MacBook overheating dangers, check CPU temperature Mac, normal MacBook Air Pro temp, macOS thermal throttling, Conky alternative for macOS, Mac system monitor widget, Dashboard, IceUmbra">
+  <meta name="author" content="IceUmbra">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="yandex" content="index, follow">
+  <meta name="apple-mobile-web-app-title" content="IceUmbra">
+  <meta name="theme-color" content="#2781df">
+  <link rel="canonical" href="https://iceumbra-pro.github.io/en/info/macbook-temperature-overheating/">
+  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io/info/macbook-temperature-overheating/">
+  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io/uk/info/macbook-temperature-overheating/">
+  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io/en/info/macbook-temperature-overheating/">
+  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/en/info/macbook-temperature-overheating/">
+  <meta property="og:site_name" content="IceUmbra">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:title" content="MacBook Overheating & Temps: Conky Alternative | IceUmbra">
+  <meta property="og:description" content="Normal MacBook Air and Pro CPU temperatures, why chronic overheating hurts your Mac, Conky comparison, and why free Dashboard (0.75 MB) is the best native monitor for macOS 13+.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iceumbra-pro.github.io/en/info/macbook-temperature-overheating/">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image:alt" content="MacBook Temperature & Overheating: Conky vs Dashboard">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MacBook Overheating & Temps: Conky Alternative | IceUmbra">
+  <meta name="twitter:description" content="Normal MacBook Air and Pro CPU temperatures, why chronic overheating hurts your Mac, Conky comparison, and why free Dashboard (0.75 MB) is the best native monitor for macOS 13+.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:image:alt" content="MacBook Temperature & Overheating: Conky vs Dashboard">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="icon" type="image/png" href="../../../IceUmbraLogo.png">
+  <link rel="apple-touch-icon" href="../../../IceUmbraLogo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MacBook Temperature and Overheating: Why It Matters and Why Dashboard Stands Out for macOS",
+      "description": "Normal MacBook Air and Pro CPU temperatures, why chronic overheating hurts your Mac, Conky comparison, and why free Dashboard (0.75 MB) is the best native monitor for macOS 13+.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra",
+        "url": "https://iceumbra-pro.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IceUmbra",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://iceumbra-pro.github.io/IceUmbraLogo.png"
+        }
+      },
+      "mainEntityOfPage": "https://iceumbra-pro.github.io/en/info/macbook-temperature-overheating/",
+      "image": "https://iceumbra-pro.github.io/IceUmbraLogo.png"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What MacBook temperature is considered normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Idle and light browsing usually sit around 35-60°C, and everyday workloads around 61-80°C. Short bursts to 90-95°C during exports are fine, while sustained heat above 90°C hurts battery life and speed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Dashboard monitor Apple Silicon and Intel Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Dashboard ships as a Universal Binary for Apple Silicon (M-series: macOS 13 Ventura - 27 Golden Gate and later) and Intel Macs (macOS 13 Ventura - 26 Tahoe)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Dashboard widget drain battery or heat up the CPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No - pure native code (0.75 MB) with zero Electron overhead keeps resource usage minimal and battery life intact."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://iceumbra-pro.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mini-blog",
+          "item": "https://iceumbra-pro.github.io/en/#info"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MacBook Temperature & Overheating",
+          "item": "https://iceumbra-pro.github.io/en/info/macbook-temperature-overheating/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="yandex-verification" content="9287afb22d2f23a0" />
+  <link rel="stylesheet" href="../../../assets/style.css?v=3">
+</head>
+<body class="page-guide" data-root="../../">
+  <header class="top-header">
+    <div class="top-inner">
+      <button id="mob-menu-btn" class="mob-icon-btn mob-menu-btn" type="button" onclick="openMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mob-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async">
+        <span class="wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Search" aria-expanded="false" aria-controls="search-bar-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../../../info/macbook-temperature-overheating/" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn" data-lang="uk" href="../../../uk/info/macbook-temperature-overheating/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)">UK</a>
+        <a class="lang-btn active" data-lang="en" href="../../../en/info/macbook-temperature-overheating/" hreflang="en" onclick="return iuSwitchLang(event, this.href)" aria-current="true">EN</a>
+      </div>
+    </div>
+    <nav class="tabs-bar" aria-label="Navigation">
+      <a class="tab-btn" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Home</span></a>
+      <a class="tab-btn" href="../../#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Contact</span></a>
+      <a class="tab-btn active" aria-current="page" href="../../#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Mini-blog</span></a>
+      <a class="tab-btn" href="../../#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Apps</span></a>
+      <a class="tab-btn" href="../../#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Support Financially</span></a>
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Search" aria-expanded="false" aria-controls="search-bar-wrap" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <!-- Mobile Slide Menu (drawer) -->
+  <div id="mob-overlay" class="mob-overlay" onclick="closeMobileMenu()" aria-hidden="true"></div>
+  <aside id="mob-drawer" class="mob-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="mob-drawer-head">
+      <a class="brand mob-brand" href="../../" onclick="closeMobileMenu()">
+        <img class="brand-logo mob-brand-logo" src="../../../IceUmbraLogo.png" alt="IceUmbra" width="30" height="30" decoding="async" onerror="this.style.display='none'">
+        <span class="wordmark mob-wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-close-btn" class="mob-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mob-drawer-scroll">
+      <nav class="mob-nav" aria-label="Menu">
+        <a class="mob-nav-btn" href="../../" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Home</span></a>
+        <a class="mob-nav-btn" href="../../#contact" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Contact</span></a>
+        <a class="mob-nav-btn active" href="../../#info" onclick="closeMobileMenu()" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Mini-blog</span></a>
+        <a class="mob-nav-btn" href="../../#apps" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Apps</span></a>
+        <a class="mob-nav-btn" href="../../#donate" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Support Financially</span></a>
+      </nav>
+    </div>
+    <div class="mob-drawer-foot">
+      <div class="lang-switch mob-lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../../../info/macbook-temperature-overheating/" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn" data-lang="uk" href="../../../uk/info/macbook-temperature-overheating/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)">UK</a>
+        <a class="lang-btn active" data-lang="en" href="../../../en/info/macbook-temperature-overheating/" hreflang="en" onclick="return iuSwitchLang(event, this.href)" aria-current="true">EN</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Expandable Live Search Bar -->
+  <div id="search-bar-wrap" class="search-bar-wrap" role="search">
+    <div class="search-bar-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search" data-i18n-ph="search_ph" oninput="renderSearchResults()">
+      <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results" style="display:none;"></div>
+  </div>
+
+  <main>
+    <div class="sub-nav">
+      <div class="breadcrumbs">
+        <a href="../../" data-i18n="tab_home">Home</a> <span>/</span>
+        <a href="../../#info" data-i18n="tab_info">Mini-blog</a> <span>/</span>
+        <span data-i18n="crumb">MacBook Temperature & Overheating</span>
+      </div>
+    </div>
+
+    <article class="doc-card" id="article-content">
+<div class="blog-post-tags"><span class="blog-tag">Guide</span><span class="blog-tag">macOS 13+</span><span class="blog-tag is-green">Conky Alternative</span></div>
+          <h1>MacBook Temperature and Overheating: Why It Matters and Why Dashboard Stands Out for macOS</h1>
+          <p class="blog-post-intro">A MacBook's slim aluminum body dissipates heat remarkably well, yet hot weather, heavy workloads, or trapped dust can quietly push CPU temperatures past 85-95°C. Let us cover what temperatures are safe, why chronic overheating damages performance and battery health, compare the beloved Linux widget <strong>Conky</strong> with native <strong>Dashboard</strong>, and show how to keep an eye on your Mac at a glance.</p>
+          <div class="ig-visual article-svg-wrap">
+  <svg viewBox="0 0 640 162" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MacBook temperature zones scale from 35 to 100 degrees Celsius">
+    <defs>
+      <clipPath id="iuTempBarClip">
+        <rect x="24" y="42" width="592" height="30" rx="15"/>
+      </clipPath>
+    </defs>
+    <text x="32" y="28" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#64686f">35°C</text>
+    <text x="200" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#15803d">60°C</text>
+    <text x="352" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#1964b8">80°C</text>
+    <text x="496" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#b45309">95°C</text>
+    <text x="616" y="28" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">100°C+</text>
+    <g clip-path="url(#iuTempBarClip)">
+      <rect x="24" y="42" width="176" height="30" fill="#1f9d5f"/>
+      <rect x="200" y="42" width="152" height="30" fill="#2781df"/>
+      <rect x="352" y="42" width="144" height="30" fill="#e0a526"/>
+      <rect x="496" y="42" width="120" height="30" fill="#dc3e44"/>
+    </g>
+    <line x1="200" y1="40" x2="200" y2="74" stroke="#ffffff" stroke-width="2"/>
+    <line x1="352" y1="40" x2="352" y2="74" stroke="#ffffff" stroke-width="2"/>
+    <line x1="496" y1="40" x2="496" y2="74" stroke="#ffffff" stroke-width="2"/>
+    <rect x="24" y="90" width="140" height="54" rx="9" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.4"/>
+    <text x="94" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#15803d">35-60°C</text>
+    <text x="94" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4b5563">Normal, quiet</text>
+    <rect x="174" y="90" width="140" height="54" rx="9" fill="#ffffff" stroke="#c5def7" stroke-width="1.4"/>
+    <text x="244" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#1964b8">61-80°C</text>
+    <text x="244" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4b5563">Working load</text>
+    <rect x="324" y="90" width="140" height="54" rx="9" fill="#ffffff" stroke="#fde68a" stroke-width="1.4"/>
+    <text x="394" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#b45309">81-95°C</text>
+    <text x="394" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4b5563">Hot, watch it</text>
+    <rect x="474" y="90" width="142" height="54" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.4"/>
+    <text x="545" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">95°C+</text>
+    <text x="545" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4b5563">Throttling risk</text>
+  </svg>
+</div>
+          <div class="doc-section">
+            <h2>Why Chronic MacBook Overheating Is Dangerous</h2>
+            <p>Brief heat spikes during video exports or macOS updates are completely normal. Running near the thermal ceiling for months, however, wears down multiple critical components:</p>
+            <div class="feat-grid"><div class="feat-item"><strong>Faster battery wear</strong><span>Lithium-ion batteries lose capacity noticeably faster when repeatedly exposed to internal temperatures above 40°C.</span></div><div class="feat-item"><strong>Thermal throttling</strong><span>To protect the chip, macOS sharply lowers CPU clock speeds, making apps feel sluggish and unresponsive.</span></div><div class="feat-item"><strong>Fan noise and wear</strong><span>On Intel Macs and MacBook Pros, cooling fans spin at maximum RPM, drawing in more dust and wearing out sooner.</span></div><div class="feat-item"><strong>Memory pressure and Swap</strong><span>Runaway background tasks hog CPU and RAM, forcing constant SSD swap writes that generate extra heat.</span></div><div class="feat-item"><strong>Aging thermal paste</strong><span>Over years on Intel MacBooks, factory thermal paste dries out, gradually weakening cooling efficiency.</span></div><div class="feat-item"><strong>Unexpected shutdowns</strong><span>In extreme spikes, emergency thermal cutoffs can restart your Mac and risk unsaved work.</span></div></div>
+          </div>
+          <div class="doc-section">
+            <h2>Comparison: Linux Conky, Heavy Monitors, and Dashboard</h2>
+            <p>Linux users love <strong>Conky</strong> for one timeless reason: essential live stats right on the desktop with virtually zero overhead. On macOS, people often have to choose between editing complex Terminal scripts or installing bulky 100+ MB Electron monitors. <strong>Dashboard</strong> brings the true spirit of Conky natively to macOS 13+:</p>
+            <div class="ig-visual article-cmp-wrap">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item"><span class="cmp-dot is-green" aria-hidden="true"></span><span>Dashboard (IceUmbra)</span></span>
+                  <span class="cmp-leg-item is-other"><span class="cmp-dot is-other" aria-hidden="true"></span><span>Conky (Linux)</span></span>
+                  <span class="cmp-leg-item is-other"><span class="cmp-dot is-other is-dim" aria-hidden="true"></span><span>Heavy Monitors</span></span>
+                </div>
+                <div class="cmp-groups"><div>
+          <div class="cmp-label-row">
+            <span>Tiny installer (.dmg)</span>
+            <span class="cmp-vals"><b>0.75 MB</b><span class="is-sep">/</span><span>Manual configs</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:72%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:14%;"></div></div>
+          </div>
+        </div><div>
+          <div class="cmp-label-row">
+            <span>One-click setup & UI</span>
+            <span class="cmp-vals"><b>GUI settings</b><span class="is-sep">/</span><span>Text config</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:38%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:68%;"></div></div>
+          </div>
+        </div><div>
+          <div class="cmp-label-row">
+            <span>Native macOS 13+ support</span>
+            <span class="cmp-vals"><b>Swift + IOKit</b><span class="is-sep">/</span><span>Linux only</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:15%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:62%;"></div></div>
+          </div>
+        </div><div>
+          <div class="cmp-label-row">
+            <span>Themes, opacity & languages</span>
+            <span class="cmp-vals"><b>3 themes, 0-100%</b><span class="is-sep">/</span><span>Manual layout</span></span>
+          </div>
+          <div class="cmp-bars">
+            <div class="cmp-track"><div class="cmp-fill is-green" style="width:100%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-1" style="width:55%;"></div></div>
+            <div class="cmp-track"><div class="cmp-fill is-other-2 is-dim" style="width:45%;"></div></div>
+          </div>
+        </div></div>
+              </div>
+            </div>
+            <ul><li><strong>Every vital sensor in view:</strong> live clock, CPU load and temperature, fan RPM, RAM, memory pressure, swap, network and disk graphs, battery status, and uptime.</li><li><strong>Ultra-light 0.75 MB footprint:</strong> pure Universal Binary (arm64 + x86_64) stays cool and sips battery, unlike heavy web-based monitoring apps.</li><li><strong>Effortless customization:</strong> 3 color themes, smooth opacity from 0 to 100%, launch at login, and live EN/UK/RU switching inside a clean native settings window.</li><li><strong>Private by design:</strong> runs 100% locally on your Mac with zero ads, zero trackers, zero subscriptions, and zero telemetry.</li></ul>
+          </div>
+          <div class="doc-section">
+            <h2>5 Simple Steps to Protect Your MacBook from Overheating</h2>
+            <ol class="step-list"><li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Keep live sensors visible.</strong> Install free <a href="../../dashboard/">Dashboard</a> (0.75 MB) and confirm first launch using <a href="../install-macos/">this quick guide</a> so rising temps and load never catch you off guard.</div></li><li class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Spot runaway apps early.</strong> If CPU usage or fans spike at idle, close heavy tabs and rogue background utilities (and remove unneeded apps cleanly with <a href="../uninstall-apps-mac/">CatCleaner</a>).</div></li><li class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Use a hard, flat surface.</strong> Beds, blankets, and pillows trap exhaust heat instantly and can raise internal temperatures by 10-15°C.</div></li><li class="step-item"><span class="step-num">4</span><div class="step-content"><strong>Keep vents clear.</strong> Gently clean dust from cooling vents and avoid leaving your MacBook in direct summer sunlight.</div></li><li class="step-item"><span class="step-num">5</span><div class="step-content"><strong>Watch memory pressure and swap.</strong> When Dashboard shows climbing RAM pressure or swap activity, close idle apps so both CPU and SSD run noticeably cooler.</div></li></ol>
+          </div>
+          <div class="info-note-box has-actions">
+            <strong>Try Free Dashboard Today</strong>
+            <p>Just 0.75 MB, Universal Binary (Apple Silicon and Intel, macOS 13+), a native Conky alternative with zero ads or telemetry. Verifiable SHA-256 checksum on GitHub.</p>
+            <div class="teaser-actions">
+              <a class="btn-primary" href="../../dashboard/">Explore Dashboard</a>
+              <a class="btn-secondary" href="https://github.com/iceumbra-pro/Dashboard/releases/download/v1.0/Dashboard-1.0.dmg" target="_blank" rel="noopener noreferrer">Download Dashboard 1.0 (.dmg)</a>
+            </div>
+          </div>
+          <details class="guide-details"><summary>What MacBook temperature is considered normal?</summary><div class="guide-details-body">Idle and light browsing usually sit around 35-60°C, and everyday workloads around 61-80°C. Short bursts to 90-95°C during exports are fine, while sustained heat above 90°C hurts battery life and speed.</div></details><details class="guide-details"><summary>Does Dashboard monitor Apple Silicon and Intel Macs?</summary><div class="guide-details-body">Yes, Dashboard ships as a Universal Binary for Apple Silicon (M-series: macOS 13 Ventura - 27 Golden Gate and later) and Intel Macs (macOS 13 Ventura - 26 Tahoe).</div></details><details class="guide-details"><summary>Does the Dashboard widget drain battery or heat up the CPU?</summary><div class="guide-details-body">No - pure native code (0.75 MB) with zero Electron overhead keeps resource usage minimal and battery life intact.</div></details>
+    </article>
+  </main>
+
+  <button id="support-fab" class="support-fab" type="button" onclick="openSupportWidget()" aria-label="Feedback & Support" title="Feedback & Support">
+    <span class="fab-online-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2276d2"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2276d2"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2276d2" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2276d2" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2276d2" stroke-width="0.6"/></svg>
+  </button>
+
+  <section id="support-popup" class="support-popup" role="dialog" aria-modal="false">
+    <div class="sp-header">
+      <div class="sp-head-left">
+        <div class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2781df"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2781df"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2781df" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2781df" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2781df" stroke-width="0.6"/></svg></div>
+        <div><div class="sp-title" data-i18n="fb_title">Feedback & Support</div><div class="sp-sub" data-i18n="fb_sub">IceUmbra Support</div></div>
+      </div>
+      <button class="sp-close" type="button" onclick="closeSupportWidget()" aria-label="Close">&times;</button>
+    </div>
+    <div class="sp-body">
+      <div class="sp-online-pill"><span class="sp-pulse-dot" aria-hidden="true"></span><span data-i18n="fb_online">Support is online</span></div>
+      <p class="sp-intro" data-i18n="fb_intro">Have a question, found a bug, or want to suggest an idea? Fill out the form - we will reply shortly.</p>
+      <form id="iu-feedback-form" class="sp-form">
+        <input class="sp-honeypot" id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <div class="sp-group"><label for="fb-name" data-i18n="fb_name_lbl">Your name:</label><input id="fb-name" type="text" required placeholder="e.g. Alex" data-i18n-ph="fb_name_ph"></div>
+        <div class="sp-group"><label for="fb-contact" data-i18n="fb_contact_lbl">Email or Telegram:</label><input id="fb-contact" type="text" required placeholder="Enter your email or @username" data-i18n-ph="fb_contact_ph"></div>
+        <div class="sp-group"><label for="fb-message" data-i18n="fb_msg_lbl">Your question or suggestion:</label><textarea id="fb-message" rows="4" required placeholder="Describe your question in detail..." data-i18n-ph="fb_msg_ph"></textarea></div>
+        <button id="fb-submit-btn" class="sp-submit" type="submit" data-i18n="fb_send">Send Message</button>
+        <div id="fb-status" class="sp-status" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
+    <span class="ck-text" data-i18n="ck_text">This site uses cookies.</span>
+    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Accept</button>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; <span id="copy-year">2026</span> <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">All rights reserved.</span></span><a href="../../#privacy" data-i18n="foot_privacy">Privacy Policy</a><a href="../../#about" data-i18n="foot_about">About the Project</a>
+    </div>
+  </footer>
+
+  <script src="../../../assets/site.js?v=4"></script>
+</body>
+</html>

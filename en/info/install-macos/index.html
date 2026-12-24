@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      gtag("consent", "default", {
+        analytics_storage: saved === "accepted" ? "granted" : "denied",
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <title>How to Install and Launch IceUmbra Apps on macOS | Guide</title>
+  <meta name="description" content="Step-by-step guide to installing and launching IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe): .dmg, Applications, Gatekeeper, Open Anyway, and SHA-256 verification.">
+  <meta name="keywords" content="how to install apps on macOS, app cannot be opened macOS, Gatekeeper Open Anyway macOS, allow unsigned app macOS, first launch dmg Mac, SHA-256 checksum verify macOS Terminal, shasum -a 256, macOS Sequoia Tahoe Golden Gate, IceUmbra">
+  <meta name="author" content="IceUmbra">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="yandex" content="index, follow">
+  <meta name="apple-mobile-web-app-title" content="IceUmbra">
+  <meta name="theme-color" content="#2781df">
+  <link rel="canonical" href="https://iceumbra-pro.github.io/en/info/install-macos/">
+  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io/info/install-macos/">
+  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io/uk/info/install-macos/">
+  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io/en/info/install-macos/">
+  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/en/info/install-macos/">
+  <meta property="og:site_name" content="IceUmbra">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:title" content="How to Install and Launch IceUmbra Apps on macOS | Guide">
+  <meta property="og:description" content="Step-by-step guide to installing and launching IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe): .dmg, Applications, Gatekeeper, Open Anyway, and SHA-256 verification.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iceumbra-pro.github.io/en/info/install-macos/">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image:alt" content="IceUmbra - guide to installing apps on macOS">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Install and Launch IceUmbra Apps on macOS | Guide">
+  <meta name="twitter:description" content="Step-by-step guide to installing and launching IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe): .dmg, Applications, Gatekeeper, Open Anyway, and SHA-256 verification.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:image:alt" content="IceUmbra - guide to installing apps on macOS">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="icon" type="image/png" href="../../../IceUmbraLogo.png">
+  <link rel="apple-touch-icon" href="../../../IceUmbraLogo.png">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to Install and Launch IceUmbra Apps on macOS",
+      "description": "Step-by-step guide to installing from .dmg and first launch of free native IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe).",
+      "inLanguage": "en",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-24",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Download the .dmg file",
+          "text": "Go to Apps and download the official .dmg installer from GitHub."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Move to Applications",
+          "text": "Open the .dmg and drag the app icon into the Applications folder."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Try opening the app",
+          "text": "Launch it from Applications; click Done on the notice window."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Open System Settings",
+          "text": "Apple menu - System Settings - Privacy & Security."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Allow launch",
+          "text": "Under Security, click Open Anyway and confirm with your password or Touch ID."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "All set",
+          "text": "The app opens normally with a double-click from now on."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://iceumbra-pro.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mini-blog",
+          "item": "https://iceumbra-pro.github.io/en/#info"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Install on macOS",
+          "item": "https://iceumbra-pro.github.io/en/info/install-macos/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="yandex-verification" content="9287afb22d2f23a0" />
+  <link rel="stylesheet" href="../../../assets/style.css?v=3">
+</head>
+<body class="page-guide" data-root="../../">
+  <header class="top-header">
+    <div class="top-inner">
+      <button id="mob-menu-btn" class="mob-icon-btn mob-menu-btn" type="button" onclick="openMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mob-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async">
+        <span class="wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Search" aria-expanded="false" aria-controls="search-bar-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../../../info/install-macos/" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn" data-lang="uk" href="../../../uk/info/install-macos/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)">UK</a>
+        <a class="lang-btn active" data-lang="en" href="../../../en/info/install-macos/" hreflang="en" onclick="return iuSwitchLang(event, this.href)" aria-current="true">EN</a>
+      </div>
+    </div>
+    <nav class="tabs-bar" aria-label="Navigation">
+      <a class="tab-btn" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Home</span></a>
+      <a class="tab-btn" href="../../#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Contact</span></a>
+      <a class="tab-btn active" aria-current="page" href="../../#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Mini-blog</span></a>
+      <a class="tab-btn" href="../../#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Apps</span></a>
+      <a class="tab-btn" href="../../#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Support Financially</span></a>
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Search" aria-expanded="false" aria-controls="search-bar-wrap" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <!-- Mobile Slide Menu (drawer) -->
+  <div id="mob-overlay" class="mob-overlay" onclick="closeMobileMenu()" aria-hidden="true"></div>
+  <aside id="mob-drawer" class="mob-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="mob-drawer-head">
+      <a class="brand mob-brand" href="../../" onclick="closeMobileMenu()">
+        <img class="brand-logo mob-brand-logo" src="../../../IceUmbraLogo.png" alt="IceUmbra" width="30" height="30" decoding="async" onerror="this.style.display='none'">
+        <span class="wordmark mob-wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-close-btn" class="mob-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mob-drawer-scroll">
+      <nav class="mob-nav" aria-label="Menu">
+        <a class="mob-nav-btn" href="../../" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Home</span></a>
+        <a class="mob-nav-btn" href="../../#contact" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Contact</span></a>
+        <a class="mob-nav-btn active" href="../../#info" onclick="closeMobileMenu()" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Mini-blog</span></a>
+        <a class="mob-nav-btn" href="../../#apps" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Apps</span></a>
+        <a class="mob-nav-btn" href="../../#donate" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Support Financially</span></a>
+      </nav>
+    </div>
+    <div class="mob-drawer-foot">
+      <div class="lang-switch mob-lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../../../info/install-macos/" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn" data-lang="uk" href="../../../uk/info/install-macos/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)">UK</a>
+        <a class="lang-btn active" data-lang="en" href="../../../en/info/install-macos/" hreflang="en" onclick="return iuSwitchLang(event, this.href)" aria-current="true">EN</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Expandable Live Search Bar -->
+  <div id="search-bar-wrap" class="search-bar-wrap" role="search">
+    <div class="search-bar-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search" data-i18n-ph="search_ph" oninput="renderSearchResults()">
+      <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results" style="display:none;"></div>
+  </div>
+
+  <main>
+    <div class="sub-nav">
+      <div class="breadcrumbs">
+        <a href="../../" data-i18n="tab_home">Home</a> <span>/</span>
+        <a href="../../#info" data-i18n="tab_info">Mini-blog</a> <span>/</span>
+        <span data-i18n="crumb">Install on macOS</span>
+      </div>
+    </div>
+
+    <article class="doc-card" id="article-content">
+<div class="blog-post-tags"><span class="blog-tag">Guide</span><span class="blog-tag">macOS 13+</span><span class="blog-tag is-green">Takes 1 minute</span></div>
+          <h1>How to Install and Launch IceUmbra Apps on macOS</h1>
+          <p class="blog-post-intro">IceUmbra apps run on macOS (Apple Silicon (M-series): macOS 13 Ventura - 27 Golden Gate and later; Intel: macOS 13 Ventura - 26 Tahoe). On the very first launch, macOS asks you to confirm opening once - this is a standard system check, not an error. Just follow the steps below:</p>
+          <ol class="step-list">
+            <li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Download the .dmg file.</strong> Go to Apps or the <a href="../../harmony/">Harmony</a> page and download the official installer from GitHub (for example, <code>Harmony-1.0.dmg</code>).</div></li>
+            <li class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Move the app to Applications.</strong> Double-click the downloaded <code>.dmg</code> and drag the app icon into the <strong>Applications</strong> folder. You can then move the <code>.dmg</code> to the Trash.</div></li>
+            <li class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Try opening the app.</strong> Launch it from Applications. If macOS displays a notice window, simply click <strong>Done</strong>.</div></li>
+            <li class="step-item"><span class="step-num">4</span><div class="step-content"><strong>Open System Settings.</strong> Click the Apple logo in the top-left corner - <strong>System Settings</strong> - <strong>Privacy &amp; Security</strong>.</div></li>
+            <li class="step-item"><span class="step-num">5</span><div class="step-content"><strong>Allow launch.</strong> Scroll down to the <strong>Security</strong> section, click <strong>Open Anyway</strong>, and confirm with your Mac password or Touch ID.</div></li>
+            <li class="step-item"><span class="step-num">6</span><div class="step-content"><strong>All set!</strong> You only have to do this <strong>once</strong> - after that, it opens with a regular double-click.</div></li>
+          </ol>
+          <div class="info-note-box is-soft"><strong>Shortcut for macOS 13 Ventura &amp; macOS 14 Sonoma</strong>In Applications, <strong>right-click</strong> (or <code>Control</code>-click) the app icon - choose <strong>Open</strong> - click <strong>Open</strong> again to confirm.</div>
+          <div class="info-note-box"><strong>Why does macOS ask?</strong>Free independent IceUmbra apps do not use a paid annual Apple Developer subscription. macOS Gatekeeper simply asks once to confirm that you downloaded the app intentionally.</div>
+          <details class="guide-details"><summary>For advanced users: verify SHA-256 checksum</summary><div class="guide-details-body">Open Terminal and run:<code class="code-line">shasum -a 256 ~/Downloads/app_name.dmg</code>Compare the output string with the SHA-256 checksum listed on the GitHub release page - they should match completely.</div></details>
+    </article>
+  </main>
+
+  <button id="support-fab" class="support-fab" type="button" onclick="openSupportWidget()" aria-label="Feedback & Support" title="Feedback & Support">
+    <span class="fab-online-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2276d2"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2276d2"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2276d2" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2276d2" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2276d2" stroke-width="0.6"/></svg>
+  </button>
+
+  <section id="support-popup" class="support-popup" role="dialog" aria-modal="false">
+    <div class="sp-header">
+      <div class="sp-head-left">
+        <div class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2781df"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2781df"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2781df" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2781df" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2781df" stroke-width="0.6"/></svg></div>
+        <div><div class="sp-title" data-i18n="fb_title">Feedback & Support</div><div class="sp-sub" data-i18n="fb_sub">IceUmbra Support</div></div>
+      </div>
+      <button class="sp-close" type="button" onclick="closeSupportWidget()" aria-label="Close">&times;</button>
+    </div>
+    <div class="sp-body">
+      <div class="sp-online-pill"><span class="sp-pulse-dot" aria-hidden="true"></span><span data-i18n="fb_online">Support is online</span></div>
+      <p class="sp-intro" data-i18n="fb_intro">Have a question, found a bug, or want to suggest an idea? Fill out the form - we will reply shortly.</p>
+      <form id="iu-feedback-form" class="sp-form">
+        <input class="sp-honeypot" id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <div class="sp-group"><label for="fb-name" data-i18n="fb_name_lbl">Your name:</label><input id="fb-name" type="text" required placeholder="e.g. Alex" data-i18n-ph="fb_name_ph"></div>
+        <div class="sp-group"><label for="fb-contact" data-i18n="fb_contact_lbl">Email or Telegram:</label><input id="fb-contact" type="text" required placeholder="Enter your email or @username" data-i18n-ph="fb_contact_ph"></div>
+        <div class="sp-group"><label for="fb-message" data-i18n="fb_msg_lbl">Your question or suggestion:</label><textarea id="fb-message" rows="4" required placeholder="Describe your question in detail..." data-i18n-ph="fb_msg_ph"></textarea></div>
+        <button id="fb-submit-btn" class="sp-submit" type="submit" data-i18n="fb_send">Send Message</button>
+        <div id="fb-status" class="sp-status" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
+    <span class="ck-text" data-i18n="ck_text">This site uses cookies.</span>
+    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Accept</button>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; <span id="copy-year">2026</span> <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">All rights reserved.</span></span><a href="../../#privacy" data-i18n="foot_privacy">Privacy Policy</a><a href="../../#about" data-i18n="foot_about">About the Project</a>
+    </div>
+  </footer>
+
+  <script src="../../../assets/site.js?v=4"></script>
+</body>
+</html>

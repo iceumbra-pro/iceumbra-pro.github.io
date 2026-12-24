@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag + Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      gtag("consent", "default", {
+        analytics_storage: saved === "accepted" ? "granted" : "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
+  <meta charset="UTF-8">
+  <script id="init-tab-guard">(function(){var h=(location.hash||"").replace("#","").toLowerCase();var ok=["home","contact","apps","info","donate","about","privacy"];if(ok.indexOf(h)!==-1&&h!=="home"){document.documentElement.setAttribute("data-init-tab",h);}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <title>IceUmbra - Free Native Apps for macOS</title>
+  <meta name="description" content="IceUmbra - free native apps for macOS 13+: Harmony audio player, Dashboard Conky monitor, CatCleaner AppCleaner alternative, and open-source Holiday Forest live wallpaper.">
+  <meta name="keywords" content="IceUmbra, free macOS apps, native Mac apps, lightweight macOS utilities, no Electron Mac apps, CatCleaner, AppCleaner alternative macOS, Mac app uninstaller, Dashboard, Conky alternative macOS, macOS system monitor widget, Holiday Forest, animated Christmas wallpaper macOS, live wallpaper Mac, macOS screensaver, Harmony, free FLAC player macOS, native audio player Mac, Swift, SwiftUI, AppKit, Universal Binary, Apple Silicon, Intel, GNU AGPLv3, Freeware">
+  <meta name="author" content="IceUmbra">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="yandex" content="index, follow">
+  <meta name="theme-color" content="#2781df">
+  <meta name="apple-mobile-web-app-title" content="IceUmbra">
+  <link rel="canonical" href="https://iceumbra-pro.github.io/en/">
+  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io/">
+  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io/uk/">
+  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/en/">
+  <meta property="og:site_name" content="IceUmbra">
+  <meta property="og:title" content="IceUmbra - Free Native Apps for macOS">
+  <meta property="og:description" content="IceUmbra - free native apps for macOS 13+: Harmony audio player, Dashboard Conky monitor, CatCleaner AppCleaner alternative, and open-source Holiday Forest live wallpaper.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iceumbra-pro.github.io/en/">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image:alt" content="IceUmbra - free native apps for macOS">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="IceUmbra - Free Native Apps for macOS">
+  <meta name="twitter:description" content="IceUmbra - free native apps for macOS 13+: Harmony audio player, Dashboard Conky monitor, CatCleaner AppCleaner alternative, and open-source Holiday Forest live wallpaper.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:image:alt" content="IceUmbra - free native apps for macOS">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../IceUmbraLogo.png">
+  <link rel="apple-touch-icon" href="../IceUmbraLogo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "IceUmbra",
+      "url": "https://iceumbra-pro.github.io/en/",
+      "inLanguage": "en",
+      "description": "IceUmbra - free native apps for macOS 13+: Harmony audio player, Dashboard Conky monitor, CatCleaner AppCleaner alternative, and open-source Holiday Forest live wallpaper."
+    },
+    {
+      "@type": "Person",
+      "name": "IceUmbra",
+      "url": "https://iceumbra-pro.github.io/en/",
+      "image": "https://iceumbra-pro.github.io/IceUmbraLogo.png",
+      "email": "mailto:infiniti.enterprise@outlook.com",
+      "knowsAbout": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "macOS",
+        "Linux",
+        "Open Source",
+        "Native Software Engineering"
+      ],
+      "sameAs": [
+        "https://github.com/iceumbra-pro",
+        "https://www.youtube.com/@iceumbra-pro"
+      ],
+      "description": "Independent IceUmbra project: over 15 years of experience creating, testing, and refining software, open-source, and native macOS applications."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Harmony",
+      "operatingSystem": "macOS 13 Ventura - 27 Golden Gate (Apple Silicon), macOS 13 Ventura - 26 Tahoe (Intel)",
+      "applicationCategory": "MultimediaApplication",
+      "softwareVersion": "1.0",
+      "fileSize": "1.04 MB",
+      "featureList": "MP3, FLAC, ALAC, WAV, AIFF, M4A, AAC, MP4, CAF, M3U/M3U8, 10 FFT visualizers, 3 themes, RU/UK/EN",
+      "inLanguage": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "softwareRequirements": "macOS 13.0 or later",
+      "screenshot": "https://raw.githubusercontent.com/iceumbra-pro/Harmony/main/harmony-playing.png",
+      "isAccessibleForFree": true,
+      "url": "https://iceumbra-pro.github.io/en/harmony/",
+      "downloadUrl": "https://github.com/iceumbra-pro/Harmony/releases/download/v1.0/Harmony-1.0.dmg",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Lightweight free native audio player for macOS 13+ (1.04 MB): FLAC, ALAC, WAV, AIFF, MP3, M4A, M3U/M3U8 playlists, 3 themes, and 10 FFT spectrum visualizers."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Dashboard",
+      "operatingSystem": "macOS 13 Ventura - 27 Golden Gate (Apple Silicon), macOS 13 Ventura - 26 Tahoe (Intel)",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0",
+      "fileSize": "0.75 MB",
+      "featureList": "Conky alternative for macOS, live clock, CPU load & temperature, fan RPM, RAM, memory pressure, swap, network & disk graphs, battery, uptime, 3 themes, opacity 0-100%, RU/UK/EN",
+      "inLanguage": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "softwareRequirements": "macOS 13.0 or later",
+      "screenshot": "https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-widget.png",
+      "isAccessibleForFree": true,
+      "url": "https://iceumbra-pro.github.io/en/dashboard/",
+      "downloadUrl": "https://github.com/iceumbra-pro/Dashboard/releases/download/v1.0/Dashboard-1.0.dmg",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free native Conky alternative for macOS 13+ (0.75 MB): sleek desktop widget showing CPU, temperature, fan RPM, RAM, memory pressure, swap, network, disk, battery, and uptime."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CatCleaner",
+      "description": "Modern free AppCleaner alternative for macOS 13+ (1.98 MB): thoroughly uninstall Mac apps along with caches, preferences, containers, and leftover files.",
+      "operatingSystem": "macOS 13 Ventura - 27 Golden Gate (Apple Silicon), macOS 13 Ventura - 26 Tahoe (Intel)",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0",
+      "fileSize": "1.98 MB",
+      "featureList": "AppCleaner alternative, deep leftover cleanup engine, Caches, Preferences, Containers, Group Containers, LaunchAgents, safe Trash mode, optional permanent delete, system protection, light & dark themes, RU/UK/EN",
+      "inLanguage": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "softwareRequirements": "macOS 13.0 or later",
+      "screenshot": "https://raw.githubusercontent.com/iceumbra-pro/CatCleaner/main/cat-cleaner-main.png",
+      "isAccessibleForFree": true,
+      "url": "https://iceumbra-pro.github.io/en/catcleaner/",
+      "downloadUrl": "https://github.com/iceumbra-pro/CatCleaner/releases/download/v1.0/CatCleaner-1.0.dmg",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Holiday Forest",
+      "description": "Free open-source (GNU AGPLv3) animated winter live wallpaper and screensaver for macOS 13+ (1.83 MB): Christmas fairy-tale cartoon with storyline and easter eggs.",
+      "operatingSystem": "macOS 13 Ventura - 27 Golden Gate (Apple Silicon), macOS 13 Ventura - 26 Tahoe (Intel)",
+      "applicationCategory": "LifestyleApplication",
+      "softwareVersion": "1.0",
+      "fileSize": "1.83 MB",
+      "featureList": "Open source GNU AGPLv3, animated Christmas fairy-tale live wallpaper and screensaver, Santa, woodland animals, owls, airplanes, shooting stars, friendly UFOs, Day/Night & Clear/Snowy modes, 3 snow levels, RU/UK/EN",
+      "inLanguage": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "softwareRequirements": "macOS 13.0 or later",
+      "screenshot": "https://raw.githubusercontent.com/iceumbra-pro/HolidayForest/main/holiday-forest-scene.png",
+      "isAccessibleForFree": true,
+      "url": "https://iceumbra-pro.github.io/en/holiday-forest/",
+      "downloadUrl": "https://github.com/iceumbra-pro/HolidayForest/releases/download/v1.0/HolidayForest-1.0.dmg",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I launch IceUmbra apps for the first time on macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drag the app from the .dmg into Applications and try opening it. Click Done, then go to System Settings - Privacy & Security - Open Anyway. You only need to do this once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are IceUmbra apps free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, all IceUmbra apps are free with no ads, analytics, or in-app purchases. Some apps are closed-source Freeware, while open-source projects are released under GNU AGPLv3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do IceUmbra apps support Apple Silicon and Intel Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, all releases ship as Universal Binary (arm64 + x86_64): Apple Silicon (M-series, macOS 13-27+) and Intel (macOS 13-26 Tahoe), with EN/UK/RU localization."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="yandex-verification" content="9287afb22d2f23a0" />
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+</head>
+<body class="page-home" data-home="1" data-root="">
+  <header class="top-header">
+    <div class="top-inner">
+      <button id="mob-menu-btn" class="mob-icon-btn mob-menu-btn" type="button" onclick="openMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mob-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+
+      <a class="brand" href="https://iceumbra-pro.github.io/en/">
+        <img class="brand-logo" src="../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async" fetchpriority="high" onerror="this.style.display='none'">
+        <span class="wordmark">IceUmbra</span>
+      </a>
+
+      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Search" aria-expanded="false" aria-controls="search-bar-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn" data-lang="uk" href="../uk/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)">UK</a>
+        <a class="lang-btn active" data-lang="en" href="../en/" hreflang="en" onclick="return iuSwitchLang(event, this.href)" aria-current="true">EN</a>
+      </div>
+    </div>
+
+    <nav class="tabs-bar" aria-label="Navigation">
+      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"/>
+          <path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/>
+          <path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/>
+        </svg>
+        <span data-i18n="tab_home">Home</span>
+      </button>
+
+      <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+        <span data-i18n="tab_contact">Contact</span>
+      </button>
+
+      <button class="tab-btn" data-tab="info" onclick="switchTab('info')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+          <path d="M8 7h8"/>
+          <path d="M8 11h6"/>
+        </svg>
+        <span data-i18n="tab_info">Mini-blog</span>
+      </button>
+
+      <button class="tab-btn" data-tab="apps" onclick="switchTab('apps')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span data-i18n="tab_apps">Apps</span>
+      </button>
+
+      <button class="tab-btn" data-tab="donate" onclick="switchTab('donate')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/>
+        </svg>
+        <span data-i18n="tab_donate">Support Financially</span>
+      </button>
+
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Search" aria-expanded="false" aria-controls="search-bar-wrap" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <!-- Mobile Slide Menu (drawer) -->
+  <div id="mob-overlay" class="mob-overlay" onclick="closeMobileMenu()" aria-hidden="true"></div>
+  <aside id="mob-drawer" class="mob-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="mob-drawer-head">
+      <a class="brand mob-brand" href="https://iceumbra-pro.github.io/en/" onclick="closeMobileMenu()">
+        <img class="brand-logo mob-brand-logo" src="../IceUmbraLogo.png" alt="IceUmbra" width="30" height="30" decoding="async" onerror="this.style.display='none'">
+        <span class="wordmark mob-wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-close-btn" class="mob-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mob-drawer-scroll">
+      <nav class="mob-nav" aria-label="Menu">
+        <button class="mob-nav-btn active" type="button" data-tab="home" onclick="mobSelectTab('home')" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Home</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="contact" onclick="mobSelectTab('contact')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Contact</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="info" onclick="mobSelectTab('info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Mini-blog</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="apps" onclick="mobSelectTab('apps')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Apps</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="donate" onclick="mobSelectTab('donate')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Support Financially</span></button>
+      </nav>
+    </div>
+    <div class="mob-drawer-foot">
+      <div class="lang-switch mob-lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn" data-lang="ru" href="../" hreflang="ru" onclick="return iuSwitchLang(event, this.href)">RU</a>
+        <a class="lang-btn" data-lang="uk" href="../uk/" hreflang="uk" onclick="return iuSwitchLang(event, this.href)">UK</a>
+        <a class="lang-btn active" data-lang="en" href="../en/" hreflang="en" onclick="return iuSwitchLang(event, this.href)" aria-current="true">EN</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Expandable Live Search Bar -->
+  <div id="search-bar-wrap" class="search-bar-wrap" role="search">
+    <div class="search-bar-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search" data-i18n-ph="search_ph" oninput="renderSearchResults()">
+      <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results" style="display:none;"></div>
+  </div>
+
+  <main>
+    <!-- HOME (STUDIO & INFOGRAPHICS) -->
+    <section id="panel-home" class="panel active">
+      <div class="home-wrap">
+        <article class="hero-card">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="hero-dot" aria-hidden="true"></span>
+              <span data-i18n="hero_eyebrow">Independent macOS Software Studio</span>
+            </div>
+            <h1 data-i18n="hero_title">Engineering craft and pure native code</h1>
+            <p class="hero-lead" data-i18n="hero_lead">Over 15 years of experience creating, testing, and refining software, open-source projects, and lightweight native apps for macOS. No Electron, no ads, and no bloat - just Swift, SwiftUI, and AppKit.</p>
+
+            <div class="hero-chips">
+              <span class="hero-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                <span data-i18n="chip_1">macOS 13 Ventura and later</span>
+              </span>
+              <span class="hero-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+                <span data-i18n="chip_2">Universal Binary (arm64 + x86_64)</span>
+              </span>
+              <span class="hero-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                <span data-i18n="chip_3">SHA-256 Verified</span>
+              </span>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-primary" type="button" onclick="switchTab('apps')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span data-i18n="hero_cta_apps">Browse Apps</span>
+              </button>
+              <button class="msg-btn" type="button" onclick="openSupportWidget()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span data-i18n="c_write_btn">Send a Message</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <svg viewBox="11 11 318 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="12" width="316" height="222" rx="14" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
+              <path d="M12 44h316" stroke="#e4ebf3" stroke-width="1.5"/>
+              <circle cx="30" cy="28" r="4.5" fill="#e28783"/>
+              <circle cx="45" cy="28" r="4.5" fill="#ecc773"/>
+              <circle cx="60" cy="28" r="4.5" fill="#7ec994"/>
+              <rect x="110" y="22" width="120" height="12" rx="6" fill="#eef3f8"/>
+              <rect x="30" y="62" width="172" height="90" rx="10" fill="#f8fbff" stroke="#d5e1ee" stroke-width="1.3"/>
+              <rect x="46" y="76" width="74" height="6" rx="3" fill="#2781df" opacity="0.88"/>
+              <rect x="46" y="90" width="136" height="6" rx="3" fill="#cbd5e1"/>
+              <rect x="46" y="104" width="112" height="6" rx="3" fill="#dce5ef"/>
+              <rect x="46" y="118" width="124" height="6" rx="3" fill="#dce5ef"/>
+              <rect x="46" y="132" width="52" height="6" rx="3" fill="#1f9d5f" opacity="0.72"/>
+              <circle cx="265" cy="107" r="45" fill="#eef5fc" stroke="#c4ddf7" stroke-width="1.4"/>
+              <circle cx="265" cy="107" r="36" stroke="#d4e6fa" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M265 77l25 14.5v29L265 135l-25-14.5v-29L265 77Z" fill="#2781df" opacity="0.16" stroke="#1964b8" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M265 77l25 14.5-25 14.5-25-14.5L265 77Z" fill="#4da5f7" opacity="0.46"/>
+              <path d="M265 106v29" stroke="#1964b8" stroke-width="1.5"/>
+              <rect x="30" y="170" width="280" height="46" rx="9" fill="#f8fafc" stroke="#d5e1ee" stroke-width="1.3"/>
+              <rect x="46" y="185" width="56" height="16" rx="8" fill="#e6f4ec"/>
+              <circle cx="56" cy="193" r="3.2" fill="#1f9d5f"/>
+              <rect x="65" y="191" width="28" height="4" rx="2" fill="#1f9d5f" opacity="0.75"/>
+              <rect x="118" y="189" width="16" height="11" rx="2.5" fill="#2781df" opacity="0.35"/>
+              <rect x="141" y="183" width="16" height="17" rx="2.5" fill="#2781df" opacity="0.55"/>
+              <rect x="164" y="178" width="16" height="22" rx="2.5" fill="#2781df" opacity="0.80"/>
+              <rect x="187" y="185" width="16" height="15" rx="2.5" fill="#1964b8" opacity="0.68"/>
+              <rect x="210" y="180" width="16" height="20" rx="2.5" fill="#2781df" opacity="0.92"/>
+              <rect x="233" y="187" width="16" height="13" rx="2.5" fill="#4da5f7" opacity="0.72"/>
+              <rect x="256" y="182" width="16" height="18" rx="2.5" fill="#2781df" opacity="0.52"/>
+              <rect x="279" y="190" width="16" height="10" rx="2.5" fill="#4da5f7" opacity="0.42"/>
+            </svg>
+          </div>
+        </article>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">15+</div>
+            <div class="stat-lbl" data-i18n="stat_1">years creating & testing software, open-source & macOS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl" data-i18n="stat_2">native Swift, SwiftUI, and AppKit code</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2x</div>
+            <div class="stat-lbl" data-i18n="stat_3">architectures: Apple Silicon & Intel (Universal Binary)</div>
+          </div>
+          <div class="stat-card is-green">
+            <div class="stat-num">0</div>
+            <div class="stat-lbl" data-i18n="stat_4">ads, subscriptions, or Electron bloat</div>
+          </div>
+        </div>
+
+        <div class="infographic-grid">
+          <article class="ig-card">
+            <div class="ig-visual">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item">
+                    <span class="cmp-dots" aria-hidden="true">
+                      <span class="cmp-dot"></span>
+                      <span class="cmp-dot is-green"></span>
+                    </span>
+                    <span>IceUmbra</span>
+                  </span>
+                  <span class="cmp-leg-item is-other">
+                    <span class="cmp-dot is-other" aria-hidden="true"></span>
+                    <span data-i18n="svg_leg_other">Others</span>
+                  </span>
+                </div>
+                <div class="cmp-groups">
+                  <div>
+                    <div class="cmp-label" data-i18n="svg_q1">Interface responsiveness</div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-blue"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-other-1"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label" data-i18n="svg_q2">Memory & battery efficiency</div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-green"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-other-2"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label" data-i18n="svg_q3">Privacy & code clarity</div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-indigo"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-other-3"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h2 data-i18n="ig1_t">Engineering Standards</h2>
+            <p data-i18n="ig1_p">Over 15 years of building and testing software shaped one core principle: every app should be fast, predictable, and respectful of your Mac resources.</p>
+          </article>
+
+          <article class="ig-card">
+            <div class="ig-visual">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item">
+                    <span class="cmp-dot" aria-hidden="true"></span>
+                    <span data-i18n="stack_leg">Apple Technologies</span>
+                  </span>
+                </div>
+                <div class="stack-layers">
+                  <div class="stack-layer is-top">
+                    <div class="stack-title">SwiftUI / AppKit UI</div>
+                    <div class="stack-sub" data-i18n="stack_s1">Native UI & macOS windows</div>
+                  </div>
+                  <div class="stack-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 14 10" fill="none"><path d="M7 1v7M4 5.5 7 8.5l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="stack-layer is-mid">
+                    <div class="stack-title" data-i18n="stack_t2">System Frameworks</div>
+                    <div class="stack-sub">Swift, AVFoundation, Accelerate, IOKit</div>
+                  </div>
+                  <div class="stack-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 14 10" fill="none"><path d="M7 1v7M4 5.5 7 8.5l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="stack-layer is-base">
+                    <div class="stack-title">macOS 13+, Universal Binary</div>
+                    <div class="stack-sub" data-i18n="stack_s3">Apple Silicon (M-series, 13-27+), Intel (13-26 Tahoe)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h2 data-i18n="ig2_t">Native Architecture</h2>
+            <p data-i18n="ig2_p">Apps rely on built-in macOS frameworks instead of heavy browser runtimes. Instant launch and smooth performance every single day.</p>
+          </article>
+
+          <article class="ig-card">
+            <div class="ig-visual">
+              <div class="cmp-chart">
+                <div class="cmp-legend">
+                  <span class="cmp-leg-item">
+                    <span class="cmp-dot is-green" aria-hidden="true"></span>
+                    <span>Native Swift</span>
+                  </span>
+                  <span class="cmp-leg-item is-other">
+                    <span class="cmp-dot is-other" aria-hidden="true"></span>
+                    <span>Electron</span>
+                  </span>
+                </div>
+                <div class="cmp-groups">
+                  <div>
+                    <div class="cmp-label-row">
+                      <span data-i18n="wt_l1">Size (.dmg)</span>
+                      <span class="cmp-vals"><b data-i18n="wt_v1_iu">0.3-2.5 MB</b><span class="is-sep">/</span><span data-i18n="wt_v1_el">80-150+ MB</span></span>
+                    </div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-size-iu"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-size-el"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label-row">
+                      <span data-i18n="wt_l2">Memory (RAM)</span>
+                      <span class="cmp-vals"><b data-i18n="wt_v2_iu">20-50 MB</b><span class="is-sep">/</span><span data-i18n="wt_v2_el">200-500+ MB</span></span>
+                    </div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-ram-iu"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-ram-el"></div></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cmp-label-row">
+                      <span data-i18n="wt_l3">Launch</span>
+                      <span class="cmp-vals"><b data-i18n="wt_v3_iu">&lt;0.5 s</b><span class="is-sep">/</span><span data-i18n="wt_v3_el">2-5+ s</span></span>
+                    </div>
+                    <div class="cmp-bars">
+                      <div class="cmp-track"><div class="cmp-fill is-boot-iu"></div></div>
+                      <div class="cmp-track"><div class="cmp-fill is-boot-el"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h2 data-i18n="ig3_t">Lightweight by Design</h2>
+            <p data-i18n="ig3_p">Compact installers come from clean compiled machine code (arm64 + x86_64) with zero clutter. Everything heavy is already inside macOS.</p>
+          </article>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title" data-i18n="pil1_t">Integrity Verification</div>
+              <div class="pillar-desc" data-i18n="pil1_d">Every release binary on GitHub includes a transparent SHA-256 checksum.</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon is-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title" data-i18n="pil2_t">Private by Default</div>
+              <div class="pillar-desc" data-i18n="pil2_d">Apps run locally on your Mac with zero hidden telemetry or data collection.</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title" data-i18n="pil3_t">Direct Feedback</div>
+              <div class="pillar-desc" data-i18n="pil3_d">Real replies via the site form, email, and GitHub Issues, guided by user needs.</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="workflow-card">
+          <div class="workflow-title" data-i18n="wf_title">How IceUmbra Apps Are Built</div>
+          <div class="workflow-steps">
+            <div class="wf-step">
+              <div class="wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+              </div>
+              <div class="wf-name" data-i18n="wf1_t">1. Practical Idea</div>
+              <div class="wf-desc" data-i18n="wf1_d">Focused everyday tools without bloated, unnecessary features.</div>
+            </div>
+            <div class="wf-step">
+              <div class="wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="wf-name" data-i18n="wf2_t">2. Pure Swift</div>
+              <div class="wf-desc" data-i18n="wf2_d">Compiled directly with system tools and zero third-party runtimes.</div>
+            </div>
+            <div class="wf-step">
+              <div class="wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+              </div>
+              <div class="wf-name" data-i18n="wf3_t">3. Universal Binary</div>
+              <div class="wf-desc" data-i18n="wf3_d">Single build: Apple Silicon (M-series, 13-27+), Intel (13-26 Tahoe).</div>
+            </div>
+            <div class="wf-step">
+              <div class="wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div class="wf-name" data-i18n="wf4_t">4. Verify & Release</div>
+              <div class="wf-desc" data-i18n="wf4_d">Published via GitHub Releases with SHA-256 verification.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="panel-contact" class="panel">
+      <div class="center-card">
+        <img class="center-avatar" src="../IceUmbraLogo.png" alt="IceUmbra" width="72" height="72" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <h2>IceUmbra</h2>
+        <p data-i18n="c_text">Independent project focused on fast native apps for macOS. For questions, suggestions, or bug reports, use the feedback form, email, or GitHub Issues.</p>
+
+        <button class="copy-pill" onclick="copyEmail(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="copy-label">infiniti.enterprise@outlook.com</span>
+        </button>
+
+        <div class="contact-btn-wrap">
+          <button class="msg-btn" type="button" onclick="openSupportWidget()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span data-i18n="c_write_btn">Send a Message</span>
+          </button>
+        </div>
+
+        <div class="link-list">
+          <a class="text-link" href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="text-link" href="https://www.youtube.com/@iceumbra-pro" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="text-link" href="https://github.com/iceumbra-pro?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="c_issues">Report an Issue</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPS -->
+    <section id="panel-apps" class="panel">
+      <h2 class="sr-only" data-i18n="apps_cat_title">IceUmbra Apps for macOS</h2>
+      <div id="apps-list" class="cards-stack"><article class="app-teaser-card"><a class="app-teaser-media" href="harmony/"><img src="https://raw.githubusercontent.com/iceumbra-pro/Harmony/main/harmony-playing.png" alt="Harmony - native audio player for macOS" width="1704" height="1208" loading="lazy" decoding="async"></a><div class="app-teaser-body"><div class="teaser-badges"><span class="teaser-badge is-green">Freeware</span><span class="teaser-badge ">1.04 MB</span><span class="teaser-badge is-slate">Universal Binary</span></div><h2><a href="harmony/" style="color:inherit;text-decoration:none;">Harmony</a></h2><p>Lightweight native audio player built without Electron. Supports MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U/M3U8 playlists, 3 live languages, 3 themes, and 10 FFT spectrum visualizers.</p><div class="teaser-actions"><a class="btn-primary" href="harmony/">Read more</a></div></div></article><article class="app-teaser-card"><a class="app-teaser-media" href="dashboard/"><img src="https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-widget.png" alt="Dashboard - Conky alternative system monitor for macOS" width="626" height="1816" loading="lazy" decoding="async"></a><div class="app-teaser-body"><div class="teaser-badges"><span class="teaser-badge is-green">Freeware</span><span class="teaser-badge ">0.75 MB</span><span class="teaser-badge is-slate">Universal Binary</span></div><h2><a href="dashboard/" style="color:inherit;text-decoration:none;">Dashboard</a></h2><p>A sleek Conky alternative for macOS 13+: live desktop widget displaying clock, CPU load, temperature, fan RPM, RAM, memory pressure, swap, network, disk, battery, and 3 themes.</p><div class="teaser-actions"><a class="btn-primary" href="dashboard/">Read more</a></div></div></article><article class="app-teaser-card"><a class="app-teaser-media" href="catcleaner/"><img src="https://raw.githubusercontent.com/iceumbra-pro/CatCleaner/main/cat-cleaner-main.png" alt="CatCleaner - modern AppCleaner alternative for macOS" width="1104" height="1408" loading="lazy" decoding="async"></a><div class="app-teaser-body"><div class="teaser-badges"><span class="teaser-badge is-green">Freeware</span><span class="teaser-badge ">1.98 MB</span><span class="teaser-badge is-slate">Universal Binary</span></div><h2><a href="catcleaner/" style="color:inherit;text-decoration:none;">CatCleaner</a></h2><p>A modern free AppCleaner alternative for macOS 13+. Thoroughly removes unwanted apps, caches, containers, and leftover files with strong system protection, 2 modes, and a cozy cat mascot.</p><div class="teaser-actions"><a class="btn-primary" href="catcleaner/">Read more</a></div></div></article><article class="app-teaser-card"><a class="app-teaser-media" href="holiday-forest/"><img src="https://raw.githubusercontent.com/iceumbra-pro/HolidayForest/main/holiday-forest-scene.png" alt="Holiday Forest - animated Christmas live wallpaper for macOS" width="3840" height="2160" loading="lazy" decoding="async"></a><div class="app-teaser-body"><div class="teaser-badges"><span class="teaser-badge is-green">GNU AGPLv3</span><span class="teaser-badge ">1.83 MB</span><span class="teaser-badge is-slate">Open Source</span></div><h2><a href="holiday-forest/" style="color:inherit;text-decoration:none;">Holiday Forest</a></h2><p>More than a live winter wallpaper for macOS 13+ - a cozy animated Christmas fairy-tale with storyline and easter eggs for the whole family: tree, snow, Santa, animals, owls, and friendly UFOs.</p><div class="teaser-actions"><a class="btn-primary" href="holiday-forest/">Read more</a></div></div></article></div>
+      <nav id="apps-pagination" class="pagination-bar" aria-label="App pages"></nav>
+    </section>
+
+    <!-- ADDITIONAL INFO / MINI-BLOG -->
+    <section id="panel-info" class="panel">
+      <h2 class="sr-only" data-i18n="info_title">Useful Guides and Articles</h2>
+      <div id="posts-list" class="cards-stack"><article class="post-teaser-card"><div class="teaser-badges"><span class="teaser-badge ">Guide</span><span class="teaser-badge ">Conky Comparison</span><span class="teaser-badge is-green">Free</span></div><h2><a href="info/macbook-temperature-overheating/">MacBook Temperature & Overheating: Why It Matters & How to Monitor Like Conky</a></h2><p>Safe temperature zones, hidden risks for battery and speed, honest comparison with Linux Conky, and the ultra-light free Dashboard widget (0.75 MB).</p><div class="teaser-actions"><a class="btn-primary" href="info/macbook-temperature-overheating/">Read</a></div></article><article class="post-teaser-card"><div class="teaser-badges"><span class="teaser-badge ">Guide</span><span class="teaser-badge ">AppCleaner Comparison</span><span class="teaser-badge is-green">Free</span></div><h2><a href="info/uninstall-apps-mac/">Uninstall Apps on Mac: Why Leftovers Stay Behind & Why CatCleaner Beats AppCleaner</a></h2><p>Where caches, containers, and preferences hide after dragging to Trash, an honest comparison with AppCleaner, and step-by-step cleanup with free CatCleaner (1.98 MB).</p><div class="teaser-actions"><a class="btn-primary" href="info/uninstall-apps-mac/">Read</a></div></article><article class="post-teaser-card"><div class="teaser-badges"><span class="teaser-badge ">Guide</span><span class="teaser-badge ">macOS 13+</span><span class="teaser-badge is-green">Takes 1 minute</span></div><h2><a href="info/install-macos/">How to Install and Launch IceUmbra Apps on macOS</a></h2><p>Simple step-by-step first launch guide: drag from .dmg to Applications, allow in Gatekeeper, quick tip for macOS 13-14, and SHA-256 checksum verification.</p><div class="teaser-actions"><a class="btn-primary" href="info/install-macos/">Read</a></div></article></div>
+      <nav id="posts-pagination" class="pagination-bar" aria-label="Blog pages"></nav>
+    </section>
+
+    <!-- DONATE -->
+    <section id="panel-donate" class="panel">
+      <div class="center-card">
+        <div class="paypal-head">
+          <span class="paypal-dollar" aria-hidden="true">$</span>
+          <span class="paypal-word">PayPal</span>
+          <span class="paypal-dollar" aria-hidden="true">$</span>
+        </div>
+        <h2 data-i18n="don_title">Support Financially</h2>
+        <p data-i18n="don_text">All IceUmbra apps are completely free and contain no ads. If our apps have been useful to you and you enjoy what we do, you can voluntarily support the project's development and future releases via PayPal. Thank you for your support!</p>
+
+        <button class="copy-pill" onclick="copyEmail(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="copy-label">infiniti.enterprise@outlook.com</span>
+        </button>
+
+        <p class="donate-note" data-i18n="don_note">Click the email address above to copy it to your clipboard.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT PROJECT (FOOTER PAGE) -->
+    <section id="panel-about" class="panel">
+      <article class="doc-card">
+        <h2 class="doc-h1" data-i18n="about_title">About the IceUmbra Project</h2>
+        <p class="doc-lead" data-i18n="about_lead">IceUmbra is an independent project dedicated to crafting fast, beautiful, and completely free native apps for macOS. It is grounded in practical engineering experience, lean code, and respect for users and system resources.</p>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s1_t">Background & Experience</h2>
+          <p data-i18n="about_s1_p">As the developer and creator of the IceUmbra project, I began my journey with operating systems and software more than 25 years ago on Windows. Later, I moved to Linux and the macOS ecosystem. For over 15 years, I have been building, testing, and refining software, open-source projects, and native solutions for macOS.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s2_t">Mission & Philosophy</h2>
+          <p data-i18n="about_s2_p">Driven by genuine enthusiasm, the project aims to make everyday life on Mac simpler and more enjoyable by bringing the spirit of free, lightweight, accessible software familiar from the Linux world into macOS.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s3_t">A Safe Alternative to Shady Websites</h2>
+          <p data-i18n="about_s3_p">Too many users end up searching the web and risking their Macs with cracked or tampered downloads from untrusted sites. IceUmbra exists to offer clean, genuinely free software directly from official GitHub releases with SHA-256 verification.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s4_t">Engineering Approach</h2>
+          <p data-i18n="about_s4_p">Every application is built strictly with native Apple technologies (Swift, SwiftUI, AppKit) as a Universal Binary - Apple Silicon (M-series): macOS 13 Ventura - 27 Golden Gate and later; Intel: macOS 13 Ventura - 26 Tahoe - with zero Electron, zero ads, zero hidden analytics, and no subscriptions.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2 data-i18n="about_s5_t">Distribution Model</h2>
+          <p data-i18n="about_s5_p">All IceUmbra apps are free to use with no ads or in-app purchases, though source code is not open for every project. Some apps are distributed as closed-source Freeware (all rights reserved), while open-source projects are released under the strict copyleft GNU AGPLv3 license (any modified versions or derivative works must also remain open source under the same license with attribution preserved).</p>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- PRIVACY POLICY (FOOTER PAGE) -->
+    <section id="panel-privacy" class="panel">
+      <article class="doc-card">
+        <h2 class="doc-h1" data-i18n="priv_title">Privacy Policy & Personal Data Processing</h2>
+        <div id="privacy-body" data-i18n="priv_html">
+          <div class="doc-section">
+            <h2>1. General Provisions</h2>
+            <p>1.1. This Privacy Policy describes how data is collected, stored, processed, and protected on the official IceUmbra website available at https://iceumbra-pro.github.io (the "Site").</p>
+            <p>1.2. Respecting user privacy and personal data rights is a core principle of the IceUmbra project.</p>
+            <p>1.3. Using the Site, including browsing pages and voluntarily sending a message via the feedback form, means you have reviewed this Policy. Analytics cookies are enabled only with your consent.</p>
+          </div>
+          <div class="doc-section">
+            <h2>2. Data We Process</h2>
+            <p>2.1. Only the information voluntarily submitted through the feedback form is processed:</p>
+            <ul>
+              <li>name or nickname;</li>
+              <li>contact details for replying: email address and/or Telegram username;</li>
+              <li>message text.</li>
+            </ul>
+            <p>2.2. The Site is hosted on GitHub Pages. When loading pages, GitHub may process standard technical connection logs (such as IP address, browser type, and request timestamp) under GitHub's own privacy policy.</p>
+            <p>2.3. Only if you give consent via the cookie banner, the Site enables <strong>Google Analytics 4</strong> (Google tag <code>GTM-W9GZZ55X</code>). It may process aggregated visit statistics such as pages viewed, visit duration, referrer, device type, browser, interface language, and approximate region.</p>
+            <p>2.4. IceUmbra desktop apps for macOS run locally on your Mac and contain <strong>no ads, no analytics, and no hidden telemetry</strong>, and never transmit personal files or advertising identifiers.</p>
+          </div>
+          <div class="doc-section">
+            <h2>3. Cookies, Local Storage &amp; No Advertising</h2>
+            <p>3.1. The Site does <strong>not use advertising networks</strong>, advertising cookies, remarketing, or ad profiling. Google Consent Mode advertising storage flags remain permanently disabled.</p>
+            <p>3.2. Browser local storage (localStorage) keeps only two essential preferences strictly on your device:</p>
+            <ul>
+              <li><code>iceumbra_lang</code> - your selected interface language (RU, UK, or EN);</li>
+              <li><code>iceumbra_cookie_consent</code> - marker that you accepted the cookie notice.</li>
+            </ul>
+            <p>3.3. Google Analytics 4 cookies are enabled <strong>after you click Accept</strong> in the cookie notice. You can also restrict or clear cookies and local storage in your browser settings at any time.</p>
+          </div>
+          <div class="doc-section">
+            <h2>4. Purpose of Processing</h2>
+            <ul>
+              <li>operating the Site and providing links to official releases;</li>
+              <li>reviewing questions, suggestions, and bug reports submitted through the feedback form;</li>
+              <li>replying to inquiries using the contact details provided;</li>
+              <li>measuring aggregated Site traffic (only with your consent) to improve documentation and IceUmbra apps.</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h2>5. Storage &amp; Security</h2>
+            <p>5.1. All communication between your browser and the Site is encrypted over HTTPS. Feedback submissions are transmitted securely solely to receive and answer your message.</p>
+            <p>5.2. Personal data is never sold or shared with third parties except as technically required to operate the Site services (GitHub Pages, form delivery infrastructure, and - with your consent - Google Analytics 4) or required by law.</p>
+            <p>5.3. Inquiries are retained only as long as needed to respond and resolve the issue.</p>
+          </div>
+          <div class="doc-section">
+            <h2>6. Updates, Withdrawal &amp; Deletion</h2>
+            <p>6.1. You may request correction or deletion of submitted contact information, or withdraw consent, by sending a note via the feedback form or emailing <strong>infiniti.enterprise@outlook.com</strong>.</p>
+            <p>6.2. You can restrict or delete stored cookies and local storage at any time in your browser settings.</p>
+          </div>
+          <div class="doc-section">
+            <h2>7. Contact</h2>
+            <p>7.1. For any privacy-related questions, use the feedback form on the Site or email: <strong>infiniti.enterprise@outlook.com</strong>.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Floating Support Button & Feedback Popup -->
+  <button id="support-fab" class="support-fab" type="button" onclick="openSupportWidget()" aria-label="Feedback & Support" title="Feedback & Support">
+    <span class="fab-online-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/>
+      <rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/>
+      <circle cx="12" cy="10.4" r="4.15" fill="currentColor"/>
+      <circle cx="10.55" cy="9.95" r="0.62" fill="#2276d2"/>
+      <circle cx="13.45" cy="9.95" r="0.62" fill="#2276d2"/>
+      <path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2276d2" stroke-width="0.72" stroke-linecap="round"/>
+      <path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/>
+      <path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2276d2" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2276d2" stroke-width="0.6"/>
+    </svg>
+  </button>
+
+  <section id="support-popup" class="support-popup" role="dialog" aria-modal="false" aria-labelledby="sp-dialog-title">
+    <div class="sp-header">
+      <div class="sp-head-left">
+        <div class="sp-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/>
+            <rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/>
+            <circle cx="12" cy="10.4" r="4.15" fill="currentColor"/>
+            <circle cx="10.55" cy="9.95" r="0.62" fill="#2781df"/>
+            <circle cx="13.45" cy="9.95" r="0.62" fill="#2781df"/>
+            <path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2781df" stroke-width="0.72" stroke-linecap="round"/>
+            <path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/>
+            <path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2781df" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2781df" stroke-width="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div id="sp-dialog-title" class="sp-title" data-i18n="fb_title">Feedback & Support</div>
+          <div class="sp-sub" data-i18n="fb_sub">IceUmbra Support</div>
+        </div>
+      </div>
+      <button id="sp-close-btn" class="sp-close" type="button" onclick="closeSupportWidget()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="sp-body">
+      <div class="sp-online-pill">
+        <span class="sp-pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="fb_online">Support is online</span>
+      </div>
+
+      <p class="sp-intro" data-i18n="fb_intro">Have a question, found a bug, or want to suggest an idea? Fill out the form - we will reply shortly.</p>
+
+      <form id="iu-feedback-form" class="sp-form">
+        <input class="sp-honeypot" id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <div class="sp-group">
+          <label for="fb-name" data-i18n="fb_name_lbl">Your name:</label>
+          <input id="fb-name" type="text" required placeholder="e.g. Alex" data-i18n-ph="fb_name_ph">
+        </div>
+        <div class="sp-group">
+          <label for="fb-contact" data-i18n="fb_contact_lbl">Email or Telegram:</label>
+          <input id="fb-contact" type="text" required placeholder="Enter your email or @username" data-i18n-ph="fb_contact_ph">
+        </div>
+        <div class="sp-group">
+          <label for="fb-message" data-i18n="fb_msg_lbl">Your question or suggestion:</label>
+          <textarea id="fb-message" rows="4" required placeholder="Describe your question in detail..." data-i18n-ph="fb_msg_ph"></textarea>
+        </div>
+        <button id="fb-submit-btn" class="sp-submit" type="submit" data-i18n="fb_send">Send Message</button>
+        <div id="fb-status" class="sp-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cookie Consent Banner (Bottom-Left) -->
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie" aria-live="polite">
+    <span class="ck-text" data-i18n="ck_text">This site uses cookies.</span>
+    <button type="button" class="ck-btn-accept" onclick="setCookieConsent('accepted')" data-i18n="ck_accept">Accept</button>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; <span id="copy-year">2026</span> <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">All rights reserved.</span></span>
+      <button class="footer-link" type="button" onclick="switchTab('privacy')" data-i18n="foot_privacy">Privacy Policy</button>
+      <button class="footer-link" type="button" onclick="switchTab('about')" data-i18n="foot_about">About the Project</button>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js?v=4"></script>
+</body>
+</html>
