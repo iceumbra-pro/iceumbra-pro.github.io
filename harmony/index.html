@@ -1093,7 +1093,63 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Единый стандарт отступов карточек, рамок и внутренних блоков - ПК */
+    /* Общая оптическая чистота внутри карточек (ПК + мобильный) */
+    .hero-visual svg {
+      filter: none !important;
+      display: block !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+    .hero-card h1 { line-height: 1.18 !important; margin-top: 0 !important; }
+    .hero-lead { line-height: 1.48 !important; }
+    .hero-chips { margin-bottom: 16px !important; }
+    .hero-actions { margin-bottom: 0 !important; }
+    .ig-card p { margin: 0 !important; line-height: 1.42 !important; }
+    .stat-lbl { line-height: 1.35 !important; margin: 0 !important; }
+    .pillar-title { line-height: 1.25 !important; margin-bottom: 4px !important; }
+    .pillar-desc { line-height: 1.38 !important; margin: 0 !important; }
+    .workflow-title { line-height: 1.15 !important; }
+    .wf-name { line-height: 1.25 !important; margin: 0 !important; }
+    .wf-desc { line-height: 1.38 !important; margin: 0 !important; }
+    .center-avatar { display: block !important; margin: 0 auto 16px !important; }
+    .paypal-head { line-height: 1 !important; margin: 0 auto 12px !important; }
+    .center-card h2 { line-height: 1.2 !important; margin-bottom: 12px !important; }
+    .center-card p { line-height: 1.48 !important; }
+    .donate-note { margin-top: 16px !important; margin-bottom: 0 !important; line-height: 1.3 !important; }
+    .link-list { line-height: 1.2 !important; }
+    .app-teaser-card,
+    .post-teaser-card {
+      min-height: 0 !important;
+      justify-content: flex-start !important;
+    }
+    .app-teaser-body { gap: 12px !important; }
+    .app-teaser-body h2 { line-height: 1.22 !important; margin: 0 !important; }
+    .app-teaser-body p { line-height: 1.48 !important; margin: 0 !important; }
+    .post-teaser-card { gap: 12px !important; }
+    .post-teaser-card h2 { line-height: 1.24 !important; margin: 0 !important; }
+    .post-teaser-card p { line-height: 1.48 !important; margin: 0 !important; }
+    .teaser-actions { margin-top: 4px !important; }
+    .app-teaser-media {
+      height: 186px !important;
+      padding: 12px !important;
+    }
+    .doc-card h2.doc-h1 { line-height: 1.22 !important; }
+    .doc-lead { line-height: 1.52 !important; }
+    .doc-section p:last-child,
+    .doc-section ul:last-child,
+    .doc-section li:last-child { margin-bottom: 0 !important; }
+    .feat-item strong { line-height: 1.25 !important; margin-bottom: 5px !important; }
+    .feat-item span { display: block !important; line-height: 1.42 !important; }
+    .shot-cap { margin-top: 12px !important; margin-bottom: 0 !important; line-height: 1.32 !important; }
+    .step-content { line-height: 1.48 !important; }
+    .info-note-box { line-height: 1.48 !important; }
+    .guide-details-body { line-height: 1.48 !important; }
+    .card-body p:last-child { margin-bottom: 0 !important; }
+
+    /* ============================================================
+       ЕДИНЫЙ СТАНДАРТ ОТСТУПОВ - ПК (32 / 24 / 20 / 16)
+       ============================================================ */
     @media (min-width: 781px) {
       .search-bar-wrap {
         margin: 20px auto -12px !important;
@@ -1103,33 +1159,76 @@
         margin: 20px auto 0 !important;
       }
       main {
-        padding-top: 32px !important;
+        padding: 32px 20px 32px !important;
       }
-      .hero-card { padding: 32px !important; }
+
+      /* Промежутки между всеми карточками и блоками сеток: ровно 20px */
+      .home-wrap,
+      .stats-grid,
+      .infographic-grid,
+      .pillars-grid,
+      .workflow-steps,
+      .cards-stack,
+      .feat-grid,
+      .faq-grid,
+      .shots-grid,
+      .app-grid {
+        gap: 20px !important;
+      }
+      .step-list { gap: 16px !important; }
+
+      /* Все основные карточки: ровно 24px со всех 4 сторон */
+      .hero-card,
+      .workflow-card,
+      .center-card,
+      .doc-card,
+      .section-card,
+      .app-teaser-card,
+      .post-teaser-card,
+      .card-404 {
+        padding: 24px !important;
+      }
+      .hero-card { gap: 24px !important; }
+      .hero-eyebrow { margin-bottom: 20px !important; }
+      .hero-card h1 { margin-bottom: 14px !important; }
+      .hero-lead { margin-bottom: 18px !important; }
+      .hero-chips { margin-bottom: 18px !important; }
+      .hero-visual svg { max-width: 360px !important; margin: 0 auto !important; }
+
       .stat-card { padding: 20px !important; }
       .ig-card { padding: 20px !important; gap: 16px !important; }
-      .ig-visual { padding: 20px !important; }
-      .workflow-card { padding: 24px !important; }
-      .workflow-title { margin-bottom: 16px !important; }
-      .workflow-steps { gap: 16px !important; }
-      .wf-step { padding: 16px !important; }
+      .ig-visual { padding: 16px !important; }
       .pillar-card { padding: 16px !important; }
-      .center-card { padding: 28px !important; }
-      .doc-card { padding: 32px !important; }
-      .section-card { padding: 24px !important; margin-bottom: 20px !important; }
+      .wf-step { padding: 16px !important; gap: 10px !important; }
+      .workflow-title { margin-bottom: 18px !important; }
+
+      .center-card p { margin-bottom: 16px !important; }
+      .contact-btn-wrap { margin-top: 16px !important; }
+      .link-list { margin-top: 24px !important; padding-top: 24px !important; }
+
+      .app-teaser-card { gap: 24px !important; }
+      .section-card { margin-bottom: 20px !important; }
       .section-card:last-child { margin-bottom: 0 !important; }
-      .section-card h2 { margin-bottom: 16px !important; }
-      .feat-grid, .faq-grid, .shots-grid { gap: 16px !important; }
-      .feat-item, .shot-box { padding: 16px !important; }
-      .shot-cap { margin-top: 12px !important; }
-      .step-item, .info-note-box { padding: 16px !important; }
-      .step-list { gap: 14px !important; }
-      .card-404 { padding: 32px !important; }
-      .home-wrap { gap: 20px !important; }
-      .stats-grid, .infographic-grid, .pillars-grid { gap: 16px !important; }
+      .section-card h2 { margin-bottom: 16px !important; line-height: 1.2 !important; }
+      .app-grid { margin-bottom: 20px !important; }
+      .sub-nav { margin-bottom: 20px !important; }
+      .page-title-block { margin-bottom: 20px !important; }
+      .feat-item, .shot-box, .step-item, .info-note-box { padding: 16px !important; }
+      .guide-details { padding: 14px 16px !important; }
+      .doc-card h2.doc-h1 { padding-bottom: 18px !important; margin-bottom: 20px !important; }
+      .doc-lead { margin-bottom: 20px !important; }
+      .doc-section { margin-bottom: 20px !important; }
+      .doc-section:last-child { margin-bottom: 0 !important; }
+      .info-card .card-body { padding: 24px !important; min-height: 0 !important; }
+      .info-card .card-body p { padding-right: 64px !important; }
+      .info-card .downloads-title { padding: 14px 24px !important; }
+      .info-card .dl-row { padding: 14px 24px !important; }
+      .info-card .card-note { padding: 14px 24px 24px !important; }
     }
 
-    /* Единый стандарт отступов карточек, рамок и поиска - МОБИЛЬНЫЙ */
+    /* ============================================================
+       ЕДИНЫЙ СТАНДАРТ ОТСТУПОВ - МОБИЛЬНЫЙ (везде ровно 16px)
+       ============================================================ */
     @media (max-width: 780px) {
       .search-bar-wrap {
         margin: 16px auto 0 !important;
@@ -1142,9 +1241,9 @@
         right: 16px !important;
       }
       main {
-        padding: 16px 16px 36px !important;
+        padding: 16px 16px 16px !important;
       }
-      .home-wrap { gap: 16px !important; }
+      .home-wrap,
       .stats-grid,
       .infographic-grid,
       .pillars-grid,
@@ -1153,7 +1252,10 @@
       .feat-grid,
       .faq-grid,
       .shots-grid,
-      .step-list { gap: 16px !important; }
+      .step-list,
+      .app-grid {
+        gap: 16px !important;
+      }
 
       .hero-card,
       .stat-card,
@@ -1170,24 +1272,46 @@
       .app-teaser-card,
       .post-teaser-card,
       .step-item,
-      .info-note-box {
+      .info-note-box,
+      .card-404 {
         padding: 16px !important;
       }
-      .card-404 { padding: 20px !important; }
+      .hero-card { gap: 16px !important; }
+      .hero-eyebrow { margin-bottom: 16px !important; }
+      .hero-card h1 { margin-bottom: 12px !important; }
+      .hero-lead { margin-bottom: 16px !important; }
+      .hero-chips { margin-bottom: 16px !important; }
+      .hero-visual { width: 100% !important; }
+      .hero-visual svg { max-width: 100% !important; }
+      .ig-card { gap: 14px !important; }
+      .wf-step { gap: 10px !important; }
       .workflow-title { margin-bottom: 16px !important; }
+
+      .center-card p { margin-bottom: 16px !important; }
+      .contact-btn-wrap { margin-top: 16px !important; }
+      .link-list { margin-top: 16px !important; padding-top: 16px !important; gap: 14px 18px !important; }
+
+      .app-teaser-card { gap: 16px !important; }
+      .app-teaser-media { height: 186px !important; padding: 10px !important; }
       .section-card { margin-bottom: 16px !important; }
       .section-card:last-child { margin-bottom: 0 !important; }
-      .section-card h2 { margin-bottom: 16px !important; }
-      .app-grid { gap: 16px !important; margin-bottom: 16px !important; }
-      .shot-cap { margin-top: 12px !important; }
+      .section-card h2 { margin-bottom: 16px !important; line-height: 1.2 !important; }
+      .app-grid { margin-bottom: 16px !important; }
       .sub-nav { margin-bottom: 16px !important; }
       .page-title-block { margin-bottom: 16px !important; }
-      .info-card .card-body { padding: 16px !important; }
+      .info-card .card-body { padding: 16px !important; min-height: 0 !important; }
+      .info-card .card-body p { padding-right: 54px !important; }
       .info-card .downloads-title { padding: 12px 16px !important; }
       .info-card .dl-row { padding: 12px 16px !important; }
       .info-card .card-note { padding: 12px 16px 16px !important; }
       .guide-details { padding: 12px 16px !important; }
       .doc-card h2.doc-h1 { padding-bottom: 16px !important; margin-bottom: 16px !important; }
+      .doc-lead { margin-bottom: 16px !important; }
+      .doc-section { margin-bottom: 16px !important; }
+      .doc-section:last-child { margin-bottom: 0 !important; }
+      .info-note-box { margin-bottom: 16px !important; }
+      .step-list { margin-bottom: 16px !important; }
+      .shot-wrap { margin: 0 !important; }
     }
   </style>
 </head>
