@@ -21,7 +21,11 @@ IMPORTANT FOR ANY ASSISTANT:
 - Desktop (min-width 781px):
   main padding: 32px 20px | grid and card gaps: 20px | main card padding: 24px
   text-only inner cards (.feat-item, .step-item, .info-note-box): 16px 16px 13px 16px
-  CTA boxes with buttons (.info-note-box.has-actions): exact 16px ALL 4 sides
+  STRICT RULE (100% mandatory, ZERO exceptions, desktop AND mobile):
+  - EVERY card containing buttons (.hero-card, .center-card, .app-teaser-card,
+    .post-teaser-card, .card-404, .section-card, .doc-card, .info-note-box.has-actions):
+    Desktop (>=781px): EXACT padding 24px ALL 4 sides, 16px gap between text and buttons.
+    Mobile  (<=780px): EXACT padding 16px ALL 4 sides, 16px gap between text and buttons.
   FAQ accordions inside .doc-card: margin-top 16px | footer height: 56px
   support FAB: right 24px, bottom 80px (24px above footer)
 - Mobile (max-width 780px):
@@ -41,13 +45,14 @@ IMPORTANT FOR ANY ASSISTANT:
   en/info/install-macos/index.html (EN). Folder: info/<slug>/index.html (+ uk/ and en/).
 - NO .article-footer-nav block below articles. End cleanly with the last .guide-details FAQ.
 - Use ONLY unified CSS classes below (NO inline padding/margin overrides inside articles):
-  .blog-post-tags + .blog-tag (optional .is-green)
+  .blog-post-tags + .blog-tag (100% unified with .teaser-badges + .teaser-badge:
+    padding 3px 10px, font-size 11px, font-weight 700, line-height 1.3, gap 8px, 12px to heading)
   h1, .blog-post-intro, .doc-section, h2
   .ig-visual.article-svg-wrap  (vector SVG in IceUmbra palette, crisp vector lines)
   .feat-grid + .feat-item      (feature/risk cards)
   .ig-visual.article-cmp-wrap  + .cmp-chart (.is-green, .is-other-1, .is-other-2, .is-dim)
   .step-list + .step-item + .step-num + .step-content
-  .info-note-box.has-actions   (CTA box with exact 16px padding on all 4 sides + .teaser-actions)
+  .info-note-box.has-actions   (CTA box: 24px desktop / 16px mobile ALL 4 sides, 16px before .teaser-actions)
   details.guide-details        (FAQ accordion, automatic 16px vertical spacing)
 - Sync on every new article or app:
   (a) teaser card in index.html, uk/index.html, en/index.html (#posts-list or #apps-list)
@@ -3033,14 +3038,16 @@ IMPORTANT FOR ANY ASSISTANT:
   margin-top: 16px !important;
 }
 .info-note-box.has-actions {
-  padding: 16px !important;
+  padding: 24px !important;
   margin-bottom: 16px !important;
 }
 .info-note-box.has-actions > strong:first-child {
-  margin-bottom: 6px !important;
+  margin-bottom: 8px !important;
+  line-height: 1.24 !important;
 }
 .info-note-box.has-actions > p {
-  margin-bottom: 14px !important;
+  margin-bottom: 16px !important;
+  line-height: 1.46 !important;
 }
 .info-note-box.has-actions .teaser-actions {
   margin-top: 0 !important;
@@ -3058,4 +3065,34 @@ IMPORTANT FOR ANY ASSISTANT:
   .doc-section .step-list {
     margin-top: 16px !important;
   }
+  .info-note-box.has-actions {
+    padding: 16px !important;
+  }
+}
+
+/* ============================================================
+   ЕДИНЫЙ СТАНДАРТ БЕЙДЖЕЙ И ТЕГОВ (100% везде одинаково)
+   ============================================================ */
+.blog-post-tags,
+.teaser-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.blog-post-tags {
+  margin-bottom: 12px !important;
+}
+.teaser-badges {
+  margin: 0 !important;
+}
+.blog-tag,
+.teaser-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
 }
