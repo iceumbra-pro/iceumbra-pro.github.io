@@ -933,6 +933,263 @@
       .cookie-banner .ck-btn-accept { padding: 0 12px !important; font-size: 12.4px !important; }
     }
   </style>
+  <style id="unified-polish">
+    /* Мгновенное открытие нужного раздела по #hash без мигания Главной */
+    html[data-init-tab] #panel-home { display: none !important; }
+    html[data-init-tab="contact"] #panel-contact,
+    html[data-init-tab="apps"] #panel-apps,
+    html[data-init-tab="info"] #panel-info,
+    html[data-init-tab="donate"] #panel-donate,
+    html[data-init-tab="about"] #panel-about,
+    html[data-init-tab="privacy"] #panel-privacy { display: block !important; }
+    html[data-init-tab] .tab-btn[data-tab="home"],
+    html[data-init-tab] .mob-nav-btn[data-tab="home"] {
+      color: #55585f !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      font-weight: 500 !important;
+    }
+
+    /* Единый поиск на всех страницах сайта */
+    .search-toggle-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-left: 4px;
+      margin-bottom: 4px;
+      color: #55585f;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .search-toggle-btn svg { width: 16px; height: 16px; display: block; }
+    .search-toggle-btn:not(.active):hover { background: transparent; color: #1f2023; }
+    .search-toggle-btn.active { background: var(--accent-soft); color: var(--accent-dark); border-color: #c5def7; }
+
+    .search-bar-wrap {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      position: relative;
+      z-index: 35;
+    }
+    .search-bar-wrap.is-open { display: block; animation: fadeIn 0.18s ease; }
+    .search-bar-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid #d4d8de;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 10px 24px rgba(15, 23, 42, 0.06);
+      padding: 0 10px 0 15px;
+      height: 46px;
+      gap: 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-bar-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(39, 129, 223, 0.14), 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+    .search-bar-box > svg { width: 16px; height: 16px; color: #7c8490; flex-shrink: 0; transition: color 0.16s ease; }
+    .search-bar-box:focus-within > svg { color: var(--accent); }
+    .search-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 450;
+      outline: none;
+      min-width: 0;
+    }
+    .search-input::placeholder { color: #8b929e; }
+    .search-kbd {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #858d99;
+      background: #f4f5f7;
+      border: 1px solid #e1e4e8;
+      border-radius: 5px;
+      padding: 2px 6px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .search-clear {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #808792;
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .search-clear svg { width: 14px; height: 14px; display: block; }
+    .search-clear:hover { background: #f0f2f5; color: #1f2023; }
+    .search-results {
+      position: absolute !important;
+      top: calc(100% + 8px) !important;
+      left: 20px !important;
+      right: 20px !important;
+      margin-top: 0 !important;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      max-height: 360px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 80 !important;
+    }
+    .search-res-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: background 0.12s ease;
+    }
+    .search-res-item + .search-res-item { border-top: 1px solid var(--border-soft); }
+    .search-res-item:hover { background: var(--accent-soft); }
+    .sr-title { font-size: 13.5px; font-weight: 600; color: #1f2023; }
+    .sr-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+    .sr-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search-empty { padding: 15px 16px; text-align: center; font-size: 13px; color: var(--muted); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Единый стандарт отступов карточек, рамок и внутренних блоков - ПК */
+    @media (min-width: 781px) {
+      .search-bar-wrap {
+        margin: 20px auto -12px !important;
+        padding: 0 20px !important;
+      }
+      body.is-404 .search-bar-wrap {
+        margin: 20px auto 0 !important;
+      }
+      main {
+        padding-top: 32px !important;
+      }
+      .hero-card { padding: 32px !important; }
+      .stat-card { padding: 20px !important; }
+      .ig-card { padding: 20px !important; gap: 16px !important; }
+      .ig-visual { padding: 20px !important; }
+      .workflow-card { padding: 24px !important; }
+      .workflow-title { margin-bottom: 16px !important; }
+      .workflow-steps { gap: 16px !important; }
+      .wf-step { padding: 16px !important; }
+      .pillar-card { padding: 16px !important; }
+      .center-card { padding: 28px !important; }
+      .doc-card { padding: 32px !important; }
+      .section-card { padding: 24px !important; margin-bottom: 20px !important; }
+      .section-card:last-child { margin-bottom: 0 !important; }
+      .section-card h2 { margin-bottom: 16px !important; }
+      .feat-grid, .faq-grid, .shots-grid { gap: 16px !important; }
+      .feat-item, .shot-box { padding: 16px !important; }
+      .shot-cap { margin-top: 12px !important; }
+      .step-item, .info-note-box { padding: 16px !important; }
+      .step-list { gap: 14px !important; }
+      .card-404 { padding: 32px !important; }
+      .home-wrap { gap: 20px !important; }
+      .stats-grid, .infographic-grid, .pillars-grid { gap: 16px !important; }
+    }
+
+    /* Единый стандарт отступов карточек, рамок и поиска - МОБИЛЬНЫЙ */
+    @media (max-width: 780px) {
+      .search-bar-wrap {
+        margin: 16px auto 0 !important;
+        padding: 0 16px !important;
+      }
+      .search-input { font-size: 16px !important; }
+      .search-kbd { display: none !important; }
+      .search-results {
+        left: 16px !important;
+        right: 16px !important;
+      }
+      main {
+        padding: 16px 16px 36px !important;
+      }
+      .home-wrap { gap: 16px !important; }
+      .stats-grid,
+      .infographic-grid,
+      .pillars-grid,
+      .workflow-steps,
+      .cards-stack,
+      .feat-grid,
+      .faq-grid,
+      .shots-grid,
+      .step-list { gap: 16px !important; }
+
+      .hero-card,
+      .stat-card,
+      .ig-card,
+      .ig-visual,
+      .workflow-card,
+      .wf-step,
+      .pillar-card,
+      .center-card,
+      .doc-card,
+      .section-card,
+      .feat-item,
+      .shot-box,
+      .app-teaser-card,
+      .post-teaser-card,
+      .step-item,
+      .info-note-box {
+        padding: 16px !important;
+      }
+      .card-404 { padding: 20px !important; }
+      .workflow-title { margin-bottom: 16px !important; }
+      .section-card { margin-bottom: 16px !important; }
+      .section-card:last-child { margin-bottom: 0 !important; }
+      .section-card h2 { margin-bottom: 16px !important; }
+      .app-grid { gap: 16px !important; margin-bottom: 16px !important; }
+      .shot-cap { margin-top: 12px !important; }
+      .sub-nav { margin-bottom: 16px !important; }
+      .page-title-block { margin-bottom: 16px !important; }
+      .info-card .card-body { padding: 16px !important; }
+      .info-card .downloads-title { padding: 12px 16px !important; }
+      .info-card .dl-row { padding: 12px 16px !important; }
+      .info-card .card-note { padding: 12px 16px 16px !important; }
+      .guide-details { padding: 12px 16px !important; }
+      .doc-card h2.doc-h1 { padding-bottom: 16px !important; margin-bottom: 16px !important; }
+    }
+  </style>
 </head>
 <body>
   <header class="top-header">
@@ -948,12 +1205,12 @@
         <img class="brand-logo" src="../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async">
         <span class="wordmark">IceUmbra</span>
       </a>
-      <a id="mob-search-btn" class="mob-icon-btn mob-search-btn" href="../index.html?search=1" aria-label="Поиск">
+      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
         </svg>
-      </a>
+      </button>
       <div class="lang-switch" role="group" aria-label="Language">
         <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
         <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">UK</button>
@@ -966,6 +1223,12 @@
       <a class="tab-btn" href="../index.html#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Мини-блог</span></a>
       <a class="tab-btn active" aria-current="page" href="../index.html#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Приложения</span></a>
       <a class="tab-btn" href="../index.html#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Поддержать проект финансово</span></a>
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap" title="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
     </nav>
   </header>
   <!-- Mobile Slide Menu (drawer) -->
@@ -1000,6 +1263,25 @@
       </div>
     </div>
   </aside>
+
+  <!-- Expandable Live Search Bar -->
+  <div id="search-bar-wrap" class="search-bar-wrap" role="search">
+    <div class="search-bar-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="site-search-input" class="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Поиск" aria-label="Поиск" data-i18n-ph="search_ph" oninput="renderSearchResults()">
+      <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      <button id="search-clear-btn" class="search-clear" type="button" onclick="clearAndCloseSearch()" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results" style="display:none;"></div>
+  </div>
 
   <main>
     <div class="sub-nav">
@@ -1356,6 +1638,7 @@
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k]; });
       document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (I18N[lang][k] !== undefined) el.placeholder = I18N[lang][k]; });
+      if (typeof applySearchUiLang === "function") applySearchUiLang();
     }
     function openSupportWidget() { document.getElementById("support-popup").classList.add("is-open"); document.getElementById("support-fab").classList.add("is-hidden"); setTimeout(() => { const n = document.getElementById("fb-name"); if (n) n.focus(); }, 160); }
     function closeSupportWidget() { document.getElementById("support-popup").classList.remove("is-open"); document.getElementById("support-fab").classList.remove("is-hidden"); }
@@ -1441,6 +1724,310 @@
     })();
     setLang(currentLang);
     syncMobFloating();
+  </script>
+  <script id="subpage-search-script">
+    const IU_SEARCH_INDEX = {
+  "ru": [
+    {
+      "tab": "home",
+      "title": "Главная - IceUmbra",
+      "desc": "Более 15 лет опыта в создании и тестировании ПО, open-source и macOS.",
+      "kw": "iceumbra главная опыт open-source swift swiftui appkit electron вес",
+      "url": "../index.html"
+    },
+    {
+      "tab": "contact",
+      "title": "Контакты и обратная связь",
+      "desc": "Почта infiniti.enterprise@outlook.com, YouTube, GitHub Issues и форма.",
+      "kw": "контакты почта email youtube github issues написать сообщение поддержка ошибка",
+      "url": "../index.html#contact"
+    },
+    {
+      "tab": "apps",
+      "url": "../harmony/index.html",
+      "title": "Гармония (Harmony) - аудиоплеер для macOS",
+      "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT-анализаторов, 3 темы, 1.04 МБ.",
+      "kw": "гармония harmony плеер музыка аудио mp3 flac alac wav m3u8 fft анализатор темы скачать dmg 1.04"
+    },
+    {
+      "tab": "apps",
+      "url": "../dashboard/index.html",
+      "title": "Приборная панель (Dashboard) - аналог Conky для macOS",
+      "desc": "Системный монитор и виджет: CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.",
+      "kw": "приборная панель dashboard conky системный монитор виджет cpu температура вентилятор ram swap диск сеть батарея uptime"
+    },
+    {
+      "tab": "apps",
+      "url": "../catcleaner/index.html",
+      "title": "CatCleaner - альтернатива AppCleaner для macOS",
+      "desc": "Полное и безопасное удаление программ, кэша, контейнеров и хвостов. 2 режима, 1.98 МБ.",
+      "kw": "catcleaner appcleaner freemacsoft альтернатива аналог замена деинсталлятор удалить программу кэш хвосты контейнеры котик"
+    },
+    {
+      "tab": "apps",
+      "url": "../holiday-forest/index.html",
+      "title": "Праздничный лес (Holiday Forest) - живые обои и заставка",
+      "desc": "Новогодний мультик-сказка с сюжетом и пасхалками для всей семьи. GNU AGPLv3, 1.83 МБ.",
+      "kw": "праздничный лес holiday forest живые обои новогодние рождество заставка ёлка снег дед мороз нло пасхалки мультик сказка open source agplv3"
+    },
+    {
+      "tab": "info",
+      "url": "../info/install-macos/index.html",
+      "title": "Как установить и запустить приложения на macOS",
+      "desc": "Пошаговая инструкция: .dmg, Программы, Всё равно открыть, проверка SHA-256.",
+      "kw": "инструкция установка первый запуск gatekeeper не открывается всё равно открыть безопасность applications dmg sha-256 shasum мини-блог"
+    },
+    {
+      "tab": "donate",
+      "title": "Поддержать проект финансово (PayPal)",
+      "desc": "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.",
+      "kw": "поддержать финансово донат paypal спасибо помощь",
+      "url": "../index.html#donate"
+    },
+    {
+      "tab": "about",
+      "title": "Информация о проекте IceUmbra",
+      "desc": "История с Windows (25+ лет), Linux и macOS (15+ лет), Freeware и GNU AGPLv3.",
+      "kw": "информация о проекте история windows linux macos лицензия agplv3 freeware закрытый открытый код",
+      "url": "../index.html#about"
+    },
+    {
+      "tab": "privacy",
+      "title": "Политика конфиденциальности",
+      "desc": "Форма обратной связи, cookie и Google Analytics 4 с согласия, отсутствие рекламы.",
+      "kw": "конфиденциальность политика персональные данные cookie localstorage google analytics согласие",
+      "url": "../index.html#privacy"
+    }
+  ],
+  "uk": [
+    {
+      "tab": "home",
+      "title": "Головна - IceUmbra",
+      "desc": "Понад 15 років досвіду у створенні й тестуванні ПЗ, open-source та macOS.",
+      "kw": "iceumbra головна досвід open-source swift swiftui appkit electron вага",
+      "url": "../index.html"
+    },
+    {
+      "tab": "contact",
+      "title": "Контакти та зворотний зв'язок",
+      "desc": "Пошта infiniti.enterprise@outlook.com, YouTube, GitHub Issues та форма.",
+      "kw": "контакти пошта email youtube github issues написати повідомлення підтримка помилка",
+      "url": "../index.html#contact"
+    },
+    {
+      "tab": "apps",
+      "url": "../harmony/index.html",
+      "title": "Гармонія (Harmony) - аудіоплеєр для macOS",
+      "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT-аналізаторів, 3 теми, 1.04 МБ.",
+      "kw": "гармонія harmony плеєр музика аудіо mp3 flac alac wav m3u8 fft аналізатор теми завантажити dmg 1.04"
+    },
+    {
+      "tab": "apps",
+      "url": "../dashboard/index.html",
+      "title": "Приладова панель (Dashboard) - аналог Conky для macOS",
+      "desc": "Системний монітор і віджет: CPU, температура, RAM, диск, мережа, батарея, 0.75 МБ.",
+      "kw": "приладова панель dashboard conky системний монітор віджет cpu температура вентилятор ram swap диск мережа батарея uptime"
+    },
+    {
+      "tab": "apps",
+      "url": "../catcleaner/index.html",
+      "title": "CatCleaner - альтернатива AppCleaner для macOS",
+      "desc": "Повне та безпечне видалення програм, кешу, контейнерів і залишків. 2 режими, 1.98 МБ.",
+      "kw": "catcleaner appcleaner freemacsoft альтернатива аналог заміна деінсталятор видалити програму кеш залишки контейнери котик"
+    },
+    {
+      "tab": "apps",
+      "url": "../holiday-forest/index.html",
+      "title": "Святковий ліс (Holiday Forest) - живі шпалери й заставка",
+      "desc": "Новорічний мультик-казка із сюжетом і пасхалками для всієї родини. GNU AGPLv3, 1.83 МБ.",
+      "kw": "святковий ліс holiday forest живі шпалери новорічні різдво заставка ялинка сніг дід мороз нло пасхалки мультик казка open source agplv3"
+    },
+    {
+      "tab": "info",
+      "url": "../info/install-macos/index.html",
+      "title": "Як встановити й запустити додатки на macOS",
+      "desc": "Покрокова інструкція: .dmg, Програми, Все одно відкрити, перевірка SHA-256.",
+      "kw": "інструкція встановлення перший запуск gatekeeper не відкривається все одно відкрити безпека applications dmg sha-256 shasum міні-блог"
+    },
+    {
+      "tab": "donate",
+      "title": "Підтримати проєкт фінансово (PayPal)",
+      "desc": "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.",
+      "kw": "підтримати фінансово донат paypal дякую допомога",
+      "url": "../index.html#donate"
+    },
+    {
+      "tab": "about",
+      "title": "Інформація про проєкт IceUmbra",
+      "desc": "Історія з Windows (25+ років), Linux і macOS (15+ років), Freeware та GNU AGPLv3.",
+      "kw": "інформація про проєкт історія windows linux macos ліцензія agplv3 freeware закритий відкритий код",
+      "url": "../index.html#about"
+    },
+    {
+      "tab": "privacy",
+      "title": "Політика конфіденційності",
+      "desc": "Форма зворотного зв'язку, cookie та Google Analytics 4 за згодою, відсутність реклами.",
+      "kw": "конфіденційність політика персональні дані cookie localstorage google analytics згода",
+      "url": "../index.html#privacy"
+    }
+  ],
+  "en": [
+    {
+      "tab": "home",
+      "title": "Home - IceUmbra",
+      "desc": "Over 15 years creating & testing software, open-source & native macOS apps.",
+      "kw": "iceumbra home experience open-source swift swiftui appkit electron weight",
+      "url": "../index.html"
+    },
+    {
+      "tab": "contact",
+      "title": "Contact & Feedback",
+      "desc": "Email infiniti.enterprise@outlook.com, YouTube, GitHub Issues, and form.",
+      "kw": "contact email youtube github issues message support bug feedback",
+      "url": "../index.html#contact"
+    },
+    {
+      "tab": "apps",
+      "url": "../harmony/index.html",
+      "title": "Harmony - Native Audio Player for macOS",
+      "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT visualizers, 3 themes, 1.04 MB.",
+      "kw": "harmony audio music player mp3 flac alac wav m3u8 fft visualizer themes download dmg 1.04"
+    },
+    {
+      "tab": "apps",
+      "url": "../dashboard/index.html",
+      "title": "Dashboard - Conky Alternative for macOS",
+      "desc": "System monitor widget: CPU, temperature, RAM, disk, network, battery, 0.75 MB.",
+      "kw": "dashboard conky alternative system monitor widget cpu temperature fan ram swap disk network battery uptime"
+    },
+    {
+      "tab": "apps",
+      "url": "../catcleaner/index.html",
+      "title": "CatCleaner - AppCleaner Alternative for macOS",
+      "desc": "Completely and safely uninstall apps, caches, containers, and leftover files. 1.98 MB.",
+      "kw": "catcleaner appcleaner freemacsoft alternative uninstaller remove apps cache leftovers containers cat"
+    },
+    {
+      "tab": "apps",
+      "url": "../holiday-forest/index.html",
+      "title": "Holiday Forest - Animated Christmas Wallpaper & Screensaver",
+      "desc": "Winter fairy-tale cartoon with storyline & easter eggs for the whole family. GNU AGPLv3, 1.83 MB.",
+      "kw": "holiday forest live wallpaper christmas animated cartoon screensaver tree snow santa ufo easter eggs open source agplv3"
+    },
+    {
+      "tab": "info",
+      "url": "../info/install-macos/index.html",
+      "title": "How to Install & Launch IceUmbra Apps on macOS",
+      "desc": "Step-by-step guide: .dmg, Applications, Open Anyway, SHA-256 verification.",
+      "kw": "guide install first launch gatekeeper open anyway security applications dmg sha-256 shasum mini-blog"
+    },
+    {
+      "tab": "donate",
+      "title": "Support Financially (PayPal)",
+      "desc": "One-click copy for PayPal address infiniti.enterprise@outlook.com.",
+      "kw": "donate support financially paypal help thanks",
+      "url": "../index.html#donate"
+    },
+    {
+      "tab": "about",
+      "title": "About the IceUmbra Project",
+      "desc": "25+ years since Windows, Linux & macOS (15+ years), Freeware & GNU AGPLv3.",
+      "kw": "about project history windows linux macos license agplv3 freeware closed open source",
+      "url": "../index.html#about"
+    },
+    {
+      "tab": "privacy",
+      "title": "Privacy Policy",
+      "desc": "Feedback form, cookies & opt-in Google Analytics 4, no advertising.",
+      "kw": "privacy policy personal data cookie localstorage google analytics consent",
+      "url": "../index.html#privacy"
+    }
+  ]
+};
+    const IU_SEARCH_UI = {
+      ru: { label: "Поиск", ph: "Поиск", close: "Закрыть", empty: "Ничего не найдено. Попробуйте другой запрос.", tabs: { home: "Главная", contact: "Контакты", apps: "Приложения", info: "Мини-блог", donate: "Поддержать проект финансово", about: "Информация о проекте", privacy: "Конфиденциальность" } },
+      uk: { label: "Пошук", ph: "Пошук", close: "Закрити", empty: "Нічого не знайдено. Спробуйте інший запит.", tabs: { home: "Головна", contact: "Контакти", apps: "Додатки", info: "Міні-блог", donate: "Підтримати проєкт фінансово", about: "Інформація про проєкт", privacy: "Конфіденційність" } },
+      en: { label: "Search", ph: "Search", close: "Close", empty: "No results found. Try a different query.", tabs: { home: "Home", contact: "Contact", apps: "Apps", info: "Mini-blog", donate: "Support Financially", about: "About the Project", privacy: "Privacy Policy" } }
+    };
+    function iuLang() {
+      return (typeof currentLang !== "undefined" && IU_SEARCH_UI[currentLang]) ? currentLang : "ru";
+    }
+    function applySearchUiLang() {
+      const ui = IU_SEARCH_UI[iuLang()];
+      const st = document.getElementById("search-toggle-btn");
+      if (st) { st.setAttribute("aria-label", ui.label); st.setAttribute("title", ui.label); }
+      const ms = document.getElementById("mob-search-btn");
+      if (ms) { ms.setAttribute("aria-label", ui.label); ms.setAttribute("title", ui.label); }
+      const si = document.getElementById("site-search-input");
+      if (si) { si.setAttribute("placeholder", ui.ph); si.setAttribute("aria-label", ui.label); }
+      const sc = document.getElementById("search-clear-btn");
+      if (sc) sc.setAttribute("aria-label", ui.close);
+      renderSearchResults();
+    }
+    function toggleSearchBar() {
+      const wrap = document.getElementById("search-bar-wrap");
+      const inp = document.getElementById("site-search-input");
+      if (!wrap) return;
+      const open = !wrap.classList.contains("is-open");
+      if (open && typeof closeMobileMenu === "function") closeMobileMenu();
+      wrap.classList.toggle("is-open", open);
+      const dBtn = document.getElementById("search-toggle-btn");
+      const mBtn = document.getElementById("mob-search-btn");
+      if (dBtn) { dBtn.classList.toggle("active", open); dBtn.setAttribute("aria-expanded", String(open)); }
+      if (mBtn) { mBtn.classList.toggle("active", open); mBtn.setAttribute("aria-expanded", String(open)); }
+      if (open && inp) {
+        setTimeout(() => inp.focus(), 60);
+        renderSearchResults();
+      }
+    }
+    function clearAndCloseSearch() {
+      const wrap = document.getElementById("search-bar-wrap");
+      const inp = document.getElementById("site-search-input");
+      const res = document.getElementById("search-results");
+      if (inp) inp.value = "";
+      if (res) { res.innerHTML = ""; res.style.display = "none"; }
+      if (wrap) wrap.classList.remove("is-open");
+      const dBtn = document.getElementById("search-toggle-btn");
+      const mBtn = document.getElementById("mob-search-btn");
+      if (dBtn) { dBtn.classList.remove("active"); dBtn.setAttribute("aria-expanded", "false"); }
+      if (mBtn) { mBtn.classList.remove("active"); mBtn.setAttribute("aria-expanded", "false"); }
+    }
+    function renderSearchResults() {
+      const inp = document.getElementById("site-search-input");
+      const box = document.getElementById("search-results");
+      if (!inp || !box) return;
+      const q = inp.value.trim().toLowerCase();
+      if (!q) { box.innerHTML = ""; box.style.display = "none"; return; }
+      const l = iuLang();
+      const ui = IU_SEARCH_UI[l];
+      const list = IU_SEARCH_INDEX[l] || IU_SEARCH_INDEX.ru;
+      const hits = list.filter(it => (it.title + " " + it.desc + " " + it.kw).toLowerCase().includes(q));
+      if (!hits.length) {
+        box.innerHTML = '<div class="search-empty">' + ui.empty + '</div>';
+      } else {
+        box.innerHTML = hits.map(it =>
+          '<button type="button" class="search-res-item" onclick="location.href=\'' + it.url + '\'">' +
+            '<span><div class="sr-title">' + it.title + '</div><div class="sr-desc">' + it.desc + '</div></span>' +
+            '<span class="sr-badge">' + (ui.tabs[it.tab] || "") + '</span>' +
+          '</button>'
+        ).join("");
+      }
+      box.style.display = "block";
+    }
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("search-bar-wrap");
+      const inp = document.getElementById("site-search-input");
+      const dBtn = document.getElementById("search-toggle-btn");
+      const mBtn = document.getElementById("mob-search-btn");
+      if (!wrap || !wrap.classList.contains("is-open")) return;
+      if (!wrap.contains(e.target) && (!dBtn || !dBtn.contains(e.target)) && (!mBtn || !mBtn.contains(e.target)) && (!inp || !inp.value.trim())) {
+        clearAndCloseSearch();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") clearAndCloseSearch();
+    });
+    applySearchUiLang();
   </script>
 </body>
 </html>

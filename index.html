@@ -20,6 +20,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
   <meta charset="UTF-8">
+  <script id="init-tab-guard">(function(){var h=(location.hash||"").replace("#","").toLowerCase();var ok=["home","contact","apps","info","donate","about","privacy"];if(ok.indexOf(h)!==-1&&h!=="home"){document.documentElement.setAttribute("data-init-tab",h);}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
@@ -2746,6 +2747,263 @@
       .cookie-banner .ck-btn-accept { padding: 0 12px !important; font-size: 12.4px !important; }
     }
   </style>
+  <style id="unified-polish">
+    /* Мгновенное открытие нужного раздела по #hash без мигания Главной */
+    html[data-init-tab] #panel-home { display: none !important; }
+    html[data-init-tab="contact"] #panel-contact,
+    html[data-init-tab="apps"] #panel-apps,
+    html[data-init-tab="info"] #panel-info,
+    html[data-init-tab="donate"] #panel-donate,
+    html[data-init-tab="about"] #panel-about,
+    html[data-init-tab="privacy"] #panel-privacy { display: block !important; }
+    html[data-init-tab] .tab-btn[data-tab="home"],
+    html[data-init-tab] .mob-nav-btn[data-tab="home"] {
+      color: #55585f !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      font-weight: 500 !important;
+    }
+
+    /* Единый поиск на всех страницах сайта */
+    .search-toggle-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-left: 4px;
+      margin-bottom: 4px;
+      color: #55585f;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .search-toggle-btn svg { width: 16px; height: 16px; display: block; }
+    .search-toggle-btn:not(.active):hover { background: transparent; color: #1f2023; }
+    .search-toggle-btn.active { background: var(--accent-soft); color: var(--accent-dark); border-color: #c5def7; }
+
+    .search-bar-wrap {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      position: relative;
+      z-index: 35;
+    }
+    .search-bar-wrap.is-open { display: block; animation: fadeIn 0.18s ease; }
+    .search-bar-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid #d4d8de;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 10px 24px rgba(15, 23, 42, 0.06);
+      padding: 0 10px 0 15px;
+      height: 46px;
+      gap: 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-bar-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(39, 129, 223, 0.14), 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+    .search-bar-box > svg { width: 16px; height: 16px; color: #7c8490; flex-shrink: 0; transition: color 0.16s ease; }
+    .search-bar-box:focus-within > svg { color: var(--accent); }
+    .search-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 450;
+      outline: none;
+      min-width: 0;
+    }
+    .search-input::placeholder { color: #8b929e; }
+    .search-kbd {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #858d99;
+      background: #f4f5f7;
+      border: 1px solid #e1e4e8;
+      border-radius: 5px;
+      padding: 2px 6px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .search-clear {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #808792;
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .search-clear svg { width: 14px; height: 14px; display: block; }
+    .search-clear:hover { background: #f0f2f5; color: #1f2023; }
+    .search-results {
+      position: absolute !important;
+      top: calc(100% + 8px) !important;
+      left: 20px !important;
+      right: 20px !important;
+      margin-top: 0 !important;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      max-height: 360px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 80 !important;
+    }
+    .search-res-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: background 0.12s ease;
+    }
+    .search-res-item + .search-res-item { border-top: 1px solid var(--border-soft); }
+    .search-res-item:hover { background: var(--accent-soft); }
+    .sr-title { font-size: 13.5px; font-weight: 600; color: #1f2023; }
+    .sr-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+    .sr-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search-empty { padding: 15px 16px; text-align: center; font-size: 13px; color: var(--muted); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Единый стандарт отступов карточек, рамок и внутренних блоков - ПК */
+    @media (min-width: 781px) {
+      .search-bar-wrap {
+        margin: 20px auto -12px !important;
+        padding: 0 20px !important;
+      }
+      body.is-404 .search-bar-wrap {
+        margin: 20px auto 0 !important;
+      }
+      main {
+        padding-top: 32px !important;
+      }
+      .hero-card { padding: 32px !important; }
+      .stat-card { padding: 20px !important; }
+      .ig-card { padding: 20px !important; gap: 16px !important; }
+      .ig-visual { padding: 20px !important; }
+      .workflow-card { padding: 24px !important; }
+      .workflow-title { margin-bottom: 16px !important; }
+      .workflow-steps { gap: 16px !important; }
+      .wf-step { padding: 16px !important; }
+      .pillar-card { padding: 16px !important; }
+      .center-card { padding: 28px !important; }
+      .doc-card { padding: 32px !important; }
+      .section-card { padding: 24px !important; margin-bottom: 20px !important; }
+      .section-card:last-child { margin-bottom: 0 !important; }
+      .section-card h2 { margin-bottom: 16px !important; }
+      .feat-grid, .faq-grid, .shots-grid { gap: 16px !important; }
+      .feat-item, .shot-box { padding: 16px !important; }
+      .shot-cap { margin-top: 12px !important; }
+      .step-item, .info-note-box { padding: 16px !important; }
+      .step-list { gap: 14px !important; }
+      .card-404 { padding: 32px !important; }
+      .home-wrap { gap: 20px !important; }
+      .stats-grid, .infographic-grid, .pillars-grid { gap: 16px !important; }
+    }
+
+    /* Единый стандарт отступов карточек, рамок и поиска - МОБИЛЬНЫЙ */
+    @media (max-width: 780px) {
+      .search-bar-wrap {
+        margin: 16px auto 0 !important;
+        padding: 0 16px !important;
+      }
+      .search-input { font-size: 16px !important; }
+      .search-kbd { display: none !important; }
+      .search-results {
+        left: 16px !important;
+        right: 16px !important;
+      }
+      main {
+        padding: 16px 16px 36px !important;
+      }
+      .home-wrap { gap: 16px !important; }
+      .stats-grid,
+      .infographic-grid,
+      .pillars-grid,
+      .workflow-steps,
+      .cards-stack,
+      .feat-grid,
+      .faq-grid,
+      .shots-grid,
+      .step-list { gap: 16px !important; }
+
+      .hero-card,
+      .stat-card,
+      .ig-card,
+      .ig-visual,
+      .workflow-card,
+      .wf-step,
+      .pillar-card,
+      .center-card,
+      .doc-card,
+      .section-card,
+      .feat-item,
+      .shot-box,
+      .app-teaser-card,
+      .post-teaser-card,
+      .step-item,
+      .info-note-box {
+        padding: 16px !important;
+      }
+      .card-404 { padding: 20px !important; }
+      .workflow-title { margin-bottom: 16px !important; }
+      .section-card { margin-bottom: 16px !important; }
+      .section-card:last-child { margin-bottom: 0 !important; }
+      .section-card h2 { margin-bottom: 16px !important; }
+      .app-grid { gap: 16px !important; margin-bottom: 16px !important; }
+      .shot-cap { margin-top: 12px !important; }
+      .sub-nav { margin-bottom: 16px !important; }
+      .page-title-block { margin-bottom: 16px !important; }
+      .info-card .card-body { padding: 16px !important; }
+      .info-card .downloads-title { padding: 12px 16px !important; }
+      .info-card .dl-row { padding: 12px 16px !important; }
+      .info-card .card-note { padding: 12px 16px 16px !important; }
+      .guide-details { padding: 12px 16px !important; }
+      .doc-card h2.doc-h1 { padding-bottom: 16px !important; margin-bottom: 16px !important; }
+    }
+  </style>
 </head>
 <body>
   <header class="top-header">
@@ -4541,6 +4799,7 @@
     }
 
     function switchTab(tab, updateHash = true) {
+      document.documentElement.removeAttribute("data-init-tab");
       tab = normalizeTab(tab);
       document.querySelectorAll(".tab-btn").forEach(b => {
         const on = b.dataset.tab === tab;
