@@ -542,13 +542,417 @@
     .faq-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
     @media (max-width:780px) { .faq-grid { grid-template-columns:1fr; } }
   </style>
+  <style id="mobile-redesign">
+    /* Кнопки мобильной шапки и шторка скрыты на десктопе */
+    .mob-icon-btn,
+    .mob-overlay,
+    .mob-drawer {
+      display: none;
+    }
+
+    /* Плавная GPU-пульсация зелёной точки без артефактов и обрезки тени в iOS Safari */
+    .support-fab {
+      isolation: isolate;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+    .fab-online-dot,
+    .sp-pulse-dot {
+      animation: none !important;
+      box-shadow: none !important;
+    }
+    .fab-online-dot {
+      overflow: visible;
+      pointer-events: none;
+    }
+    .sp-pulse-dot {
+      position: relative;
+      overflow: visible;
+    }
+    .fab-online-dot::after,
+    .sp-pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 2px solid rgba(34, 197, 94, 0.72);
+      background: transparent;
+      transform: scale(0.95);
+      opacity: 0.85;
+      animation: iu-pulse-ring 2s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes iu-pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(2.0); opacity: 0; }
+      100% { transform: scale(2.0); opacity: 0; }
+    }
+
+    @media (max-width: 780px) {
+      :root {
+        --mob-edge: 16px;
+        --mob-bottom: 16px;
+      }
+
+      html.mob-menu-open,
+      body.mob-menu-open {
+        overflow: hidden !important;
+      }
+
+      /* Компактная мобильная шапка: слева полосочки, по центру лого + IceUmbra, справа лупа */
+      .top-header {
+        position: relative;
+        z-index: 40;
+      }
+      .top-inner {
+        display: grid !important;
+        grid-template-columns: 44px minmax(0, 1fr) 44px !important;
+        align-items: center !important;
+        justify-items: center !important;
+        gap: 8px !important;
+        padding: 12px 12px !important;
+        min-height: 62px !important;
+      }
+      .top-inner > .lang-switch,
+      .tabs-bar {
+        display: none !important;
+      }
+      .brand {
+        gap: 10px !important;
+        min-width: 0;
+        justify-self: center;
+      }
+      .brand-logo {
+        width: 34px !important;
+        height: 34px !important;
+      }
+      .wordmark {
+        font-size: 25px !important;
+        line-height: 1 !important;
+        white-space: nowrap;
+      }
+      .mob-icon-btn {
+        appearance: none;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: #1c1f24;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      }
+      .mob-icon-btn svg {
+        width: 23px;
+        height: 23px;
+        display: block;
+      }
+      .mob-icon-btn:active {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+      }
+      .mob-search-btn.active {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border-color: #c5def7;
+      }
+
+      /* Выезжающее меню слева (логика и плавность как в Эквилибриум) */
+      .mob-overlay {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.36);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        z-index: 1100;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+      body.mob-menu-open .mob-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .mob-drawer {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(304px, calc(100vw - 56px));
+        height: 100vh;
+        height: 100dvh;
+        background: #ffffff;
+        border-right: 1px solid var(--border);
+        box-shadow: 0 0 28px rgba(15, 23, 42, 0.14);
+        z-index: 1110;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        transform: translate3d(-100%, 0, 0);
+        -webkit-transform: translate3d(-100%, 0, 0);
+        visibility: hidden;
+        transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.28s ease;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+      body.mob-menu-open .mob-drawer {
+        transform: translate3d(0, 0, 0);
+        -webkit-transform: translate3d(0, 0, 0);
+        visibility: visible;
+      }
+      .mob-drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 62px;
+        padding: 10px 12px 10px 16px;
+        border-bottom: 1px solid var(--border-soft);
+        flex-shrink: 0;
+      }
+      .mob-brand {
+        gap: 9px !important;
+      }
+      .mob-brand-logo {
+        width: 30px !important;
+        height: 30px !important;
+      }
+      .mob-wordmark {
+        font-size: 21px !important;
+      }
+      .mob-close-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #4b5563;
+        cursor: pointer;
+        flex-shrink: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mob-close-btn svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+      }
+      .mob-close-btn:active {
+        background: #f1f5f9;
+        color: #1c1f24;
+      }
+      .mob-drawer-scroll {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 12px;
+      }
+      .mob-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .mob-nav-btn {
+        appearance: none;
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: #2f333a;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.28;
+        text-align: left;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      }
+      .mob-nav-btn svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        opacity: 0.85;
+      }
+      .mob-nav-btn:active {
+        background: #f3f6fa;
+      }
+      .mob-nav-btn.active {
+        background: var(--accent-soft);
+        border-color: #c5def7;
+        color: var(--accent-dark);
+        font-weight: 600;
+      }
+      .mob-nav-btn.active svg {
+        opacity: 1;
+      }
+      .mob-drawer-foot {
+        padding: 14px 16px 16px;
+        border-top: 1px solid var(--border-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: #fafaf9;
+      }
+      .mob-lang-switch {
+        position: static !important;
+        margin: 0 auto !important;
+        display: inline-flex !important;
+        border-radius: 8px !important;
+        background: #ffffff !important;
+      }
+      .mob-lang-switch .lang-btn {
+        min-width: 54px;
+        min-height: 38px;
+        padding: 7px 14px !important;
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+      }
+
+      /* Аккуратный поиск на мобильном под новой шапкой */
+      .search-bar-wrap {
+        margin: 14px auto -10px !important;
+        padding: 0 var(--mob-edge) !important;
+      }
+
+      /* Идеально ровные 16px со всех сторон и чистые тени БЕЗ полос на iPhone и Android */
+      main {
+        padding: 20px var(--mob-edge) 36px !important;
+      }
+      .cookie-banner {
+        left: var(--mob-edge) !important;
+        right: var(--mob-edge) !important;
+        bottom: var(--mob-bottom) !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 10px 12px 10px 14px !important;
+        gap: 10px !important;
+        justify-content: space-between !important;
+        border: 1px solid #d8dce2 !important;
+        border-radius: 10px !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+        transform: none !important;
+        -webkit-transform: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+      .cookie-banner.is-visible {
+        opacity: 1 !important;
+      }
+      .cookie-banner .ck-text {
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
+      }
+      .cookie-banner .ck-btn-accept {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 16px !important;
+        font-size: 13px !important;
+        flex-shrink: 0 !important;
+      }
+      .support-fab {
+        right: var(--mob-edge) !important;
+        bottom: var(--mob-bottom) !important;
+        width: 56px !important;
+        height: 56px !important;
+        box-shadow: 0 2px 8px rgba(25, 100, 184, 0.22) !important;
+        transform: translate3d(0, 0, 0) !important;
+        -webkit-transform: translate3d(0, 0, 0) !important;
+        transition: opacity 0.18s ease, bottom 0.2s ease !important;
+      }
+      .support-fab:hover {
+        box-shadow: 0 2px 8px rgba(25, 100, 184, 0.22) !important;
+      }
+      .support-fab.is-hidden {
+        opacity: 0 !important;
+        transform: translate3d(0, 0, 0) scale(0.84) !important;
+        pointer-events: none !important;
+      }
+      body.cookie-open .support-fab {
+        bottom: calc(var(--mob-bottom) + var(--cookie-h, 62px) + var(--mob-edge)) !important;
+      }
+      .support-popup {
+        left: var(--mob-edge) !important;
+        right: var(--mob-edge) !important;
+        bottom: var(--mob-bottom) !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: calc(100dvh - var(--mob-bottom) - var(--mob-edge)) !important;
+        border: 1px solid #d8dce2 !important;
+        box-shadow: 0 2px 14px rgba(15, 23, 42, 0.10) !important;
+        transform: translate3d(0, 10px, 0) scale(0.98) !important;
+        -webkit-transform: translate3d(0, 10px, 0) scale(0.98) !important;
+        -webkit-backface-visibility: hidden !important;
+        backface-visibility: hidden !important;
+      }
+      .support-popup.is-open {
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        -webkit-transform: translate3d(0, 0, 0) scale(1) !important;
+      }
+      footer {
+        padding: 18px var(--mob-edge) calc(var(--mob-bottom) + 74px) !important;
+      }
+      body.cookie-open footer {
+        padding-bottom: calc(var(--mob-bottom) + var(--cookie-h, 62px) + 90px) !important;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .cmp-label-row {
+        flex-wrap: wrap !important;
+        white-space: normal !important;
+        gap: 2px 8px !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .wordmark { font-size: 22px !important; }
+      .mob-wordmark { font-size: 19px !important; }
+      .cookie-banner { padding: 9px 10px 9px 12px !important; gap: 8px !important; }
+      .cookie-banner .ck-text { font-size: 12px !important; }
+      .cookie-banner .ck-btn-accept { padding: 0 12px !important; font-size: 12.4px !important; }
+    }
+  </style>
 </head>
 <body>
   <header class="top-header">
     <div class="top-inner">
+      <button id="mob-menu-btn" class="mob-icon-btn mob-menu-btn" type="button" onclick="openMobileMenu()" aria-label="Меню" aria-expanded="false" aria-controls="mob-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
       <a class="brand" href="../index.html">
         <img class="brand-logo" src="../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async">
         <span class="wordmark">IceUmbra</span>
+      </a>
+      <a id="mob-search-btn" class="mob-icon-btn mob-search-btn" href="../index.html?search=1" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
       </a>
       <div class="lang-switch" role="group" aria-label="Language">
         <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
@@ -564,6 +968,38 @@
       <a class="tab-btn" href="../index.html#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Поддержать проект финансово</span></a>
     </nav>
   </header>
+  <!-- Mobile Slide Menu (drawer) -->
+  <div id="mob-overlay" class="mob-overlay" onclick="closeMobileMenu()" aria-hidden="true"></div>
+  <aside id="mob-drawer" class="mob-drawer" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
+    <div class="mob-drawer-head">
+      <a class="brand mob-brand" href="../index.html" onclick="closeMobileMenu()">
+        <img class="brand-logo mob-brand-logo" src="../IceUmbraLogo.png" alt="IceUmbra" width="30" height="30" decoding="async" onerror="this.style.display='none'">
+        <span class="wordmark mob-wordmark">IceUmbra</span>
+      </a>
+      <button id="mob-close-btn" class="mob-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mob-drawer-scroll">
+      <nav class="mob-nav" aria-label="Меню">
+        <a class="mob-nav-btn" href="../index.html" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Главная</span></a>
+        <a class="mob-nav-btn" href="../index.html#contact" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Контакты</span></a>
+        <a class="mob-nav-btn" href="../index.html#info" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Мини-блог</span></a>
+        <a class="mob-nav-btn active" href="../index.html#apps" onclick="closeMobileMenu()" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Приложения</span></a>
+        <a class="mob-nav-btn" href="../index.html#donate" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Поддержать проект финансово</span></a>
+      </nav>
+    </div>
+    <div class="mob-drawer-foot">
+      <div class="lang-switch mob-lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">UK</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </aside>
 
   <main>
     <div class="sub-nav">
@@ -913,6 +1349,17 @@
       if (cls && I18N[lang].fb_close) cls.setAttribute("aria-label", I18N[lang].fb_close);
       const cb = document.getElementById("cookie-banner");
       if (cb && I18N[lang].ck_aria) cb.setAttribute("aria-label", I18N[lang].ck_aria);
+      const mobMenuLabels = { ru: "Меню", uk: "Меню", en: "Menu" };
+      const mobSearchLabels = { ru: "Поиск", uk: "Пошук", en: "Search" };
+      const mobMb = document.getElementById("mob-menu-btn");
+      if (mobMb) mobMb.setAttribute("aria-label", mobMenuLabels[lang] || "Menu");
+      const mobDr = document.getElementById("mob-drawer");
+      if (mobDr) mobDr.setAttribute("aria-label", mobMenuLabels[lang] || "Menu");
+      const mobCb = document.getElementById("mob-close-btn");
+      if (mobCb && I18N[lang].fb_close) mobCb.setAttribute("aria-label", I18N[lang].fb_close);
+      const mobSb = document.getElementById("mob-search-btn");
+      if (mobSb) mobSb.setAttribute("aria-label", mobSearchLabels[lang] || "Search");
+      if (typeof syncMobFloating === "function") setTimeout(syncMobFloating, 30);
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k]; });
       document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (I18N[lang][k] !== undefined) el.placeholder = I18N[lang][k]; });
@@ -922,9 +1369,9 @@
     function acceptCookie() {
       try { localStorage.setItem("iceumbra_cookie_consent", "accepted"); } catch (_) {}
       if (typeof gtag === "function") gtag("consent", "update", { analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied" });
-      document.getElementById("cookie-banner").classList.remove("is-visible"); document.body.classList.remove("cookie-open");
+      document.getElementById("cookie-banner").classList.remove("is-visible"); document.body.classList.remove("cookie-open"); if (typeof syncMobFloating === "function") syncMobFloating();
     }
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSupportWidget(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSupportWidget(); closeMobileMenu(); } });
     (function() {
       let c = null; try { c = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
       if (c !== "accepted" && c !== "declined") { const cb = document.getElementById("cookie-banner"); cb.classList.add("is-visible"); document.body.classList.add("cookie-open"); const upd = () => { if (cb.classList.contains("is-visible")) document.documentElement.style.setProperty("--cookie-h", Math.ceil(cb.getBoundingClientRect().height) + "px"); }; upd(); window.addEventListener("resize", upd); }
@@ -938,7 +1385,69 @@
       });
     })();
     const _cy = document.getElementById("copy-year"); if (_cy) _cy.textContent = new Date().getFullYear();
+    function syncMobFloating() {
+      const cb = document.getElementById("cookie-banner");
+      const fab = document.getElementById("support-fab");
+      if (!cb) return;
+      const visible = cb.classList.contains("is-visible") && document.body.classList.contains("cookie-open");
+      const isMob = window.innerWidth <= 780;
+      if (visible) {
+        const h = Math.ceil(cb.offsetHeight);
+        if (h > 0) {
+          document.documentElement.style.setProperty("--cookie-h", h + "px");
+          if (fab && isMob) {
+            fab.style.bottom = (16 + h + 16) + "px";
+          } else if (fab) {
+            fab.style.bottom = "";
+          }
+        }
+      } else if (fab) {
+        fab.style.bottom = "";
+      }
+    }
+
+    function openMobileMenu() {
+      if (typeof clearAndCloseSearch === "function") clearAndCloseSearch();
+      if (typeof closeSupportWidget === "function") closeSupportWidget();
+      document.documentElement.classList.add("mob-menu-open");
+      document.body.classList.add("mob-menu-open");
+      const dr = document.getElementById("mob-drawer");
+      const ov = document.getElementById("mob-overlay");
+      const mb = document.getElementById("mob-menu-btn");
+      if (dr) dr.setAttribute("aria-hidden", "false");
+      if (ov) ov.setAttribute("aria-hidden", "false");
+      if (mb) mb.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMobileMenu() {
+      document.documentElement.classList.remove("mob-menu-open");
+      document.body.classList.remove("mob-menu-open");
+      const dr = document.getElementById("mob-drawer");
+      const ov = document.getElementById("mob-overlay");
+      const mb = document.getElementById("mob-menu-btn");
+      if (dr) dr.setAttribute("aria-hidden", "true");
+      if (ov) ov.setAttribute("aria-hidden", "true");
+      if (mb) mb.setAttribute("aria-expanded", "false");
+    }
+
+    (function initMobObservers() {
+      const cb = document.getElementById("cookie-banner");
+      if (cb && typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => syncMobFloating());
+        ro.observe(cb);
+      }
+      window.addEventListener("load", syncMobFloating);
+      window.addEventListener("resize", () => {
+        syncMobFloating();
+        if (window.innerWidth > 780 && document.body.classList.contains("mob-menu-open")) {
+          closeMobileMenu();
+        }
+      });
+      setTimeout(syncMobFloating, 80);
+      setTimeout(syncMobFloating, 300);
+    })();
     setLang(currentLang);
+    syncMobFloating();
   </script>
 </body>
 </html>

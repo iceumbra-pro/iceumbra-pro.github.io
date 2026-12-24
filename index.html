@@ -2406,7 +2406,7 @@
     @media (max-width: 780px) {
       :root {
         --mob-edge: 16px;
-        --mob-bottom: max(16px, env(safe-area-inset-bottom));
+        --mob-bottom: 16px;
       }
 
       html.mob-menu-open,
@@ -2458,6 +2458,7 @@
         border-radius: 8px;
         background: transparent;
         color: #1c1f24;
+        text-decoration: none;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
@@ -2593,6 +2594,7 @@
         font-weight: 500;
         line-height: 1.28;
         text-align: left;
+        text-decoration: none;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -2648,7 +2650,7 @@
         padding: 0 var(--mob-edge) !important;
       }
 
-      /* Ровные отступы (16px) и чистые плавные тени БЕЗ полос на iPhone и Android */
+      /* Идеально ровные 16px со всех сторон и чистые тени БЕЗ полос на iPhone и Android */
       main {
         padding: 20px var(--mob-edge) 36px !important;
       }
@@ -2659,28 +2661,41 @@
         width: auto !important;
         max-width: none !important;
         padding: 10px 12px 10px 14px !important;
-        border: 1px solid var(--border) !important;
+        gap: 10px !important;
+        justify-content: space-between !important;
+        border: 1px solid #d8dce2 !important;
         border-radius: 10px !important;
-        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08) !important;
-        transform: translate3d(0, 0, 0) !important;
-        -webkit-transform: translate3d(0, 0, 0) !important;
-        -webkit-backface-visibility: hidden !important;
-        backface-visibility: hidden !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+        transform: none !important;
+        -webkit-transform: none !important;
         transition: opacity 0.2s ease !important;
       }
-      .cookie-banner.is-open {
+      .cookie-banner.is-visible {
         opacity: 1 !important;
-        transform: translate3d(0, 0, 0) !important;
+      }
+      .cookie-banner .ck-text {
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
+      }
+      .cookie-banner .ck-btn-accept {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 16px !important;
+        font-size: 13px !important;
+        flex-shrink: 0 !important;
       }
       .support-fab {
         right: var(--mob-edge) !important;
         bottom: var(--mob-bottom) !important;
         width: 56px !important;
         height: 56px !important;
-        box-shadow: 0 3px 12px rgba(25, 100, 184, 0.28) !important;
+        box-shadow: 0 2px 8px rgba(25, 100, 184, 0.22) !important;
         transform: translate3d(0, 0, 0) !important;
         -webkit-transform: translate3d(0, 0, 0) !important;
         transition: opacity 0.18s ease, bottom 0.2s ease !important;
+      }
+      .support-fab:hover {
+        box-shadow: 0 2px 8px rgba(25, 100, 184, 0.22) !important;
       }
       .support-fab.is-hidden {
         opacity: 0 !important;
@@ -2688,7 +2703,7 @@
         pointer-events: none !important;
       }
       body.cookie-open .support-fab {
-        bottom: calc(var(--mob-bottom) + var(--cookie-h, 60px) + var(--mob-edge)) !important;
+        bottom: calc(var(--mob-bottom) + var(--cookie-h, 62px) + var(--mob-edge)) !important;
       }
       .support-popup {
         left: var(--mob-edge) !important;
@@ -2697,7 +2712,8 @@
         width: auto !important;
         max-width: none !important;
         max-height: calc(100dvh - var(--mob-bottom) - var(--mob-edge)) !important;
-        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14) !important;
+        border: 1px solid #d8dce2 !important;
+        box-shadow: 0 2px 14px rgba(15, 23, 42, 0.10) !important;
         transform: translate3d(0, 10px, 0) scale(0.98) !important;
         -webkit-transform: translate3d(0, 10px, 0) scale(0.98) !important;
         -webkit-backface-visibility: hidden !important;
@@ -2711,7 +2727,7 @@
         padding: 18px var(--mob-edge) calc(var(--mob-bottom) + 74px) !important;
       }
       body.cookie-open footer {
-        padding-bottom: calc(var(--mob-bottom) + var(--cookie-h, 60px) + 90px) !important;
+        padding-bottom: calc(var(--mob-bottom) + var(--cookie-h, 62px) + 90px) !important;
       }
     }
 
@@ -2725,6 +2741,9 @@
     @media (max-width: 360px) {
       .wordmark { font-size: 22px !important; }
       .mob-wordmark { font-size: 19px !important; }
+      .cookie-banner { padding: 9px 10px 9px 12px !important; gap: 8px !important; }
+      .cookie-banner .ck-text { font-size: 12px !important; }
+      .cookie-banner .ck-btn-accept { padding: 0 12px !important; font-size: 12.4px !important; }
     }
   </style>
 </head>
@@ -2811,13 +2830,12 @@
       </button>
     </nav>
   </header>
-
   <!-- Mobile Slide Menu (drawer) -->
   <div id="mob-overlay" class="mob-overlay" onclick="closeMobileMenu()" aria-hidden="true"></div>
   <aside id="mob-drawer" class="mob-drawer" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
     <div class="mob-drawer-head">
       <a class="brand mob-brand" href="https://iceumbra-pro.github.io/" onclick="closeMobileMenu()">
-        <img class="brand-logo mob-brand-logo" src="IceUmbraLogo.png" alt="IceUmbra" width="32" height="32" decoding="async" onerror="this.style.display='none'">
+        <img class="brand-logo mob-brand-logo" src="IceUmbraLogo.png" alt="IceUmbra" width="30" height="30" decoding="async" onerror="this.style.display='none'">
         <span class="wordmark mob-wordmark">IceUmbra</span>
       </a>
       <button id="mob-close-btn" class="mob-close-btn" type="button" onclick="closeMobileMenu()" aria-label="Закрыть">
@@ -2829,45 +2847,11 @@
     </div>
     <div class="mob-drawer-scroll">
       <nav class="mob-nav" aria-label="Меню">
-        <button class="mob-nav-btn active" type="button" data-tab="home" onclick="mobSelectTab('home')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 10.5 12 3l9 7.5"/>
-            <path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/>
-            <path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/>
-          </svg>
-          <span data-i18n="tab_home">Главная</span>
-        </button>
-        <button class="mob-nav-btn" type="button" data-tab="contact" onclick="mobSelectTab('contact')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="m3 7 9 6 9-6"/>
-          </svg>
-          <span data-i18n="tab_contact">Контакты</span>
-        </button>
-        <button class="mob-nav-btn" type="button" data-tab="info" onclick="mobSelectTab('info')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
-            <path d="M8 7h8"/>
-            <path d="M8 11h6"/>
-          </svg>
-          <span data-i18n="tab_info">Мини-блог</span>
-        </button>
-        <button class="mob-nav-btn" type="button" data-tab="apps" onclick="mobSelectTab('apps')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-          </svg>
-          <span data-i18n="tab_apps">Приложения</span>
-        </button>
-        <button class="mob-nav-btn" type="button" data-tab="donate" onclick="mobSelectTab('donate')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/>
-          </svg>
-          <span data-i18n="tab_donate">Поддержать проект финансово</span>
-        </button>
+        <button class="mob-nav-btn active" type="button" data-tab="home" onclick="mobSelectTab('home')" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Главная</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="contact" onclick="mobSelectTab('contact')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Контакты</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="info" onclick="mobSelectTab('info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Мини-блог</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="apps" onclick="mobSelectTab('apps')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Приложения</span></button>
+        <button class="mob-nav-btn" type="button" data-tab="donate" onclick="mobSelectTab('donate')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Поддержать проект финансово</span></button>
       </nav>
     </div>
     <div class="mob-drawer-foot">
@@ -4535,6 +4519,7 @@
       if (mobDr) mobDr.setAttribute("aria-label", mobMenuLabels[lang] || "Menu");
       const mobCb = document.getElementById("mob-close-btn");
       if (mobCb) mobCb.setAttribute("aria-label", I18N[lang].fb_close);
+      if (typeof syncMobFloating === "function") setTimeout(syncMobFloating, 30);
       const si = document.getElementById("site-search-input");
       if (si) si.setAttribute("aria-label", I18N[lang].search_label);
       const sc = document.getElementById("search-clear-btn");
@@ -4791,6 +4776,7 @@
       requestAnimationFrame(() => {
         banner.classList.add("is-open");
         updateCookieOffset();
+        if (typeof syncMobFloating === "function") syncMobFloating();
       });
     }
 
@@ -4799,8 +4785,10 @@
       if (!banner) return;
       banner.classList.remove("is-open");
       document.body.classList.remove("cookie-open");
+      if (typeof syncMobFloating === "function") syncMobFloating();
       setTimeout(() => {
         if (!banner.classList.contains("is-open")) banner.classList.remove("is-visible");
+        if (typeof syncMobFloating === "function") syncMobFloating();
       }, 240);
     }
 
@@ -4830,9 +4818,30 @@
     const _cy = document.getElementById("copy-year"); if (_cy) _cy.textContent = new Date().getFullYear();
     setLang(currentLang);
     switchTab(normalizeTab(location.hash), false);
+    function syncMobFloating() {
+      const cb = document.getElementById("cookie-banner");
+      const fab = document.getElementById("support-fab");
+      if (!cb) return;
+      const visible = cb.classList.contains("is-visible") && document.body.classList.contains("cookie-open");
+      const isMob = window.innerWidth <= 780;
+      if (visible) {
+        const h = Math.ceil(cb.offsetHeight);
+        if (h > 0) {
+          document.documentElement.style.setProperty("--cookie-h", h + "px");
+          if (fab && isMob) {
+            fab.style.bottom = (16 + h + 16) + "px";
+          } else if (fab) {
+            fab.style.bottom = "";
+          }
+        }
+      } else if (fab) {
+        fab.style.bottom = "";
+      }
+    }
+
     function openMobileMenu() {
-      clearAndCloseSearch();
-      closeSupportWidget();
+      if (typeof clearAndCloseSearch === "function") clearAndCloseSearch();
+      if (typeof closeSupportWidget === "function") closeSupportWidget();
       document.documentElement.classList.add("mob-menu-open");
       document.body.classList.add("mob-menu-open");
       const dr = document.getElementById("mob-drawer");
@@ -4854,17 +4863,28 @@
       if (mb) mb.setAttribute("aria-expanded", "false");
     }
 
+    (function initMobObservers() {
+      const cb = document.getElementById("cookie-banner");
+      if (cb && typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => syncMobFloating());
+        ro.observe(cb);
+      }
+      window.addEventListener("load", syncMobFloating);
+      window.addEventListener("resize", () => {
+        syncMobFloating();
+        if (window.innerWidth > 780 && document.body.classList.contains("mob-menu-open")) {
+          closeMobileMenu();
+        }
+      });
+      setTimeout(syncMobFloating, 80);
+      setTimeout(syncMobFloating, 300);
+    })();
+
     function mobSelectTab(tab) {
       switchTab(tab);
       closeMobileMenu();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 780 && document.body.classList.contains("mob-menu-open")) {
-        closeMobileMenu();
-      }
-    });
 
     window.addEventListener("hashchange", () => {
       switchTab(normalizeTab(location.hash), false);

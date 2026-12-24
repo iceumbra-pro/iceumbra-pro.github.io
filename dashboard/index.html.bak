@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      gtag("consent", "default", {
+        analytics_storage: saved === "accepted" ? "granted" : "denied",
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9GZZ55X"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <title>Приборная панель (Dashboard) - аналог Conky для macOS</title>
+  <meta name="description" content="Скачать Приборную панель (Dashboard 1.0) - лёгкий системный монитор и виджет на рабочий стол macOS 13+. CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.">
+  <meta name="keywords" content="Приборная панель, Dashboard macOS, Conky для macOS, системный монитор macOS, виджет рабочего стола Mac, температура CPU macOS, обороты вентилятора MacBook, Swift, Universal Binary, IceUmbra">
+  <meta name="author" content="IceUmbra">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="yandex" content="index, follow">
+  <meta name="apple-mobile-web-app-title" content="IceUmbra">
+  <meta name="theme-color" content="#2781df">
+  <meta name="yandex-verification" content="9287afb22d2f23a0" />
+  <link rel="canonical" href="https://iceumbra-pro.github.io/dashboard/">
+  <link rel="alternate" hreflang="ru" href="https://iceumbra-pro.github.io/dashboard/">
+  <link rel="alternate" hreflang="uk" href="https://iceumbra-pro.github.io/dashboard/">
+  <link rel="alternate" hreflang="en" href="https://iceumbra-pro.github.io/dashboard/">
+  <link rel="alternate" hreflang="x-default" href="https://iceumbra-pro.github.io/dashboard/">
+  <meta property="og:site_name" content="IceUmbra">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Приборная панель (Dashboard) - аналог Conky для macOS">
+  <meta property="og:description" content="Скачать Приборную панель (Dashboard 1.0) - лёгкий системный монитор и виджет на рабочий стол macOS 13+. CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iceumbra-pro.github.io/dashboard/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-widget.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Приборная панель (Dashboard) - аналог Conky для macOS">
+  <meta name="twitter:description" content="Скачать Приборную панель (Dashboard 1.0) - лёгкий системный монитор и виджет на рабочий стол macOS 13+. CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-widget.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../IceUmbraLogo.png">
+  <link rel="apple-touch-icon" href="../IceUmbraLogo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Dashboard (Приборная панель)",
+      "operatingSystem": "macOS 13 Ventura - 27 Golden Gate (Apple Silicon), macOS 13 Ventura - 26 Tahoe (Intel)",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0",
+      "fileSize": "0.75 MB",
+      "softwareRequirements": "macOS 13.0 or later",
+      "featureList": "Live clock, Wi-Fi/Bluetooth/AirDrop/DND indicators, CPU load & temperature, per-core bars, fan RPM, top CPU/RAM/Energy processes, memory pressure, swap, network & disk graphs, battery, uptime, 3 themes, opacity 0-100%, RU/UK/EN",
+      "inLanguage": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "url": "https://iceumbra-pro.github.io/dashboard/",
+      "downloadUrl": "https://github.com/iceumbra-pro/Dashboard/releases/download/v1.0/Dashboard-1.0.dmg",
+      "screenshot": "https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-widget.png",
+      "author": {
+        "@type": "Person",
+        "name": "IceUmbra",
+        "url": "https://iceumbra-pro.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://iceumbra-pro.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Приложения",
+          "item": "https://iceumbra-pro.github.io/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Приборная панель (Dashboard)",
+          "item": "https://iceumbra-pro.github.io/dashboard/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое Приборная панель (Dashboard) для macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это бесплатный нативный аналог Conky из Linux: компактный виджет на рабочий стол Mac, который в реальном времени показывает CPU, температуру, вентилятор, RAM, давление памяти, swap, сеть, диск, батарею и uptime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работает ли виджет на Apple Silicon (серия M) и Intel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Установщик Dashboard-1.0.dmg весит 0.75 МБ и собран как Universal Binary (arm64 + x86_64): Apple Silicon (серия M): macOS 13 Ventura - 27 Golden Gate и выше; Intel: macOS 13 Ventura - 26 Tahoe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли сделать фон полностью прозрачным и зафиксировать позицию?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Через строку меню или правый клик по виджету задаётся прозрачность от 0% до 100%, интервал 1-4 секунды и фиксация на экране (Cmd + L). Позиция отдельно запоминается для нескольких мониторов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сильно ли мониторинг нагружает процессор и батарею?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Программа написана на чистом Swift, AppKit и IOKit без Electron и веб-движков, поэтому минимально расходует память и энергию. Рекламы и телеметрии нет."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#fbfbfa; --surface:#ffffff; --border:#dcdcd9; --border-soft:#e7e7e4; --text:#222326; --muted:#64686f; --accent:#2781df; --accent-dark:#1964b8; --accent-soft:#eef5fc; --green:#1f9d5f; --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { min-height:100%; color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; background-color:var(--bg); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M0 5L5 0L10 5L5 10Z' fill='none' stroke='%23f1f1ef' stroke-width='0.75'/%3E%3C/svg%3E"); background-size:10px 10px; -webkit-font-smoothing:antialiased; }
+    body { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; overflow-x:clip; }
+    .top-header { background:#fff; border-bottom:1px solid var(--border); position:relative; }
+    .top-inner { max-width:1060px; margin:0 auto; padding:26px 20px 18px; text-align:center; position:relative; }
+    .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:#1f2023; }
+    .brand-logo { width:38px; height:38px; border-radius:50%; object-fit:cover; border:none; box-shadow:none; }
+    .wordmark { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-weight:700; font-size:36px; letter-spacing:-.025em; line-height:1; color:#232427; }
+    .lang-switch { position:absolute; top:18px; right:20px; display:inline-flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fafaf9; }
+    .lang-btn { appearance:none; border:none; background:transparent; color:var(--muted); font-size:11px; font-weight:600; letter-spacing:.04em; padding:5px 9px; cursor:pointer; }
+    .lang-btn+.lang-btn { border-left:1px solid var(--border-soft); }
+    .lang-btn.active { background:var(--accent); color:#fff; }
+    .tabs-bar { max-width:1060px; margin:0 auto; padding:0 20px; display:flex; justify-content:center; align-items:flex-end; gap:3px; flex-wrap:wrap; }
+    .tab-btn { text-decoration:none; border:1px solid transparent; border-bottom:none; border-radius:6px 6px 0 0; padding:10px 14px 11px; font-size:13.3px; font-weight:500; color:#55585f; position:relative; top:1px; display:inline-flex; align-items:center; gap:6px; }
+    .tab-btn svg { width:15px; height:15px; flex-shrink:0; opacity:.88; }
+    .tab-btn:not(.active):hover { color:#1f2023; }
+    .tab-btn.active { color:var(--accent-dark); font-weight:600; background:var(--bg); border-color:var(--border); border-bottom:1px solid var(--bg); }
+    main { flex:1; width:100%; max-width:1060px; margin:0 auto; padding:26px 20px 64px; }
+    .sub-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:20px; }
+    .breadcrumbs { font-size:12.5px; color:var(--muted); display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+    .breadcrumbs a { color:var(--accent-dark); text-decoration:none; font-weight:600; }
+    .breadcrumbs a:hover { text-decoration:underline; }
+    .back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent-dark); text-decoration:none; padding:7px 13px; border-radius:8px; border:1px solid #cfe3f8; background:#fff; }
+    .back-link:hover { background:var(--accent-soft); }
+    .page-title-block { margin-bottom:22px; }
+    .page-title-block h1 { font-size:28px; font-weight:750; color:#1c1f24; letter-spacing:-.02em; margin-bottom:6px; }
+    .page-title-block p { font-size:14.2px; color:var(--muted); line-height:1.5; }
+    .app-grid { display:grid; grid-template-columns:minmax(0,1.56fr) minmax(294px,372px); gap:24px; align-items:start; margin-bottom:28px; }
+    .shot-wrap { display:flex; justify-content:center; align-items:flex-start; }
+    .shot-img { width:100%; height:auto; display:block; background:transparent; }
+    .info-card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:5px; box-shadow:var(--shadow); overflow:visible; }
+    .ribbon-wrap { position:absolute; top:-8px; right:14px; width:44px; z-index:4; pointer-events:none; filter:drop-shadow(0 0 2px rgba(0,0,0,.24)) drop-shadow(0 3px 5px rgba(0,0,0,.34)); }
+    .ribbon { position:relative; width:44px; padding:14px 0 23px; background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 10%,rgba(0,0,0,0) 80%,rgba(0,0,0,.24) 100%),linear-gradient(90deg,#8c1419 0%,#c6282e 18%,#dc3e44 50%,#c6282e 82%,#8c1419 100%); color:#fff; display:flex; flex-direction:column; align-items:center; gap:6px; border-top:1px solid rgba(255,255,255,.34); clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%); user-select:none; }
+    .ribbon::before { content:""; position:absolute; top:3px; bottom:4px; left:4px; right:4px; border-left:1px dashed rgba(60,6,10,.5); border-right:1px dashed rgba(60,6,10,.5); }
+    .ribbon-star { font-style:normal; font-size:9px; color:rgba(68,6,10,.85); }
+    .ribbon span { writing-mode:vertical-rl; transform:rotate(180deg); font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+    .card-body { padding:22px 22px 18px; }
+    .card-body p { font-size:13px; line-height:1.56; color:#34363b; margin-bottom:12px; padding-right:60px; }
+    .card-body p:last-child { margin-bottom:0; }
+    .downloads-title { font-size:13px; font-weight:700; color:#222326; padding:14px 22px 10px; border-top:1px solid var(--border-soft); background:#fbfbfa; }
+    .dl-list { list-style:none; }
+    .dl-row { display:flex; align-items:center; gap:12px; padding:12px 22px; border-top:1px solid var(--border-soft); text-decoration:none; color:inherit; transition:background .15s ease; }
+    .dl-row:hover { background:var(--accent-soft); }
+    .dl-icon { width:28px; height:28px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(180deg,#5eb2f7 0%,#2781df 100%); }
+    .dl-icon svg { width:14px; height:14px; }
+    .dl-ver { font-size:13px; font-weight:700; color:#1f2023; }
+    .dl-sub { font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .card-note { padding:11px 22px 14px; border-top:1px solid var(--border-soft); border-radius:0 0 5px 5px; font-size:11.5px; line-height:1.48; color:var(--muted); background:#fafaf9; }
+    .card-note a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
+    .card-note a:hover { text-decoration:underline; }
+    .section-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow); padding:26px 28px; margin-bottom:22px; }
+    .section-card h2 { font-size:19px; font-weight:750; color:#1c1f24; margin-bottom:14px; }
+    .feat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .feat-item { background:#fafaf9; border:1px solid var(--border-soft); border-radius:8px; padding:14px 15px; }
+    .feat-item strong { display:block; font-size:13.2px; color:#1f2023; margin-bottom:4px; }
+    .feat-item span { font-size:12.4px; color:var(--muted); line-height:1.48; }
+    .shots-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+    .shot-box { background:#f8fafc; border:1px solid #e4ebf3; border-radius:10px; padding:14px; text-align:center; }
+    .shot-box img { max-width:100%; height:auto; display:block; margin:0 auto; }
+    .shot-cap { font-size:12px; color:var(--muted); margin-top:8px; }
+    .support-fab { position:fixed; right:24px; bottom:max(24px,env(safe-area-inset-bottom)); width:62px; height:62px; border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(180deg,#4da5f7 0%,var(--accent) 58%,var(--accent-dark) 100%); box-shadow:0 7px 22px rgba(25,100,184,.38); z-index:900; }
+    .support-fab.is-hidden { opacity:0; pointer-events:none; transform:scale(.75); }
+    .support-fab svg { width:40px; height:40px; }
+    .fab-online-dot { position:absolute; top:1px; right:1px; width:15px; height:15px; border-radius:50%; background:#22c55e; border:2.5px solid #fff; }
+    .support-popup { position:fixed; right:24px; bottom:max(24px,env(safe-area-inset-bottom)); width:368px; max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px - env(safe-area-inset-bottom)); overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 18px 46px rgba(15,23,42,.18); z-index:950; opacity:0; transform:translateY(14px) scale(.95); pointer-events:none; transition:opacity .2s ease,transform .2s ease; }
+    .support-popup.is-open { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+    .sp-header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--border-soft); background:#fafaf9; border-radius:12px 12px 0 0; }
+    .sp-title { font-size:14.5px; font-weight:700; color:#1f2023; }
+    .sp-sub { font-size:11.8px; color:var(--muted); }
+    .sp-close { border:none; background:transparent; color:#6b7280; width:34px; height:34px; border-radius:7px; cursor:pointer; font-size:20px; }
+    .sp-body { padding:16px; }
+    .sp-online-pill { display:flex; height:34px; align-items:center; justify-content:center; gap:8px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:7px; color:#15803d; font-size:12.5px; font-weight:600; margin-bottom:12px; }
+    .sp-intro { font-size:12.5px; line-height:1.48; color:var(--muted); margin-bottom:12px; }
+    .sp-form { display:flex; flex-direction:column; gap:10px; }
+    .sp-group { display:flex; flex-direction:column; gap:4px; }
+    .sp-group label { font-size:12px; font-weight:600; color:#34363b; }
+    .sp-group input,.sp-group textarea { width:100%; border:1px solid #cfd3d9; border-radius:7px; background:#f8f9fb; font-family:inherit; font-size:13px; padding:9px 11px; }
+    .sp-honeypot { position:absolute; left:-9999px; opacity:0; pointer-events:none; }
+    .sp-submit { height:40px; border:none; border-radius:7px; background:linear-gradient(180deg,#3c94ee 0%,var(--accent) 55%,var(--accent-dark) 100%); color:#fff; font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .sp-status { display:none; font-size:12.2px; text-align:center; padding:8px; border-radius:7px; }
+    .sp-status.sending { display:block; background:var(--accent-soft); color:var(--accent-dark); }
+    .sp-status.success { display:block; background:#f0fdf4; color:#15803d; }
+    .sp-status.error { display:block; background:#fef2f2; color:#b91c1c; }
+    .cookie-banner { position:fixed; left:24px; bottom:max(24px,env(safe-area-inset-bottom)); max-width:calc(100vw - 120px); background:var(--surface); border:1px solid #d8dce2; border-radius:10px; box-shadow:0 8px 26px rgba(15,23,42,.12); padding:10px 12px 10px 16px; display:none; align-items:center; gap:14px; z-index:910; }
+    .cookie-banner.is-visible { display:flex; }
+    .ck-text { font-size:13px; color:var(--text); }
+    .ck-btn-accept { height:34px; padding:0 16px; border:none; border-radius:7px; background:linear-gradient(180deg,#3c94ee 0%,var(--accent) 55%,var(--accent-dark) 100%); color:#fff; font-size:13px; font-weight:600; cursor:pointer; }
+    footer { border-top:1px solid var(--border-soft); padding:20px 20px max(20px,env(safe-area-inset-bottom)); text-align:center; font-size:11.8px; color:var(--muted); background:rgba(255,255,255,.78); }
+    .footer-inner { max-width:1060px; margin:0 auto; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+    footer a { color:#44474e; text-decoration:none; font-weight:600; }
+    footer a:hover { color:var(--accent-dark); text-decoration:underline; }
+    @media (max-width:860px) { .app-grid { grid-template-columns:1fr; } .feat-grid { grid-template-columns:1fr 1fr; } .shots-grid { grid-template-columns:1fr; } }
+    @media (max-width:780px) {
+      .top-inner { display:flex; flex-direction:column; align-items:center; padding:20px 16px 14px; }
+      .lang-switch { position:static; margin-top:14px; }
+      .lang-btn { padding:7px 12px; font-size:11.5px; min-height:36px; }
+      .wordmark { font-size:30px; }
+      .tab-btn { padding:9px 10px; font-size:12.5px; min-height:38px; }
+      .feat-grid { grid-template-columns:1fr; }
+      .section-card { padding:20px 16px; }
+      .page-title-block h1 { font-size:23px; }
+      .sp-group input,.sp-group textarea { font-size:16px; }
+      footer { padding:18px 16px max(88px,calc(76px + env(safe-area-inset-bottom))); }
+      .support-fab { right:16px; bottom:max(16px,env(safe-area-inset-bottom)); width:56px; height:56px; }
+      .cookie-banner { left:12px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); max-width:none; }
+    }
+  </style>
+  <style id="unified-design">
+    /* Невидимые SEO-заголовки (для поисковиков, без лишнего текста на экране) */
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    /* Убираем ВСЕ синие декоративные полоски на карточках по всему сайту */
+    .hero-card::before,
+    .doc-card::before,
+    .post-teaser-card::before,
+    .card-404::before {
+      display: none !important;
+      content: none !important;
+    }
+
+    /* Единый стиль ВСЕХ карточек: одинаковые углы (10px), рамка, тень и чистый белый фон */
+    .hero-card,
+    .stat-card,
+    .ig-card,
+    .workflow-card,
+    .center-card,
+    .doc-card,
+    .section-card,
+    .app-teaser-card,
+    .post-teaser-card,
+    .card-404,
+    .info-card {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 10px !important;
+      box-shadow: var(--shadow) !important;
+    }
+    .pillar-card,
+    .search-bar-box,
+    .cookie-banner {
+      border-radius: 10px !important;
+    }
+    .info-card .card-body { border-radius: 10px 10px 0 0 !important; }
+    .info-card .card-note { border-radius: 0 0 10px 10px !important; }
+    .lang-switch { border-radius: 8px !important; }
+
+    /* Одинаковый размер, отступы и выравнивание карточек в «Приложения» и «Мини-блог» */
+    .cards-stack {
+      max-width: 880px !important;
+      margin: 0 auto !important;
+      gap: 18px !important;
+    }
+    .app-teaser-card,
+    .post-teaser-card {
+      width: 100% !important;
+      padding: 24px !important;
+    }
+    @media (min-width: 781px) {
+      .app-teaser-card,
+      .post-teaser-card {
+        min-height: 224px !important;
+        justify-content: center !important;
+      }
+    }
+    @media (max-width: 780px) {
+      .app-teaser-card,
+      .post-teaser-card {
+        padding: 18px !important;
+        min-height: 0 !important;
+      }
+    }
+
+    /* Все карточки: без прыжков и без подсветки при наведении */
+    .hero-card:hover,
+    .stat-card:hover,
+    .ig-card:hover,
+    .workflow-card:hover,
+    .center-card:hover,
+    .doc-card:hover,
+    .section-card:hover,
+    .app-teaser-card:hover,
+    .post-teaser-card:hover,
+    .card-404:hover,
+    .info-card:hover {
+      transform: none !important;
+      border-color: var(--border) !important;
+      box-shadow: var(--shadow) !important;
+      filter: none !important;
+    }
+    .pillar-card:hover,
+    .wf-step:hover,
+    .feat-item:hover {
+      transform: none !important;
+      border-color: var(--border-soft) !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    /* Все кнопки: одинаковая высота 40px и скругление 8px */
+    .btn-primary,
+    .msg-btn,
+    .btn-secondary,
+    .sp-submit,
+    .ck-btn-accept,
+    .back-link,
+    .copy-pill {
+      min-height: 40px !important;
+      height: 40px !important;
+      border-radius: 8px !important;
+      padding: 0 18px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      transform: none !important;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+    }
+    .sp-submit { width: 100% !important; }
+    .pg-btn {
+      min-width: 40px !important;
+      height: 40px !important;
+      border-radius: 8px !important;
+      transform: none !important;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    .sp-close {
+      border-radius: 8px !important;
+      transform: none !important;
+    }
+
+    /* Все кнопки при наведении: без прыжков, тонкая аккуратная окантовка (2px) */
+    .btn-primary:hover,
+    .msg-btn:hover,
+    .sp-submit:hover:not(:disabled),
+    .ck-btn-accept:hover {
+      transform: none !important;
+      opacity: 1 !important;
+      filter: brightness(1.04) !important;
+      box-shadow: 0 0 0 2px rgba(39, 129, 223, 0.22), 0 4px 12px rgba(25, 100, 184, 0.24) !important;
+    }
+    .btn-secondary:hover,
+    .back-link:hover,
+    .copy-pill:hover:not(.copied) {
+      transform: none !important;
+      background: var(--accent-soft) !important;
+      border-color: #9ec5f0 !important;
+      color: var(--accent-dark) !important;
+      box-shadow: 0 0 0 2px rgba(39, 129, 223, 0.16) !important;
+    }
+    .copy-pill.copied:hover {
+      transform: none !important;
+      box-shadow: 0 0 0 2px rgba(31, 157, 95, 0.18) !important;
+    }
+    .pg-btn:hover:not(:disabled):not(.active) {
+      transform: none !important;
+      background: var(--accent-soft) !important;
+      border-color: #9ec5f0 !important;
+      color: var(--accent-dark) !important;
+      box-shadow: 0 0 0 2px rgba(39, 129, 223, 0.14) !important;
+    }
+
+    /* Кружок обратной связи с человечком: не прыгает и не подсвечивается */
+    .support-fab:hover {
+      transform: none !important;
+      filter: none !important;
+      box-shadow: 0 7px 22px rgba(25, 100, 184, 0.38), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+    }
+
+    @media (max-width: 420px) {
+      .copy-pill { height: auto !important; padding: 8px 14px !important; }
+    }
+
+    .wordmark {
+      font-family: inherit !important;
+      font-style: normal !important;
+      font-weight: 750 !important;
+      font-size: 36px !important;
+      letter-spacing: -0.025em !important;
+      line-height: 1 !important;
+      color: #1c1f24 !important;
+    }
+    @media (max-width: 780px) {
+      .wordmark { font-size: 30px !important; }
+    }
+
+    /* Ровные 24px справа и 24px над футером (единообразно на всех страницах) */
+    @media (min-width: 781px) {
+      footer {
+        height: calc(56px + env(safe-area-inset-bottom)) !important;
+        padding: 0 20px env(safe-area-inset-bottom) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      .support-fab {
+        right: 24px !important;
+        bottom: calc(56px + 24px + env(safe-area-inset-bottom)) !important;
+      }
+      .support-popup {
+        right: 24px !important;
+        bottom: calc(56px + 24px + env(safe-area-inset-bottom)) !important;
+        max-height: calc(100dvh - 104px - env(safe-area-inset-bottom)) !important;
+      }
+    }
+  </style>
+  <style id="subpage-sync">
+    html { overflow-x: clip; }
+    .tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.88; }
+    .tab-btn.active svg { opacity: 1; }
+    .sp-head-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .sp-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; background: linear-gradient(180deg, #4da5f7 0%, var(--accent) 100%); }
+    .sp-avatar svg { width: 27px; height: 27px; display: block; }
+    .sp-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: iu-pulse 1.8s infinite ease-in-out; }
+    .fab-online-dot { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); animation: iu-pulse 2s infinite ease-in-out; }
+    @keyframes iu-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .sp-group input:focus, .sp-group textarea:focus { outline: none; background: #fff; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(39, 129, 223, 0.16); }
+    .sp-status.sending { border: 1px solid #cce0f5; }
+    .sp-status.success { border: 1px solid #bbf7d0; }
+    .sp-status.error { border: 1px solid #fecaca; }
+    @media (max-width: 780px) {
+      body.cookie-open .support-fab { bottom: calc(var(--cookie-h, 64px) + 18px + env(safe-area-inset-bottom)); }
+      body.cookie-open footer { padding-bottom: calc(var(--cookie-h, 64px) + 80px + env(safe-area-inset-bottom)); }
+      .tab-btn svg { width: 14px; height: 14px; }
+    }
+
+    .footer-inner { gap: 8px 22px !important; }
+
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    .lang-btn:hover:not(.active) { color: var(--text) !important; background: #efefef !important; }
+    .sp-header { gap: 10px; }
+    .sp-group input { height: 38px; padding: 0 11px; }
+    .sp-group textarea { padding: 10px 11px; resize: vertical; min-height: 92px; line-height: 1.42; }
+    .step-content code { overflow-wrap: anywhere; word-break: break-word; }
+    .code-line { max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .shot-box img { width: 100%; height: auto; max-width: 100%; }
+    @media (max-width: 780px) {
+      main { padding: 24px 16px 40px !important; }
+      .tabs-bar { padding-bottom: 10px !important; gap: 6px !important; align-items: center !important; }
+      .tab-btn { top: 0 !important; border: 1px solid transparent !important; border-radius: 8px !important; }
+      .tab-btn.active { border-color: #c5def7 !important; background: var(--accent-soft) !important; }
+      .sp-group input { height: 42px; font-size: 16px; }
+      .sp-group textarea { font-size: 16px; }
+    }
+    @media (max-width: 420px) {
+      .card-body { padding: 20px 16px 16px; }
+      .card-body p { padding-right: 52px; }
+      .downloads-title, .dl-row, .card-note { padding-left: 16px; padding-right: 16px; }
+    }
+
+    h1, h2, h3 { overflow-wrap: break-word; }
+    .support-popup { -webkit-overflow-scrolling: touch; }
+    .sp-close:hover { background: #ecece9; color: #1f2023; }
+    .sp-submit:disabled { opacity: 0.65; cursor: wait; }
+    @media (max-width: 780px) {
+      .support-popup {
+        right: 16px !important;
+        bottom: max(16px, env(safe-area-inset-bottom)) !important;
+        width: calc(100vw - 32px) !important;
+        max-width: none !important;
+      }
+      .cookie-banner {
+        padding: 10px 12px 10px 14px !important;
+        gap: 10px !important;
+      }
+      .ck-text { font-size: 12.5px !important; }
+      .ck-btn-accept { height: 36px !important; padding: 0 15px !important; font-size: 12.8px !important; }
+    }
+    @media (max-width: 360px) {
+      .tab-btn { padding: 7px 8px !important; font-size: 11.8px !important; }
+      .cookie-banner { padding: 9px 10px 9px 12px !important; gap: 8px !important; }
+      .ck-text { font-size: 12px !important; }
+      .ck-btn-accept { padding: 0 12px !important; font-size: 12.2px !important; }
+    }
+
+    .faq-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    @media (max-width:780px) { .faq-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../IceUmbraLogo.png" alt="IceUmbra" width="38" height="38" decoding="async">
+        <span class="wordmark">IceUmbra</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">UK</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+    <nav class="tabs-bar" aria-label="Навигация">
+      <a class="tab-btn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg><span data-i18n="tab_home">Главная</span></a>
+      <a class="tab-btn" href="../index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="tab_contact">Контакты</span></a>
+      <a class="tab-btn" href="../index.html#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span data-i18n="tab_info">Мини-блог</span></a>
+      <a class="tab-btn active" aria-current="page" href="../index.html#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tab_apps">Приложения</span></a>
+      <a class="tab-btn" href="../index.html#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.4-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.4 5c-1.9 4.2-9.4 8.9-9.4 8.9Z"/></svg><span data-i18n="tab_donate">Поддержать проект финансово</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="sub-nav">
+      <div class="breadcrumbs">
+        <a href="../index.html" data-i18n="tab_home">Главная</a> <span>/</span>
+        <a href="../index.html#apps" data-i18n="tab_apps">Приложения</a> <span>/</span>
+        <span data-i18n="app_crumb">Приборная панель (Dashboard)</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <h1 data-i18n="app_h1">Приборная панель (Dashboard) - системный монитор для macOS</h1>
+      <p data-i18n="app_lead">Стильный бесплатный аналог Conky из Linux на чистом Swift, SwiftUI, AppKit и IOKit. Universal Binary - Apple Silicon (серия M): macOS 13 Ventura - 27 Golden Gate и выше; Intel: macOS 13 Ventura - 26 Tahoe.</p>
+    </div>
+
+    <div class="app-grid">
+      <div class="shot-wrap">
+        <img class="shot-img" src="https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-widget.png" alt="Приборная панель (Dashboard) - системный монитор и виджет для macOS" style="max-width:320px;" decoding="async" fetchpriority="high">
+      </div>
+      <aside class="info-card">
+        <div class="ribbon-wrap" aria-hidden="true">
+          <div class="ribbon"><i class="ribbon-star">&#9733;</i><span data-i18n="ribbon_free">БЕСПЛАТНО</span><i class="ribbon-star">&#9733;</i></div>
+        </div>
+        <div class="card-body">
+          <p data-i18n="app_p1"><strong>Приборная панель</strong> - лёгкий системный виджет на рабочий стол macOS 13 Ventura и выше без Electron, рекламы и телеметрии.</p>
+          <p data-i18n="app_p2">Показывает часы, индикаторы Wi-Fi/Bluetooth/AirDrop/DND, CPU, температуру, вентилятор, RAM, давление памяти, swap, живые графики сети и диска, батарею и uptime.</p>
+          <p data-i18n="app_p3">3 языка интерфейса на лету, 3 темы (синяя, белая, чёрная), прозрачность 0%-100% и память позиций для нескольких мониторов.</p>
+        </div>
+        <div class="downloads-title" data-i18n="downloads">Скачать</div>
+        <ul class="dl-list">
+          <li>
+            <a class="dl-row" href="https://github.com/iceumbra-pro/Dashboard/releases/download/v1.0/Dashboard-1.0.dmg">
+              <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v12"/><path d="m7 12 5 5 5-5"/></svg></span>
+              <span><div class="dl-ver" data-i18n="app_v1">Версия 1.0 (.dmg)</div><div class="dl-sub" data-i18n="app_v1_sub">0.75 МБ - macOS 13+, Apple Silicon и Intel</div></span>
+            </a>
+          </li>
+          <li>
+            <a class="dl-row" href="https://github.com/iceumbra-pro/Dashboard" target="_blank" rel="noopener noreferrer">
+              <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              <span><div class="dl-ver" data-i18n="gh_page">Страница на GitHub</div><div class="dl-sub" data-i18n="gh_page_sub">Описание, скриншоты и SHA-256</div></span>
+            </a>
+          </li>
+        </ul>
+        <div class="card-note" data-i18n="gatekeeper">Первый запуск: попытайтесь открыть приложение, закройте окно («Готово»), затем зайдите в Системные настройки - Конфиденциальность и безопасность - Всё равно открыть. <a href="../info/install-macos/index.html">Подробная инструкция</a></div>
+      </aside>
+    </div>
+
+    <section class="section-card">
+      <h2 data-i18n="feat_title">Основные возможности</h2>
+      <div class="feat-grid">
+        <div class="feat-item"><strong data-i18n="f1_t">Процессор и охлаждение</strong><span data-i18n="f1_d">Общая загрузка, температура (°C), столбцы по ядрам, обороты вентилятора и топ-5 процессов CPU.</span></div>
+        <div class="feat-item"><strong data-i18n="f2_t">Оперативная память и swap</strong><span data-i18n="f2_d">Топ-5 процессов по RAM, занятая/общая память, реальное давление ядра macOS и swap на диске.</span></div>
+        <div class="feat-item"><strong data-i18n="f3_t">Сеть и диск в реальном времени</strong><span data-i18n="f3_d">Скорость загрузки/отдачи, тонкие графики в стиле Conky, счётчик трафика со сбросом и скорость SSD.</span></div>
+        <div class="feat-item"><strong data-i18n="f4_t">Батарея и статус системы</strong><span data-i18n="f4_d">Заряд, статус питания, топ-3 приложений по расходу энергии, часы, uptime и живые значки связи.</span></div>
+        <div class="feat-item"><strong data-i18n="f5_t">Гибкий виджет на рабочий стол</strong><span data-i18n="f5_d">3 темы, прозрачность 0%-100%, интервал 1-4 сек, фиксация (Cmd + L) и память нескольких мониторов.</span></div>
+        <div class="feat-item"><strong data-i18n="f6_t">Freeware и лёгкий вес 0.75 МБ</strong><span data-i18n="f6_d">Закрытый код, бесплатно, без рекламы и трекеров. Автопроверка обновлений через GitHub Releases.</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 data-i18n="shots_title">Окно настроек</h2>
+      <div class="shots-grid" style="grid-template-columns:1fr;max-width:480px;margin:0 auto;">
+        <div class="shot-box">
+          <img src="https://raw.githubusercontent.com/iceumbra-pro/Dashboard/main/dashboard-settings.png" alt="Окно настроек Приборная панель (Dashboard)" loading="lazy" decoding="async" style="width:100%;max-width:380px;">
+          <div class="shot-cap" data-i18n="shot_cap">Выбор языка, цветовой темы, автообновления и автозапуска</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="dashboard-faq">
+      <h2 data-i18n="faq_title">Частые вопросы (FAQ)</h2>
+      <div class="faq-grid">
+        <div class="feat-item"><strong data-i18n="faq_q1">Что такое Приборная панель (Dashboard) для macOS?</strong><span data-i18n="faq_a1">Это бесплатный нативный аналог Conky из Linux: компактный виджет на рабочий стол Mac, который в реальном времени показывает CPU, температуру, вентилятор, RAM, давление памяти, swap, сеть, диск, батарею и uptime.</span></div>
+        <div class="feat-item"><strong data-i18n="faq_q2">Работает ли виджет на Apple Silicon (серия M) и Intel?</strong><span data-i18n="faq_a2">Да. Установщик Dashboard-1.0.dmg весит 0.75 МБ и собран как Universal Binary (arm64 + x86_64): Apple Silicon (серия M): macOS 13 Ventura - 27 Golden Gate и выше; Intel: macOS 13 Ventura - 26 Tahoe.</span></div>
+        <div class="feat-item"><strong data-i18n="faq_q3">Можно ли сделать фон полностью прозрачным и зафиксировать позицию?</strong><span data-i18n="faq_a3">Да. Через строку меню или правый клик по виджету задаётся прозрачность от 0% до 100%, интервал 1-4 секунды и фиксация на экране (Cmd + L). Позиция отдельно запоминается для нескольких мониторов.</span></div>
+        <div class="feat-item"><strong data-i18n="faq_q4">Сильно ли мониторинг нагружает процессор и батарею?</strong><span data-i18n="faq_a4">Нет. Программа написана на чистом Swift, AppKit и IOKit без Electron и веб-движков, поэтому минимально расходует память и энергию. Рекламы и телеметрии нет.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <button id="support-fab" class="support-fab" type="button" onclick="openSupportWidget()" aria-label="Обратная связь" title="Обратная связь">
+    <span class="fab-online-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2276d2"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2276d2"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2276d2" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2276d2" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2276d2" stroke-width="0.6"/></svg>
+  </button>
+
+  <section id="support-popup" class="support-popup" role="dialog" aria-modal="false">
+    <div class="sp-header">
+      <div class="sp-head-left">
+        <div class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.2 11.2C4.2 6.8 7.7 3.4 12 3.4C16.3 3.4 19.8 6.8 19.8 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="2.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><rect x="18.3" y="9.7" width="3.4" height="5.9" rx="1.7" fill="currentColor"/><circle cx="12" cy="10.4" r="4.15" fill="currentColor"/><circle cx="10.55" cy="9.95" r="0.62" fill="#2781df"/><circle cx="13.45" cy="9.95" r="0.62" fill="#2781df"/><path d="M10.5 11.7C10.95 12.25 11.45 12.48 12 12.48C12.55 12.48 13.05 12.25 13.5 11.7" stroke="#2781df" stroke-width="0.72" stroke-linecap="round"/><path d="M5.1 20.6C5.85 17.0 8.5 15.2 12 15.2C15.5 15.2 18.15 17.0 18.9 20.6Z" fill="currentColor"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="#2781df" stroke-width="2.1" stroke-linecap="round"/><path d="M19.8 14.3C19.8 15.9 18.1 16.55 15.0 16.55" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="14.3" cy="16.55" r="1.28" fill="currentColor" stroke="#2781df" stroke-width="0.6"/></svg></div>
+        <div><div class="sp-title" data-i18n="fb_title">Обратная связь</div><div class="sp-sub" data-i18n="fb_sub">Поддержка IceUmbra</div></div>
+      </div>
+      <button class="sp-close" type="button" onclick="closeSupportWidget()" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="sp-body">
+      <div class="sp-online-pill"><span class="sp-pulse-dot" aria-hidden="true"></span><span data-i18n="fb_online">Обратная связь активна</span></div>
+      <p class="sp-intro" data-i18n="fb_intro">Есть вопрос, нашли ошибку или хотите предложить идею? Заполните форму - мы ответим в ближайшее время.</p>
+      <form id="iu-feedback-form" class="sp-form">
+        <input class="sp-honeypot" id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <div class="sp-group"><label for="fb-name" data-i18n="fb_name_lbl">Ваше имя:</label><input id="fb-name" type="text" required placeholder="Например: Александр" data-i18n-ph="fb_name_ph"></div>
+        <div class="sp-group"><label for="fb-contact" data-i18n="fb_contact_lbl">E-mail или Telegram:</label><input id="fb-contact" type="text" required placeholder="Введите ваш e-mail или @username" data-i18n-ph="fb_contact_ph"></div>
+        <div class="sp-group"><label for="fb-message" data-i18n="fb_msg_lbl">Ваш вопрос или предложение:</label><textarea id="fb-message" rows="4" required placeholder="Опишите подробно ваш вопрос..." data-i18n-ph="fb_msg_ph"></textarea></div>
+        <button id="fb-submit-btn" class="sp-submit" type="submit" data-i18n="fb_send">Отправить сообщение</button>
+        <div id="fb-status" class="sp-status" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
+    <span class="ck-text" data-i18n="ck_text">Наш сайт использует файлы cookie.</span>
+    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Принять</button>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; <span id="copy-year">2026</span> <a href="https://github.com/iceumbra-pro" target="_blank" rel="noopener noreferrer">IceUmbra</a>. <span data-i18n="rights">Все права защищены.</span></span><a href="../index.html#privacy" data-i18n="foot_privacy">Конфиденциальность</a><a href="../index.html#about" data-i18n="foot_about">Информация о проекте</a>
+    </div>
+  </footer>
+
+  <script>
+    const FEEDBACK_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXK7FU07biKhA6PDUYBbEriFQzHvPf9gCGML4Yl4fDDReonNh2W-vswte-ymLFQKbF/exec";
+    const I18N = {
+      "ru": {
+            "fb_close": "Закрыть",
+            "ck_aria": "Уведомление о cookie",
+            "tab_home": "Главная",
+            "tab_contact": "Контакты",
+            "tab_apps": "Приложения",
+            "tab_info": "Мини-блог",
+            "tab_donate": "Поддержать проект финансово",
+            "back_apps": "Все приложения",
+            "ribbon_free": "БЕСПЛАТНО",
+            "downloads": "Скачать",
+            "gh_page": "Страница на GitHub",
+            "gh_page_sub": "Описание, скриншоты и SHA-256",
+            "gatekeeper": "Первый запуск: попытайтесь открыть приложение, закройте окно («Готово»), затем зайдите в Системные настройки - Конфиденциальность и безопасность - Всё равно открыть. <a href=\"../info/install-macos/index.html\">Подробная инструкция</a>",
+            "feat_title": "Основные возможности",
+            "shots_title": "Окно настроек",
+            "fb_title": "Обратная связь",
+            "fb_sub": "Поддержка IceUmbra",
+            "fb_online": "Обратная связь активна",
+            "fb_intro": "Есть вопрос, нашли ошибку или хотите предложить идею? Заполните форму - мы ответим в ближайшее время.",
+            "fb_name_lbl": "Ваше имя:",
+            "fb_name_ph": "Например: Александр",
+            "fb_contact_lbl": "E-mail или Telegram:",
+            "fb_contact_ph": "Введите ваш e-mail или @username",
+            "fb_msg_lbl": "Ваш вопрос или предложение:",
+            "fb_msg_ph": "Опишите подробно ваш вопрос...",
+            "fb_send": "Отправить сообщение",
+            "fb_sending": "Отправка...",
+            "fb_ok": "Ваше сообщение отправлено! Администрация сайта свяжется с вами в ближайшее время.",
+            "fb_err": "Ошибка отправки. Попробуйте ещё раз или напишите на почту.",
+            "ck_text": "Наш сайт использует файлы cookie.",
+            "ck_accept": "Принять",
+            "rights": "Все права защищены.",
+            "foot_privacy": "Конфиденциальность",
+            "foot_about": "Информация о проекте",
+            "doc_title": "Приборная панель (Dashboard) - аналог Conky для macOS",
+            "meta_desc": "Скачать Приборную панель (Dashboard 1.0) - лёгкий системный монитор и виджет на рабочий стол macOS 13+. CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.",
+            "app_crumb": "Приборная панель (Dashboard)",
+            "app_h1": "Приборная панель (Dashboard) - системный монитор для macOS",
+            "app_lead": "Стильный бесплатный аналог Conky из Linux на чистом Swift, SwiftUI, AppKit и IOKit. Universal Binary - Apple Silicon (серия M): macOS 13 Ventura - 27 Golden Gate и выше; Intel: macOS 13 Ventura - 26 Tahoe.",
+            "app_p1": "<strong>Приборная панель</strong> - лёгкий системный виджет на рабочий стол macOS 13 Ventura и выше без Electron, рекламы и телеметрии.",
+            "app_p2": "Показывает часы, индикаторы Wi-Fi/Bluetooth/AirDrop/DND, CPU, температуру, вентилятор, RAM, давление памяти, swap, живые графики сети и диска, батарею и uptime.",
+            "app_p3": "3 языка интерфейса на лету, 3 темы (синяя, белая, чёрная), прозрачность 0%-100% и память позиций для нескольких мониторов.",
+            "app_v1": "Версия 1.0 (.dmg)",
+            "app_v1_sub": "0.75 МБ - macOS 13+, Apple Silicon и Intel",
+            "f1_t": "Процессор и охлаждение",
+            "f1_d": "Общая загрузка, температура (°C), столбцы по ядрам, обороты вентилятора и топ-5 процессов CPU.",
+            "f2_t": "Оперативная память и swap",
+            "f2_d": "Топ-5 процессов по RAM, занятая/общая память, реальное давление ядра macOS и swap на диске.",
+            "f3_t": "Сеть и диск в реальном времени",
+            "f3_d": "Скорость загрузки/отдачи, тонкие графики в стиле Conky, счётчик трафика со сбросом и скорость SSD.",
+            "f4_t": "Батарея и статус системы",
+            "f4_d": "Заряд, статус питания, топ-3 приложений по расходу энергии, часы, uptime и живые значки связи.",
+            "f5_t": "Гибкий виджет на рабочий стол",
+            "f5_d": "3 темы, прозрачность 0%-100%, интервал 1-4 сек, фиксация (Cmd + L) и память нескольких мониторов.",
+            "f6_t": "Freeware и лёгкий вес 0.75 МБ",
+            "f6_d": "Закрытый код, бесплатно, без рекламы и трекеров. Автопроверка обновлений через GitHub Releases.",
+            "shot_cap": "Выбор языка, цветовой темы, автообновления и автозапуска",
+            "faq_title": "Частые вопросы (FAQ)",
+            "faq_q1": "Что такое Приборная панель (Dashboard) для macOS?",
+            "faq_a1": "Это бесплатный нативный аналог Conky из Linux: компактный виджет на рабочий стол Mac, который в реальном времени показывает CPU, температуру, вентилятор, RAM, давление памяти, swap, сеть, диск, батарею и uptime.",
+            "faq_q2": "Работает ли виджет на Apple Silicon (серия M) и Intel?",
+            "faq_a2": "Да. Установщик Dashboard-1.0.dmg весит 0.75 МБ и собран как Universal Binary (arm64 + x86_64): Apple Silicon (серия M): macOS 13 Ventura - 27 Golden Gate и выше; Intel: macOS 13 Ventura - 26 Tahoe.",
+            "faq_q3": "Можно ли сделать фон полностью прозрачным и зафиксировать позицию?",
+            "faq_a3": "Да. Через строку меню или правый клик по виджету задаётся прозрачность от 0% до 100%, интервал 1-4 секунды и фиксация на экране (Cmd + L). Позиция отдельно запоминается для нескольких мониторов.",
+            "faq_q4": "Сильно ли мониторинг нагружает процессор и батарею?",
+            "faq_a4": "Нет. Программа написана на чистом Swift, AppKit и IOKit без Electron и веб-движков, поэтому минимально расходует память и энергию. Рекламы и телеметрии нет."
+      },
+      "uk": {
+            "fb_close": "Закрити",
+            "ck_aria": "Сповіщення про cookie",
+            "tab_home": "Головна",
+            "tab_contact": "Контакти",
+            "tab_apps": "Додатки",
+            "tab_info": "Міні-блог",
+            "tab_donate": "Підтримати проєкт фінансово",
+            "back_apps": "Усі додатки",
+            "ribbon_free": "БЕЗКОШТОВНО",
+            "downloads": "Завантажити",
+            "gh_page": "Сторінка на GitHub",
+            "gh_page_sub": "Опис, скріншоти та SHA-256",
+            "gatekeeper": "Перший запуск: спробуйте відкрити додаток, закрийте вікно («Готово»), потім зайдіть у Системні параметри - Конфіденційність і безпека - Все одно відкрити. <a href=\"../info/install-macos/index.html\">Детальна інструкція</a>",
+            "feat_title": "Основні можливості",
+            "shots_title": "Вікно налаштувань",
+            "fb_title": "Зворотний зв'язок",
+            "fb_sub": "Підтримка IceUmbra",
+            "fb_online": "Зворотний зв'язок активний",
+            "fb_intro": "Є питання, знайшли помилку чи хочете запропонувати ідею? Заповніть форму - ми відповімо найближчим часом.",
+            "fb_name_lbl": "Ваше ім'я:",
+            "fb_name_ph": "Наприклад: Олександр",
+            "fb_contact_lbl": "E-mail або Telegram:",
+            "fb_contact_ph": "Введіть ваш e-mail або @username",
+            "fb_msg_lbl": "Ваше питання або пропозиція:",
+            "fb_msg_ph": "Опишіть детально ваше питання...",
+            "fb_send": "Надіслати повідомлення",
+            "fb_sending": "Надсилання...",
+            "fb_ok": "Ваше повідомлення надіслано! Адміністрація сайту зв'яжеться з вами найближчим часом.",
+            "fb_err": "Помилка надсилання. Спробуйте ще раз або напишіть на пошту.",
+            "ck_text": "Наш сайт використовує файли cookie.",
+            "ck_accept": "Прийняти",
+            "rights": "Усі права захищено.",
+            "foot_privacy": "Конфіденційність",
+            "foot_about": "Інформація про проєкт",
+            "doc_title": "Приладова панель (Dashboard) - аналог Conky для macOS",
+            "meta_desc": "Завантажити Приладову панель (Dashboard 1.0) - легкий системний монітор і віджет на робочий стіл macOS 13+. CPU, температура, RAM, диск, мережа, батарея, 0.75 МБ.",
+            "app_crumb": "Приладова панель (Dashboard)",
+            "app_h1": "Приладова панель (Dashboard) - системний монітор для macOS",
+            "app_lead": "Стильний безкоштовний аналог Conky з Linux на чистому Swift, SwiftUI, AppKit та IOKit. Universal Binary - Apple Silicon (серія M): macOS 13 Ventura - 27 Golden Gate і вище; Intel: macOS 13 Ventura - 26 Tahoe.",
+            "app_p1": "<strong>Приладова панель</strong> - легкий системний віджет на робочий стіл macOS 13 Ventura і вище без Electron, реклами й телеметрії.",
+            "app_p2": "Показує годинник, індикатори Wi-Fi/Bluetooth/AirDrop/DND, CPU, температуру, вентилятор, RAM, тиск пам'яті, swap, живі графіки мережі й диска, батарею та uptime.",
+            "app_p3": "3 мови інтерфейсу на льоту, 3 теми (синя, біла, чорна), прозорість 0%-100% та пам'ять позицій для кількох моніторів.",
+            "app_v1": "Версія 1.0 (.dmg)",
+            "app_v1_sub": "0.75 МБ - macOS 13+, Apple Silicon та Intel",
+            "f1_t": "Процесор та охолодження",
+            "f1_d": "Загальне навантаження, температура (°C), стовпці по ядрах, оберти вентилятора та топ-5 процесів CPU.",
+            "f2_t": "Оперативна пам'ять і swap",
+            "f2_d": "Топ-5 процесів за RAM, зайнята/загальна пам'ять, реальний тиск ядра macOS і swap на диску.",
+            "f3_t": "Мережа та диск у реальному часі",
+            "f3_d": "Швидкість завантаження/віддачі, тонкі графіки у стилі Conky, лічильник трафіку зі скиданням і швидкість SSD.",
+            "f4_t": "Батарея та статус системи",
+            "f4_d": "Заряд, статус живлення, топ-3 додатків за споживанням енергії, годинник, uptime і значки зв'язку.",
+            "f5_t": "Гнучкий віджет на робочий стіл",
+            "f5_d": "3 теми, прозорість 0%-100%, інтервал 1-4 сек, фіксація (Cmd + L) і пам'ять кількох моніторів.",
+            "f6_t": "Freeware і легка вага 0.75 МБ",
+            "f6_d": "Закритий код, безкоштовно, без реклами та трекерів. Автоперевірка оновлень через GitHub Releases.",
+            "shot_cap": "Вибір мови, кольорової теми, автооновлення та автозапуску",
+            "faq_title": "Часті запитання (FAQ)",
+            "faq_q1": "Що таке Приладова панель (Dashboard) для macOS?",
+            "faq_a1": "Це безкоштовний нативний аналог Conky з Linux: компактний віджет на робочий стіл Mac, що в реальному часі показує CPU, температуру, вентилятор, RAM, тиск пам'яті, swap, мережу, диск, батарею та uptime.",
+            "faq_q2": "Чи працює віджет на Apple Silicon (серія M) та Intel?",
+            "faq_a2": "Так. Інсталятор Dashboard-1.0.dmg важить 0.75 МБ і зібраний як Universal Binary (arm64 + x86_64): Apple Silicon (серія M): macOS 13 Ventura - 27 Golden Gate і вище; Intel: macOS 13 Ventura - 26 Tahoe.",
+            "faq_q3": "Чи можна зробити фон прозорим і зафіксувати позицію?",
+            "faq_a3": "Так. Через рядок меню або правий клік по віджету налаштовується прозорість 0%-100%, інтервал 1-4 секунди та фіксація (Cmd + L). Позиція окремо запам'ятовується для кількох моніторів.",
+            "faq_q4": "Чи сильно моніторинг навантажує процесор і батарею?",
+            "faq_a4": "Ні. Програму написано на чистому Swift, AppKit та IOKit без Electron і веб-рушіїв, тому вона мінімально витрачає пам'ять і заряд. Реклами й телеметрії немає."
+      },
+      "en": {
+            "fb_close": "Close",
+            "ck_aria": "Cookie notice",
+            "tab_home": "Home",
+            "tab_contact": "Contact",
+            "tab_apps": "Apps",
+            "tab_info": "Mini-blog",
+            "tab_donate": "Support Financially",
+            "back_apps": "All Apps",
+            "ribbon_free": "FREE",
+            "downloads": "Downloads",
+            "gh_page": "GitHub Repository",
+            "gh_page_sub": "Details, screenshots & SHA-256",
+            "gatekeeper": "First launch: try opening the app, click Done, then go to System Settings - Privacy & Security - Open Anyway. <a href=\"../info/install-macos/index.html\">Full guide</a>",
+            "feat_title": "Key Features",
+            "shots_title": "Settings Window",
+            "fb_title": "Feedback & Support",
+            "fb_sub": "IceUmbra Support",
+            "fb_online": "Support is online",
+            "fb_intro": "Have a question, found a bug, or want to suggest an idea? Fill out the form - we will reply shortly.",
+            "fb_name_lbl": "Your name:",
+            "fb_name_ph": "e.g. Alex",
+            "fb_contact_lbl": "Email or Telegram:",
+            "fb_contact_ph": "Enter your email or @username",
+            "fb_msg_lbl": "Your question or suggestion:",
+            "fb_msg_ph": "Describe your question in detail...",
+            "fb_send": "Send Message",
+            "fb_sending": "Sending...",
+            "fb_ok": "Your message has been sent! The site administration will contact you shortly.",
+            "fb_err": "Failed to send. Please try again or send an email.",
+            "ck_text": "This site uses cookies.",
+            "ck_accept": "Accept",
+            "rights": "All rights reserved.",
+            "foot_privacy": "Privacy Policy",
+            "foot_about": "About the Project",
+            "doc_title": "Dashboard - Free Conky Alternative for macOS",
+            "meta_desc": "Download Dashboard 1.0 - lightweight native Conky-style system monitor widget for macOS 13+. CPU, temp, RAM, disk, network, battery, only 0.75 MB.",
+            "app_crumb": "Dashboard",
+            "app_h1": "Dashboard - System Monitor Widget for macOS",
+            "app_lead": "A sleek, free Conky alternative built purely with Swift, SwiftUI, AppKit, and IOKit. Universal Binary - Apple Silicon (M-series): macOS 13 Ventura - 27 Golden Gate and later; Intel: macOS 13 Ventura - 26 Tahoe.",
+            "app_p1": "<strong>Dashboard</strong> is a lightweight desktop system monitor widget for macOS 13 Ventura and later with zero Electron, ads, or telemetry.",
+            "app_p2": "Shows live clock, Wi-Fi/Bluetooth/AirDrop/DND indicators, CPU load, temperature, fan RPM, RAM, memory pressure, swap, network & disk graphs, battery, and uptime.",
+            "app_p3": "3 live languages, 3 themes (Blue, White, Black), adjustable opacity (0%-100%), and per-display position memory.",
+            "app_v1": "Version 1.0 (.dmg)",
+            "app_v1_sub": "0.75 MB - macOS 13+, Apple Silicon & Intel",
+            "f1_t": "CPU & Thermals",
+            "f1_d": "Total load, CPU temperature (°C), per-core bars, fan RPM, and top 5 CPU processes.",
+            "f2_t": "Memory & Swap",
+            "f2_d": "Top 5 RAM processes, used/total memory, real kernel memory pressure, and disk swap.",
+            "f3_t": "Live Network & Disk",
+            "f3_d": "Real-time download/upload and SSD speeds, crisp Conky-style graphs, and resettable traffic counter.",
+            "f4_t": "Battery & Indicators",
+            "f4_d": "Charge status, top 3 energy impact apps, live clock, uptime, and connectivity badges.",
+            "f5_t": "Flexible Desktop Widget",
+            "f5_d": "3 themes, 0%-100% opacity, 1-4 s refresh, lock position (Cmd + L), and multi-display memory.",
+            "f6_t": "Freeware, Just 0.75 MB",
+            "f6_d": "Closed source, completely free, no ads or trackers. Optional GitHub Releases update checks.",
+            "shot_cap": "Language, color theme, auto-updates, and launch at login",
+            "faq_title": "Frequently Asked Questions (FAQ)",
+            "faq_q1": "What is Dashboard for macOS?",
+            "faq_a1": "It is a free native Conky alternative for Linux users on Mac: a sleek desktop widget showing real-time CPU load, temperature, fan RPM, RAM, memory pressure, swap, network, disk, battery, and uptime.",
+            "faq_q2": "Does it support Apple Silicon (M-series) and Intel Macs?",
+            "faq_a2": "Yes. The 0.75 MB Dashboard-1.0.dmg installer is a Universal Binary (arm64 + x86_64): Apple Silicon (M-series): macOS 13 Ventura - 27 Golden Gate and later; Intel: macOS 13 Ventura - 26 Tahoe.",
+            "faq_q3": "Can I make the background transparent and lock its position?",
+            "faq_a3": "Yes. Use the menu bar or right-click menu to set opacity from 0% to 100%, choose a 1-4 s refresh interval, and lock position (Cmd + L). Layouts are saved per display.",
+            "faq_q4": "Does it use much CPU or battery?",
+            "faq_a4": "No. Built purely with native Swift, AppKit, and IOKit with zero Electron or browser runtimes, it stays super light on memory and battery with zero ads or telemetry."
+      }
+};
+    let currentLang = "ru";
+    try { const s = localStorage.getItem("iceumbra_lang"); if (s && I18N[s]) currentLang = s; } catch (_) {}
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem("iceumbra_lang", lang); } catch (_) {}
+      document.documentElement.lang = lang;
+      document.title = I18N[lang].doc_title;
+      const md = document.querySelector('meta[name="description"]');
+      if (md && I18N[lang].meta_desc) md.setAttribute("content", I18N[lang].meta_desc);
+      const fab = document.getElementById("support-fab");
+      if (fab) { fab.setAttribute("aria-label", I18N[lang].fb_title); fab.setAttribute("title", I18N[lang].fb_title); }
+      const cls = document.querySelector(".sp-close");
+      if (cls && I18N[lang].fb_close) cls.setAttribute("aria-label", I18N[lang].fb_close);
+      const cb = document.getElementById("cookie-banner");
+      if (cb && I18N[lang].ck_aria) cb.setAttribute("aria-label", I18N[lang].ck_aria);
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k]; });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (I18N[lang][k] !== undefined) el.placeholder = I18N[lang][k]; });
+    }
+    function openSupportWidget() { document.getElementById("support-popup").classList.add("is-open"); document.getElementById("support-fab").classList.add("is-hidden"); setTimeout(() => { const n = document.getElementById("fb-name"); if (n) n.focus(); }, 160); }
+    function closeSupportWidget() { document.getElementById("support-popup").classList.remove("is-open"); document.getElementById("support-fab").classList.remove("is-hidden"); }
+    function acceptCookie() {
+      try { localStorage.setItem("iceumbra_cookie_consent", "accepted"); } catch (_) {}
+      if (typeof gtag === "function") gtag("consent", "update", { analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied" });
+      document.getElementById("cookie-banner").classList.remove("is-visible"); document.body.classList.remove("cookie-open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSupportWidget(); });
+    (function() {
+      let c = null; try { c = localStorage.getItem("iceumbra_cookie_consent"); } catch (_) {}
+      if (c !== "accepted" && c !== "declined") { const cb = document.getElementById("cookie-banner"); cb.classList.add("is-visible"); document.body.classList.add("cookie-open"); const upd = () => { if (cb.classList.contains("is-visible")) document.documentElement.style.setProperty("--cookie-h", Math.ceil(cb.getBoundingClientRect().height) + "px"); }; upd(); window.addEventListener("resize", upd); }
+      const form = document.getElementById("iu-feedback-form"), st = document.getElementById("fb-status"), btn = document.getElementById("fb-submit-btn");
+      form.addEventListener("submit", e => {
+        e.preventDefault(); const t = I18N[currentLang]; btn.disabled = true; st.className = "sp-status sending"; st.textContent = t.fb_sending;
+        const fd = new URLSearchParams({ name:document.getElementById("fb-name").value.trim(), contact:document.getElementById("fb-contact").value.trim(), message:document.getElementById("fb-message").value.trim(), website:document.getElementById("fb-website").value, site:"IceUmbra" });
+        fetch(FEEDBACK_SCRIPT_URL, { method:"POST", body:fd, headers:{ "Content-Type":"application/x-www-form-urlencoded" } })
+          .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(d => { if (d.status === "success") { st.className = "sp-status success"; st.textContent = t.fb_ok; form.reset(); setTimeout(() => { st.className = "sp-status"; }, 8000); } else throw new Error(); })
+          .catch(() => { st.className = "sp-status error"; st.textContent = t.fb_err; }).finally(() => { btn.disabled = false; });
+      });
+    })();
+    const _cy = document.getElementById("copy-year"); if (_cy) _cy.textContent = new Date().getFullYear();
+    setLang(currentLang);
+  </script>
+</body>
+</html>
