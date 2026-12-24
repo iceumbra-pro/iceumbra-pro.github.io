@@ -2512,7 +2512,7 @@
         box-shadow: 0 0 28px rgba(15, 23, 42, 0.14);
         z-index: 1110;
         padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
+        padding-bottom: 0;
         transform: translate3d(-100%, 0, 0);
         -webkit-transform: translate3d(-100%, 0, 0);
         visibility: hidden;
@@ -2621,7 +2621,7 @@
         opacity: 1;
       }
       .mob-drawer-foot {
-        padding: 14px 16px 16px;
+        padding: 16px;
         border-top: 1px solid var(--border-soft);
         display: flex;
         align-items: center;
@@ -2763,7 +2763,7 @@
         <span class="wordmark">IceUmbra</span>
       </a>
 
-      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap">
+      <button id="mob-search-btn" class="mob-icon-btn mob-search-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
@@ -2822,7 +2822,7 @@
         <span data-i18n="tab_donate">Поддержать проект финансово</span>
       </button>
 
-      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap" title="Поиск">
+      <button id="search-toggle-btn" class="search-toggle-btn" type="button" onclick="event.stopPropagation(); toggleSearchBar()" aria-label="Поиск" aria-expanded="false" aria-controls="search-bar-wrap" title="Поиск">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
@@ -4646,7 +4646,8 @@
       const btn = document.getElementById("search-toggle-btn");
       const inp = document.getElementById("site-search-input");
       if (!wrap || !btn || !wrap.classList.contains("is-open")) return;
-      if (!wrap.contains(e.target) && !btn.contains(e.target) && (!inp || !inp.value.trim())) {
+      const mobSb = document.getElementById("mob-search-btn");
+      if (!wrap.contains(e.target) && !btn.contains(e.target) && (!mobSb || !mobSb.contains(e.target)) && (!inp || !inp.value.trim())) {
         clearAndCloseSearch();
       }
     });
@@ -4893,7 +4894,10 @@
     try {
       const qs = new URLSearchParams(location.search);
       if (qs.get("search") === "1") {
-        setTimeout(() => { toggleSearchBar(); }, 120);
+        setTimeout(() => {
+          const w = document.getElementById("search-bar-wrap");
+          if (w && !w.classList.contains("is-open")) toggleSearchBar();
+        }, 120);
       }
     } catch (_) {}
   </script>
