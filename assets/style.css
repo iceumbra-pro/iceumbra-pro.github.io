@@ -60,9 +60,13 @@ IMPORTANT FOR ANY ASSISTANT:
   (c) sitemap.xml (all 3 languages + x-default pointing to /en/)
   (d) JSON-LD (Article or SoftwareApplication + FAQPage + BreadcrumbList)
   (e) bump ?v= on changed CSS/JS across ALL HTML files
+- Uniform page width: ALL pages & tabs use main max-width 1060px (1020px inner)
+  with scrollbar-gutter: stable so nothing jumps horizontally on desktop/mobile.
+  .cards-stack, .doc-card, and body.page-guide main are strictly full container width.
 - View counter (.iu-page-views): injected by assets/site.js via Firebase RTDB
-  branch IceUmbra/pages/views/<slug> (separate from equilibrium), top-right
-  inside .sub-nav (subpages) or .iu-views-bar (home tabs), shared across RU/UK/EN.
+  branch iceumbra/pages/views/<slug> (lowercase, matching equilibrium).
+  SHOWN on: app pages, blog articles, contact, donate, about, privacy.
+  HIDDEN on: home, apps list, mini-blog list tabs (no empty top gap).
 
 5. CLEAN URLS & TEXT CLEANLINESS
 - Internal links use clean trailing-slash relative URLs (./, ../, ../../, harmony/, info/<slug>/).
@@ -3145,4 +3149,26 @@ IMPORTANT FOR ANY ASSISTANT:
   .iu-page-views {
     font-size: 12px;
   }
+}
+
+/* ============================================================
+   ЕДИНАЯ ШИРИНА ВСЕХ СТРАНИЦ (БЕЗ ПРЫЖКОВ) + СКРЫТИЕ СЧЁТЧИКА
+   ============================================================ */
+html {
+  scrollbar-gutter: stable;
+}
+main,
+body.page-guide main,
+body.page-app main,
+body.page-home main {
+  max-width: 1060px !important;
+}
+.cards-stack,
+.doc-card,
+.catalog-note {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.iu-views-bar.is-hidden {
+  display: none !important;
 }

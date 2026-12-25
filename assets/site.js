@@ -360,7 +360,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     if (typeof iuUpdatePageViews === "function") {
-      iuUpdatePageViews("tab-" + tab);
+      if (IU_VIEWS_HIDDEN_TABS[tab]) {
+        iuHidePageViews();
+      } else {
+        iuUpdatePageViews("tab-" + tab);
+      }
     }
   }
 
@@ -740,10 +744,11 @@
   }
 
   // Page view counter (Firebase RTDB branch: IceUmbra/pages/views/<slug>)
-  var IU_VIEWS_DB = "https://my-sites-555-default-rtdb.europe-west1.firebasedatabase.app/IceUmbra/pages/views/";
+  var IU_VIEWS_DB = "https://my-sites-555-default-rtdb.europe-west1.firebasedatabase.app/iceumbra/pages/views/";
   var IU_VIEWS_COOLDOWN_MS = 60 * 60 * 1000;
   var iuViewsSeq = 0;
   var iuViewsInFlight = {};
+  var IU_VIEWS_HIDDEN_TABS = { home: true, apps: true, info: true };
 
   if (isHomePage()) {
     switchTab(normalizeTab(location.hash), false);
@@ -815,12 +820,25 @@
     return null;
   }
 
+  function iuHidePageViews() {
+    iuViewsSeq++;
+    var bar = document.querySelector(".iu-views-bar");
+    if (bar) bar.classList.add("is-hidden");
+    var badge = document.getElementById("iu-page-views");
+    if (badge) badge.classList.remove("is-ready");
+  }
+
   function iuUpdatePageViews(key) {
     if (document.body.dataset["404"]) return;
     if (location.protocol !== "https:" && location.protocol !== "http:") return;
     if (!key) key = iuPageViewKey();
     var badge = iuEnsureViewsBadge();
     if (!badge) return;
+    var bar = badge.parentNode;
+    if (bar && bar.classList && bar.classList.contains("iu-views-bar")) {
+      bar.classList.remove("is-hidden");
+    }
+    badge.classList.remove("is-ready");
     var numEl = badge.querySelector(".iu-views-num");
     if (!numEl) return;
 
