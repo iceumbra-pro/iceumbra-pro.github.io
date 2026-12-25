@@ -23,7 +23,7 @@ MANDATORY RULE FOR EVERY ASSISTANT (READ BEFORE ANY DESIGN/CODE CHANGE):
   body.page-guide main): width 100%, max-width 100% inside the 1060px <main>.
   NEVER shrink articles or lists to 820px/880px.
 - Compact dialog cards (.center-card on Contact & Donate, .card-404 on 404):
-  centered nicely inside the exact same 1060px <main> (max-width 490px / 520px).
+  centered inside the exact same 1060px <main> (max-width 490px / 520px).
 - Header (.top-inner, .tabs-bar) and Footer (.footer-inner): max-width 1060px.
 
 2. COLOR PALETTE & SVG TOKENS
@@ -35,19 +35,29 @@ MANDATORY RULE FOR EVERY ASSISTANT (READ BEFORE ANY DESIGN/CODE CHANGE):
 - SVG semantic accents: #c5def7 soft blue border, #d5e1ee neutral border,
   #e0a526 amber (#b45309 text, #fde68a border), #dc3e44 red (#b91c1c text, #fecaca border)
 
-3. EXACT SPACING SCALE (MILLIMETER STANDARD)
-- Desktop (min-width 781px):
-  main padding: 32px 20px | grid and card gaps: 20px | .step-list gap: 16px
-  text-only inner cards (.feat-item, .step-item, .info-note-box): 16px 16px 13px 16px
-  STRICT RULE (100% mandatory, ZERO exceptions, desktop AND mobile):
-  - EVERY card containing buttons (.hero-card, .center-card, .app-teaser-card,
-    .post-teaser-card, .card-404, .section-card, .doc-card, .info-note-box.has-actions):
-    Desktop (>=781px): EXACT padding 24px ALL 4 sides, 16px gap between text and buttons.
-    Mobile  (<=780px): EXACT padding 16px ALL 4 sides, 16px gap between text and buttons.
-  FAQ accordions inside .doc-card: margin-top 16px | footer height: 56px
-  support FAB: right 24px, bottom 80px (24px above footer)
-- Mobile (max-width 780px):
-  exact 16px EVERYWHERE (outer padding, card padding, gaps, floating widgets, cookie banner)
+3. GOLDEN SPACING STANDARD (SINGLE NUMBER EVERYWHERE - ZERO EXCEPTIONS)
+- Desktop (min-width 781px): EXACT 20px EVERYWHERE!
+  * main padding: 32px 20px
+  * ALL main card/container paddings (.hero-card, .workflow-card, .center-card,
+    .doc-card, .section-card, .app-teaser-card, .post-teaser-card, .card-404,
+    .info-note-box.has-actions, .info-card .card-body): EXACT 20px ALL 4 sides.
+  * ALL grid, flex, and list gaps (.home-wrap, .stats-grid, .infographic-grid,
+    .pillars-grid, .workflow-steps, .cards-stack, .feat-grid, .faq-grid,
+    .shots-grid, .app-grid, .step-list): EXACT 20px (horizontal AND vertical).
+  * ALL vertical block margins (.section-card, .doc-section, .doc-card .guide-details,
+    .info-note-box.has-actions, .article-svg-wrap, .article-cmp-wrap, .workflow-title,
+    .section-card h2, .app-grid, .sub-nav, .page-title-block, .doc-lead): EXACT 20px.
+  * Inner small text-only cards (.stat-card, .ig-card, .pillar-card, .wf-step,
+    .feat-item, .step-item, .info-note-box): compact 16px 16px 13px 16px.
+  * UNIFORM CARD HEIGHT (desktop >=781px): .app-teaser-card, .post-teaser-card, and
+    .info-note-box.has-actions ALL share EXACT min-height 240px, padding 20px ALL 4 sides,
+    flex column with .teaser-actions pinned to bottom (margin-top auto).
+    .app-teaser-card: align-items stretch, gap 20px, .app-teaser-media min-height 200px
+    (img max-height 176px) so 20 + 200 + 20 = 240px EXACT!
+  * Button rows (.teaser-actions, .hero-actions, .actions): EXACT gap 16px between buttons.
+  * Footer height: 56px | support FAB: right 24px, bottom 80px (24px above footer).
+- Mobile (max-width 780px): EXACT 16px EVERYWHERE (outer padding, card padding,
+  gaps, step-list, floating widgets, cookie banner), min-height 0 on teaser/CTA cards.
 
 4. HEADER, MOBILE DRAWER, SEARCH, COOKIE & SUPPORT
 - Desktop header: centered brand (clean IceUmbraLogo.png 38px + bold sans wordmark 36px),
@@ -75,8 +85,9 @@ MANDATORY RULE FOR EVERY ASSISTANT (READ BEFORE ANY DESIGN/CODE CHANGE):
 - SHOWN on: all app pages, all blog articles, contact, donate, about, privacy tabs.
 - HIDDEN on: home, apps list, mini-blog list tabs (.iu-views-bar.is-hidden { display: none; })
   and 404.html.
-- Visual style: transparent pill (background: transparent), 1px solid var(--border),
-  border-radius 999px, height 26px / padding 0 9px (desktop), 25px / 0 8px (mobile),
+- Visual style: SOLID PURE WHITE pill (background: #ffffff, NO diamond grid inside,
+  matching header & cards), 1px solid var(--border), border-radius 999px,
+  height 26px / padding 0 9px (desktop), 25px / 0 8px (mobile),
   blue digits AND blue eye icon (--accent-dark, #1964b8), tabular-nums.
 - Logic: atomic server increment +1 on EVERY page load/refresh/tab open
   (NO localStorage cooldown, matching Equilibrium blog behavior).
@@ -3158,7 +3169,7 @@ MANDATORY RULE FOR EVERY ASSISTANT (READ BEFORE ANY DESIGN/CODE CHANGE):
   padding: 0 9px;
   border: 1px solid var(--border, #dcdcd9);
   border-radius: 999px;
-  background: transparent;
+  background: #ffffff;
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -3211,4 +3222,164 @@ body.page-home main {
 }
 .iu-views-bar.is-hidden {
   display: none !important;
+}
+
+/* ============================================================
+   ЗОЛОТОЙ СТАНДАРТ ОТСТУПОВ 20px (ПК) / 16px (МОБ) + ВЫСОТА 240px
+   ============================================================ */
+.iu-page-views {
+  background: #ffffff !important;
+}
+.teaser-actions,
+.hero-actions,
+.actions {
+  gap: 16px !important;
+}
+.post-teaser-card .teaser-actions,
+.app-teaser-body .teaser-actions,
+.info-note-box.has-actions .teaser-actions {
+  margin-bottom: 0 !important;
+}
+@media (min-width: 781px) {
+  /* Единые 20px промежутки между ВСЕМИ карточками, сетками и шагами */
+  .home-wrap,
+  .stats-grid,
+  .infographic-grid,
+  .pillars-grid,
+  .workflow-steps,
+  .cards-stack,
+  .feat-grid,
+  .faq-grid,
+  .shots-grid,
+  .app-grid,
+  .step-list {
+    gap: 20px !important;
+  }
+
+  /* Единые 20px внутренние отступы во ВСЕХ основных карточках и контейнерах */
+  .hero-card,
+  .workflow-card,
+  .center-card,
+  .doc-card,
+  .section-card,
+  .app-teaser-card,
+  .post-teaser-card,
+  .card-404,
+  .info-note-box.has-actions {
+    padding: 20px !important;
+  }
+  .hero-card {
+    gap: 20px !important;
+  }
+  .info-card .card-body {
+    padding: 20px !important;
+  }
+  .info-card .downloads-title,
+  .info-card .dl-row {
+    padding: 14px 20px !important;
+  }
+  .info-card .card-note {
+    padding: 14px 20px 20px !important;
+  }
+
+  /* Единые 20px вертикальные интервалы между ВСЕМИ секциями, шагами, графиками и FAQ */
+  .workflow-title,
+  .section-card,
+  .section-card h2,
+  .doc-section,
+  .doc-lead,
+  .app-grid,
+  .sub-nav,
+  .page-title-block,
+  .info-note-box.has-actions {
+    margin-bottom: 20px !important;
+  }
+  .section-card:last-child,
+  .doc-section:last-child,
+  .step-list {
+    margin-bottom: 0 !important;
+  }
+  .doc-section .feat-grid,
+  .doc-section .step-list,
+  .doc-card .guide-details {
+    margin-top: 20px !important;
+  }
+  .article-svg-wrap,
+  .article-cmp-wrap {
+    margin: 20px 0 !important;
+  }
+  .iu-views-bar {
+    margin-bottom: 20px !important;
+  }
+
+  /* Единая высота 240px и выравнивание кнопок на ПК */
+  .app-teaser-card,
+  .post-teaser-card,
+  .info-note-box.has-actions {
+    min-height: 240px !important;
+  }
+  .app-teaser-card {
+    align-items: stretch !important;
+    gap: 20px !important;
+  }
+  .app-teaser-media {
+    height: auto !important;
+    min-height: 200px !important;
+    align-self: stretch !important;
+  }
+  .app-teaser-media img {
+    max-height: 176px !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+  .app-teaser-body,
+  .post-teaser-card,
+  .info-note-box.has-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .app-teaser-body {
+    align-self: stretch !important;
+  }
+  .app-teaser-body .teaser-actions,
+  .post-teaser-card .teaser-actions,
+  .info-note-box.has-actions .teaser-actions {
+    margin-top: auto !important;
+    padding-top: 4px !important;
+  }
+  .info-note-box.has-actions > p {
+    margin-bottom: 16px !important;
+  }
+  .info-note-box.has-actions .teaser-actions {
+    padding-top: 0 !important;
+  }
+}
+@media (max-width: 780px) {
+  .app-teaser-card,
+  .post-teaser-card,
+  .info-note-box.has-actions {
+    min-height: 0 !important;
+    padding: 16px !important;
+  }
+  .app-teaser-card {
+    gap: 16px !important;
+  }
+  .app-teaser-media {
+    height: 186px !important;
+  }
+  .app-teaser-body .teaser-actions,
+  .post-teaser-card .teaser-actions {
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+  }
+  .info-note-box.has-actions .teaser-actions {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  .iu-views-bar {
+    margin-bottom: 16px !important;
+  }
 }
