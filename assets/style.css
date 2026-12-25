@@ -1,25 +1,43 @@
 /*
 ==============================================================================
-ICEUMBRA DESIGN SYSTEM PASSPORT (SINGLE SOURCE OF TRUTH)
-Keep this file clean, balanced, and updated whenever design rules change.
-IMPORTANT FOR ANY ASSISTANT:
-- The site owner does not edit code manually. Always provide ready-to-paste
-  Terminal Python scripts with assert checks, and guide step by step.
-- Mirror EVERY new app/article in RU (root), UK (/uk/), and EN (/en/).
-- After ANY change to assets/style.css or assets/site.js, bump ?v= on ALL
-  HTML files so browsers and phones never serve stale cache.
+ICEUMBRA DESIGN SYSTEM PASSPORT (SINGLE SOURCE OF TRUTH - 100% MANDATORY)
+==============================================================================
+MANDATORY RULE FOR EVERY ASSISTANT (READ BEFORE ANY DESIGN/CODE CHANGE):
+1. BEFORE changing ANY layout, width, spacing, color, font, button, card,
+   badge, counter, header, footer, article, or app page: READ this entire
+   Passport and check every rule below so the whole site stays 100% uniform.
+2. AFTER ANY design change (even 1-2px): UPDATE the matching rule right here
+   inside this Passport so it NEVER drifts out of sync with the actual site.
+3. Verify ALL pages on BOTH desktop (>=781px) and mobile (<=780px), mirror
+   every new app/article in RU (root), UK (/uk/), and EN (/en/), and bump
+   ?v= on changed assets/style.css or assets/site.js across ALL HTML files.
+4. The site owner does not edit code manually. Always provide ready-to-paste
+   Terminal Python scripts with assert checks and guide step by step.
 
-1. COLOR PALETTE & SVG TOKENS
-- Page bg: #fbfbfa | Surface: #ffffff | Text: #222326 | Muted: #64686f
+1. GLOBAL PAGE WIDTH & ANTI-JUMP GEOMETRY (STRICTLY UNIFORM EVERYWHERE)
+- html { scrollbar-gutter: stable; }  (zero horizontal shift on scrollbars)
+- ALL pages & tabs (home, contact, apps list, mini-blog list, about, privacy,
+  ALL app pages, ALL blog articles):
+    <main> max-width: 1060px (1020px inner content width on desktop with 20px side padding).
+- ALL wide content stacks (.cards-stack, .doc-card, .catalog-note,
+  body.page-guide main): width 100%, max-width 100% inside the 1060px <main>.
+  NEVER shrink articles or lists to 820px/880px.
+- Compact dialog cards (.center-card on Contact & Donate, .card-404 on 404):
+  centered nicely inside the exact same 1060px <main> (max-width 490px / 520px).
+- Header (.top-inner, .tabs-bar) and Footer (.footer-inner): max-width 1060px.
+
+2. COLOR PALETTE & SVG TOKENS
+- Page bg: #fbfbfa (subtle diamond SVG pattern) | Surface: #ffffff
+- Text: #222326 | Muted: #64686f
 - Borders: #dcdcd9 (--border), #e7e7e4 (--border-soft)
 - Primary accent: #2781df (--accent), #1964b8 (--accent-dark), #eef5fc (--accent-soft)
 - Green (success/free/best): #1f9d5f (--green), #15803d text, #bbf7d0 border
 - SVG semantic accents: #c5def7 soft blue border, #d5e1ee neutral border,
   #e0a526 amber (#b45309 text, #fde68a border), #dc3e44 red (#b91c1c text, #fecaca border)
 
-2. EXACT SPACING SCALE (MILLIMETER STANDARD)
+3. EXACT SPACING SCALE (MILLIMETER STANDARD)
 - Desktop (min-width 781px):
-  main padding: 32px 20px | grid and card gaps: 20px | main card padding: 24px
+  main padding: 32px 20px | grid and card gaps: 20px | .step-list gap: 16px
   text-only inner cards (.feat-item, .step-item, .info-note-box): 16px 16px 13px 16px
   STRICT RULE (100% mandatory, ZERO exceptions, desktop AND mobile):
   - EVERY card containing buttons (.hero-card, .center-card, .app-teaser-card,
@@ -29,48 +47,62 @@ IMPORTANT FOR ANY ASSISTANT:
   FAQ accordions inside .doc-card: margin-top 16px | footer height: 56px
   support FAB: right 24px, bottom 80px (24px above footer)
 - Mobile (max-width 780px):
-  exact 16px EVERYWHERE (outer padding, card padding, gaps, floating widgets)
+  exact 16px EVERYWHERE (outer padding, card padding, gaps, floating widgets, cookie banner)
 
-3. CARDS, BUTTONS & LOGOS
+4. HEADER, MOBILE DRAWER, SEARCH, COOKIE & SUPPORT
+- Desktop header: centered brand (clean IceUmbraLogo.png 38px + bold sans wordmark 36px),
+  top-right RU | UK | EN links, centered icon navigation tabs + search button.
+- Mobile header (<=780px): 3-column grid (44px menu | centered brand | 44px search),
+  slide-out left drawer (.mob-drawer) with centered language switcher at bottom.
+- IceUmbraLogo.png: clean, NO border, NO ring, NO glow.
+- System font stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif.
+- Cookie banner: bottom-left (desktop) / 16px edges (mobile); lifts support FAB cleanly when visible.
+
+5. CARDS, BUTTONS & BADGES
 - ALL cards: border-radius 10px, 1px solid var(--border), var(--shadow), pure white.
   NO blue decorative top/left stripes. NO hover jump, lift, or border highlight.
 - ALL buttons (.btn-primary, .btn-secondary, .msg-btn, .sp-submit, .ck-btn-accept,
   .back-link, .copy-pill, .pg-btn): height 40px, border-radius 8px, soft 2px
   outline on hover, NO hover jump.
-- IceUmbraLogo.png: clean, NO border, NO ring, NO glow.
-- System font stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif.
+- ALL badges & tags (.blog-post-tags + .blog-tag, .teaser-badges + .teaser-badge):
+  padding 3px 10px, font-size 11px, font-weight 700, line-height 1.3,
+  border-radius 999px, gap 8px, 12px margin to heading.
 
-4. MINI-BLOG ARTICLE STANDARD (USE FOR ALL FUTURE ARTICLES)
-- Shell source: clone info/install-macos/index.html (RU), uk/info/install-macos/index.html (UK),
+6. PAGE VIEW COUNTER (.iu-page-views)
+- Backend: Firebase RTDB branch iceumbra/pages/views/<slug> (strictly lowercase,
+  matching equilibrium; separate branch, zero overlap).
+- Shared across RU / UK / EN for the same page/tab.
+- SHOWN on: all app pages, all blog articles, contact, donate, about, privacy tabs.
+- HIDDEN on: home, apps list, mini-blog list tabs (.iu-views-bar.is-hidden { display: none; })
+  and 404.html.
+- Visual style: transparent pill (background: transparent), 1px solid var(--border),
+  border-radius 999px, height 26px / padding 0 9px (desktop), 25px / 0 8px (mobile),
+  blue digits AND blue eye icon (--accent-dark, #1964b8), tabular-nums.
+- Logic: atomic server increment +1 on EVERY page load/refresh/tab open
+  (NO localStorage cooldown, matching Equilibrium blog behavior).
+
+7. MINI-BLOG ARTICLE & SYNC STANDARD
+- Clone info/install-macos/index.html (RU), uk/info/install-macos/index.html (UK),
   en/info/install-macos/index.html (EN). Folder: info/<slug>/index.html (+ uk/ and en/).
 - NO .article-footer-nav block below articles. End cleanly with the last .guide-details FAQ.
-- Use ONLY unified CSS classes below (NO inline padding/margin overrides inside articles):
-  .blog-post-tags + .blog-tag (100% unified with .teaser-badges + .teaser-badge:
-    padding 3px 10px, font-size 11px, font-weight 700, line-height 1.3, gap 8px, 12px to heading)
-  h1, .blog-post-intro, .doc-section, h2
-  .ig-visual.article-svg-wrap  (vector SVG in IceUmbra palette, crisp vector lines)
-  .feat-grid + .feat-item      (feature/risk cards)
-  .ig-visual.article-cmp-wrap  + .cmp-chart (.is-green, .is-other-1, .is-other-2, .is-dim)
-  .step-list + .step-item + .step-num + .step-content
-  .info-note-box.has-actions   (CTA box: 24px desktop / 16px mobile ALL 4 sides, 16px before .teaser-actions)
-  details.guide-details        (FAQ accordion, automatic 16px vertical spacing)
+- Use ONLY unified CSS classes (NO inline padding/margin overrides inside articles):
+  .blog-post-tags + .blog-tag, h1, .blog-post-intro, .doc-section, h2,
+  .ig-visual.article-svg-wrap, .feat-grid + .feat-item,
+  .ig-visual.article-cmp-wrap + .cmp-chart (.is-green, .is-other-1, .is-other-2, .is-dim),
+  .step-list + .step-item + .step-num + .step-content,
+  .info-note-box.has-actions, details.guide-details.
 - Sync on every new article or app:
   (a) teaser card in index.html, uk/index.html, en/index.html (#posts-list or #apps-list)
-  (b) IU_SEARCH_INDEX in assets/site.js (ru, uk, en)
+  (b) IU_SEARCH_INDEX in assets/site.js (ru, uk, en, 2-space base indent)
   (c) sitemap.xml (all 3 languages + x-default pointing to /en/)
   (d) JSON-LD (Article or SoftwareApplication + FAQPage + BreadcrumbList)
   (e) bump ?v= on changed CSS/JS across ALL HTML files
-- Uniform page width: ALL pages & tabs use main max-width 1060px (1020px inner)
-  with scrollbar-gutter: stable so nothing jumps horizontally on desktop/mobile.
-  .cards-stack, .doc-card, and body.page-guide main are strictly full container width.
-- View counter (.iu-page-views): injected by assets/site.js via Firebase RTDB
-  branch iceumbra/pages/views/<slug> (lowercase, matching equilibrium).
-  SHOWN on: app pages, blog articles, contact, donate, about, privacy.
-  HIDDEN on: home, apps list, mini-blog list tabs (no empty top gap).
 
-5. CLEAN URLS & TEXT CLEANLINESS
+8. CLEAN URLS, PRIVACY & CHARACTER CLEANLINESS
 - Internal links use clean trailing-slash relative URLs (./, ../, ../../, harmony/, info/<slug>/).
   NEVER include index.html in internal href attributes or IU_SEARCH_INDEX.
+- localStorage keeps ONLY 2 keys: iceumbra_lang and iceumbra_cookie_consent.
+  Privacy Policy (3.2 & 5.2) must always match actual code on RU, UK, EN.
 - Strictly FORBIDDEN in visible text, HTML, CSS, JS, JSON-LD, README:
   em dash (U+2014), en dash (U+2013), middle dot (U+00B7), text arrow hyphen+angle.
   Use only standard short hyphen (-).
@@ -3120,11 +3152,17 @@ IMPORTANT FOR ANY ASSISTANT:
 .iu-page-views {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  font-size: 12.5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border, #dcdcd9);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
-  color: var(--text, #222326);
+  color: var(--accent-dark, #1964b8);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
@@ -3136,8 +3174,8 @@ IMPORTANT FOR ANY ASSISTANT:
   opacity: 1;
 }
 .iu-page-views svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   display: block;
   color: var(--accent-dark, #1964b8);
   flex-shrink: 0;
@@ -3147,7 +3185,9 @@ IMPORTANT FOR ANY ASSISTANT:
     margin-bottom: 10px;
   }
   .iu-page-views {
-    font-size: 12px;
+    height: 25px;
+    padding: 0 8px;
+    font-size: 11.5px;
   }
 }
 

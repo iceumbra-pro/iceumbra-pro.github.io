@@ -1,4 +1,8 @@
-/* IceUmbra shared scripts */
+/* IceUmbra shared scripts
+ * IMPORTANT FOR ANY ASSISTANT: Before/after ANY design or UI change,
+ * read & update the DESIGN SYSTEM PASSPORT at the top of assets/style.css,
+ * verify 100% uniformity across ALL pages (desktop & mobile), and bump ?v=.
+ */
 (function() {
   "use strict";
 
@@ -745,7 +749,6 @@
 
   // Page view counter (Firebase RTDB branch: IceUmbra/pages/views/<slug>)
   var IU_VIEWS_DB = "https://my-sites-555-default-rtdb.europe-west1.firebasedatabase.app/iceumbra/pages/views/";
-  var IU_VIEWS_COOLDOWN_MS = 60 * 60 * 1000;
   var iuViewsSeq = 0;
   var iuViewsInFlight = {};
   var IU_VIEWS_HIDDEN_TABS = { home: true, apps: true, info: true };
@@ -844,20 +847,13 @@
 
     var mySeq = ++iuViewsSeq;
     var url = IU_VIEWS_DB + encodeURIComponent(key) + ".json";
-    var storeKey = "iu_view_" + key;
-    var shouldInc = true;
-    try {
-      var lastTs = parseInt(localStorage.getItem(storeKey) || "0", 10);
-      if (lastTs && (Date.now() - lastTs) < IU_VIEWS_COOLDOWN_MS) {
-        shouldInc = false;
-      }
-    } catch (_) {}
-
-    if (shouldInc && iuViewsInFlight[key]) return;
-    if (shouldInc) iuViewsInFlight[key] = true;
-    var opts = shouldInc
-      ? { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ".sv": { "increment": 1 } }) }
-      : { method: "GET" };
+    if (iuViewsInFlight[key]) return;
+    iuViewsInFlight[key] = true;
+    var opts = {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ".sv": { "increment": 1 } })
+    };
 
     fetch(url, opts)
       .then(function(res) {
@@ -867,9 +863,6 @@
       .then(function(val) {
         if (mySeq !== iuViewsSeq) return;
         var count = (typeof val === "number" && isFinite(val) && val >= 0) ? Math.floor(val) : 0;
-        if (shouldInc) {
-          try { localStorage.setItem(storeKey, String(Date.now())); } catch (_) {}
-        }
         numEl.textContent = iuFormatViews(count);
         badge.setAttribute("aria-label", iuViewsLabel() + ": " + count);
         badge.setAttribute("title", iuViewsLabel() + ": " + count);
@@ -879,7 +872,7 @@
         // Silently stay hidden on network failure or offline view
       })
       .finally(function() {
-        if (shouldInc) delete iuViewsInFlight[key];
+        delete iuViewsInFlight[key];
       });
   }
 
