@@ -49,11 +49,14 @@ MANDATORY RULE FOR EVERY ASSISTANT (READ BEFORE ANY DESIGN/CODE CHANGE):
     .section-card h2, .app-grid, .sub-nav, .page-title-block, .doc-lead): EXACT 20px.
   * Inner small text-only cards (.stat-card, .ig-card, .pillar-card, .wf-step,
     .feat-item, .step-item, .info-note-box): compact 16px 16px 13px 16px.
-  * UNIFORM CARD HEIGHT (desktop >=781px): .app-teaser-card, .post-teaser-card, and
-    .info-note-box.has-actions ALL share EXACT min-height 240px, padding 20px ALL 4 sides,
-    flex column with .teaser-actions pinned to bottom (margin-top auto).
+  * UNIFORM CARD HEIGHT (desktop >=781px): .app-teaser-card and .post-teaser-card
+    share EXACT min-height 240px, padding 20px ALL 4 sides, flex column with
+    .teaser-actions pinned to bottom (margin-top auto).
     .app-teaser-card: align-items stretch, gap 20px, .app-teaser-media min-height 200px
     (img max-height 176px) so 20 + 200 + 20 = 240px EXACT!
+  * Article CTA box (.info-note-box.has-actions): NATURAL AUTO height (min-height 0,
+    NO forced 240px and NO empty middle gap!), padding 20px ALL 4 sides (desktop) /
+    16px (mobile), 16px from text to buttons, 16px between buttons.
   * Button rows (.teaser-actions, .hero-actions, .actions): EXACT gap 16px between buttons.
   * Footer height: 56px | support FAB: right 24px, bottom 80px (24px above footer).
 - Mobile (max-width 780px): EXACT 16px EVERYWHERE (outer padding, card padding,
@@ -3312,11 +3315,13 @@ body.page-home main {
     margin-bottom: 20px !important;
   }
 
-  /* Единая высота 240px и выравнивание кнопок на ПК */
+  /* Единая высота 240px для карточек каталога и блога; рамка CTA в статьях - автовысота */
   .app-teaser-card,
-  .post-teaser-card,
-  .info-note-box.has-actions {
+  .post-teaser-card {
     min-height: 240px !important;
+  }
+  .info-note-box.has-actions {
+    min-height: 0 !important;
   }
   .app-teaser-card {
     align-items: stretch !important;
@@ -3345,8 +3350,7 @@ body.page-home main {
     align-self: stretch !important;
   }
   .app-teaser-body .teaser-actions,
-  .post-teaser-card .teaser-actions,
-  .info-note-box.has-actions .teaser-actions {
+  .post-teaser-card .teaser-actions {
     margin-top: auto !important;
     padding-top: 4px !important;
   }
@@ -3354,6 +3358,7 @@ body.page-home main {
     margin-bottom: 16px !important;
   }
   .info-note-box.has-actions .teaser-actions {
+    margin-top: 0 !important;
     padding-top: 0 !important;
   }
 }

@@ -747,7 +747,7 @@
     try { localStorage.setItem("iceumbra_lang", getLang()); } catch (_) {}
   }
 
-  // Page view counter (Firebase RTDB branch: IceUmbra/pages/views/<slug>)
+  // Page view counter (Firebase RTDB branch: iceumbra/pages/views/<slug>)
   var IU_VIEWS_DB = "https://my-sites-555-default-rtdb.europe-west1.firebasedatabase.app/iceumbra/pages/views/";
   var iuViewsSeq = 0;
   var iuViewsInFlight = {};
