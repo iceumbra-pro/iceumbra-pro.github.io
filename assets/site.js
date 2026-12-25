@@ -14,250 +14,250 @@
   const TABS = ["home", "contact", "apps", "info", "donate", "about", "privacy"];
 
   const IU_SEARCH_INDEX = {
-  "ru": [
-    {
-      "tab": "home",
-      "title": "Главная - IceUmbra",
-      "desc": "Более 15 лет опыта в создании и тестировании ПО, open-source и macOS.",
-      "kw": "iceumbra главная опыт open-source swift swiftui appkit electron вес"
-    },
-    {
-      "tab": "contact",
-      "title": "Контакты и обратная связь",
-      "desc": "Почта infiniti.enterprise@outlook.com, YouTube, GitHub Issues и форма.",
-      "kw": "контакты почта email youtube github issues написать сообщение поддержка ошибка"
-    },
-    {
-      "tab": "apps",
-      "url": "harmony/",
-      "title": "Гармония (Harmony) - аудиоплеер для macOS",
-      "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT-анализаторов, 3 темы, 1.04 МБ.",
-      "kw": "гармония harmony плеер музыка аудио mp3 flac alac wav m3u8 fft анализатор темы скачать dmg 1.04"
-    },
-    {
-      "tab": "apps",
-      "url": "dashboard/",
-      "title": "Приборная панель (Dashboard) - аналог Conky для macOS",
-      "desc": "Системный монитор и виджет: CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.",
-      "kw": "приборная панель dashboard conky системный монитор виджет cpu температура вентилятор ram swap диск сеть батарея uptime"
-    },
-    {
-      "tab": "apps",
-      "url": "catcleaner/",
-      "title": "CatCleaner - альтернатива AppCleaner для macOS",
-      "desc": "Полное и безопасное удаление программ, кэша, контейнеров и хвостов. 2 режима, 1.98 МБ.",
-      "kw": "catcleaner appcleaner freemacsoft альтернатива аналог замена деинсталлятор удалить программу кэш хвосты контейнеры котик"
-    },
-    {
-      "tab": "apps",
-      "url": "holiday-forest/",
-      "title": "Праздничный лес (Holiday Forest) - живые обои и заставка",
-      "desc": "Новогодний мультик-сказка с сюжетом и пасхалками для всей семьи. GNU AGPLv3, 1.83 МБ.",
-      "kw": "праздничный лес holiday forest живые обои новогодние рождество заставка ёлка снег дед мороз нло пасхалки мультик сказка open source agplv3"
-    },
-    {
-      "tab": "info",
-      "url": "info/install-macos/",
-      "title": "Как установить и запустить приложения на macOS",
-      "desc": "Пошаговая инструкция: .dmg, Программы, Всё равно открыть, проверка SHA-256.",
-      "kw": "инструкция установка первый запуск gatekeeper не открывается всё равно открыть безопасность applications dmg sha-256 shasum мини-блог"
-    },
-    {
-      "tab": "info",
-      "url": "info/uninstall-apps-mac/",
-      "title": "Удаление программ на Mac: сравнение с AppCleaner и CatCleaner",
-      "desc": "Полное удаление программ, кэша, контейнеров и хвостов на macOS 13+. Почему CatCleaner лучше AppCleaner.",
-      "kw": "удаление программ mac macos appcleaner аналог альтернатива замена хвосты кэш контейнеры деинсталлятор catcleaner удалить приложение"
-    },
-    {
-      "tab": "info",
-      "url": "info/macbook-temperature-overheating/",
-      "title": "Температура и перегрев MacBook: аналог Conky (Dashboard)",
-      "desc": "Нормальные температуры MacBook, опасности перегрева и контроль датчиков в бесплатном Dashboard (0.75 МБ).",
-      "kw": "температура macbook перегрев опасность троттлинг процессор вентилятор батарея conky linux аналог системный монитор виджет dashboard приборная панель"
-    },
-    {
-      "tab": "donate",
-      "title": "Поддержать проект финансово (PayPal)",
-      "desc": "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.",
-      "kw": "поддержать финансово донат paypal спасибо помощь"
-    },
-    {
-      "tab": "about",
-      "title": "Информация о проекте IceUmbra",
-      "desc": "История с Windows (25+ лет), Linux и macOS (15+ лет), Freeware и GNU AGPLv3.",
-      "kw": "информация о проекте история windows linux macos лицензия agplv3 freeware закрытый открытый код"
-    },
-    {
-      "tab": "privacy",
-      "title": "Политика конфиденциальности",
-      "desc": "Форма обратной связи, cookie и Google Analytics 4 с согласия, отсутствие рекламы.",
-      "kw": "конфиденциальность политика персональные данные cookie localstorage google analytics согласие"
-    }
-  ],
-  "uk": [
-    {
-      "tab": "home",
-      "title": "Головна - IceUmbra",
-      "desc": "Понад 15 років досвіду у створенні й тестуванні ПЗ, open-source та macOS.",
-      "kw": "iceumbra головна досвід open-source swift swiftui appkit electron вага"
-    },
-    {
-      "tab": "contact",
-      "title": "Контакти та зворотний зв'язок",
-      "desc": "Пошта infiniti.enterprise@outlook.com, YouTube, GitHub Issues та форма.",
-      "kw": "контакти пошта email youtube github issues написати повідомлення підтримка помилка"
-    },
-    {
-      "tab": "apps",
-      "url": "harmony/",
-      "title": "Гармонія (Harmony) - аудіоплеєр для macOS",
-      "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT-аналізаторів, 3 теми, 1.04 МБ.",
-      "kw": "гармонія harmony плеєр музика аудіо mp3 flac alac wav m3u8 fft аналізатор теми завантажити dmg 1.04"
-    },
-    {
-      "tab": "apps",
-      "url": "dashboard/",
-      "title": "Приладова панель (Dashboard) - аналог Conky для macOS",
-      "desc": "Системний монітор і віджет: CPU, температура, RAM, диск, мережа, батарея, 0.75 МБ.",
-      "kw": "приладова панель dashboard conky системний монітор віджет cpu температура вентилятор ram swap диск мережа батарея uptime"
-    },
-    {
-      "tab": "apps",
-      "url": "catcleaner/",
-      "title": "CatCleaner - альтернатива AppCleaner для macOS",
-      "desc": "Повне та безпечне видалення програм, кешу, контейнерів і залишків. 2 режими, 1.98 МБ.",
-      "kw": "catcleaner appcleaner freemacsoft альтернатива аналог заміна деінсталятор видалити програму кеш залишки контейнери котик"
-    },
-    {
-      "tab": "apps",
-      "url": "holiday-forest/",
-      "title": "Святковий ліс (Holiday Forest) - живі шпалери й заставка",
-      "desc": "Новорічний мультик-казка із сюжетом і пасхалками для всієї родини. GNU AGPLv3, 1.83 МБ.",
-      "kw": "святковий ліс holiday forest живі шпалери новорічні різдво заставка ялинка сніг дід мороз нло пасхалки мультик казка open source agplv3"
-    },
-    {
-      "tab": "info",
-      "url": "info/install-macos/",
-      "title": "Як встановити й запустити додатки на macOS",
-      "desc": "Покрокова інструкція: .dmg, Програми, Все одно відкрити, перевірка SHA-256.",
-      "kw": "інструкція встановлення перший запуск gatekeeper не відкривається все одно відкрити безпека applications dmg sha-256 shasum міні-блог"
-    },
-    {
-      "tab": "info",
-      "url": "info/uninstall-apps-mac/",
-      "title": "Видалення програм на Mac: порівняння з AppCleaner і CatCleaner",
-      "desc": "Повне видалення програм, кешу, контейнерів і залишків на macOS 13+. Чому CatCleaner кращий за AppCleaner.",
-      "kw": "видалення програм mac macos appcleaner аналог альтернатива заміна залишки кеш контейнери деінсталятор catcleaner видалити додаток"
-    },
-    {
-      "tab": "info",
-      "url": "info/macbook-temperature-overheating/",
-      "title": "Температура й перегрів MacBook: аналог Conky (Dashboard)",
-      "desc": "Нормальні температури MacBook, небезпеки перегріву й контроль датчиків у безкоштовному Dashboard (0.75 МБ).",
-      "kw": "температура macbook перегрів небезпека тротлінг процесор вентилятор батарея conky linux аналог системний монітор віджет dashboard приладова панель"
-    },
-    {
-      "tab": "donate",
-      "title": "Підтримати проєкт фінансово (PayPal)",
-      "desc": "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.",
-      "kw": "підтримати фінансово донат paypal дякую допомога"
-    },
-    {
-      "tab": "about",
-      "title": "Інформація про проєкт IceUmbra",
-      "desc": "Історія з Windows (25+ років), Linux і macOS (15+ років), Freeware та GNU AGPLv3.",
-      "kw": "інформація про проєкт історія windows linux macos ліцензія agplv3 freeware закритий відкритий код"
-    },
-    {
-      "tab": "privacy",
-      "title": "Політика конфіденційності",
-      "desc": "Форма зворотного зв'язку, cookie та Google Analytics 4 за згодою, відсутність реклами.",
-      "kw": "конфіденційність політика персональні дані cookie localstorage google analytics згода"
-    }
-  ],
-  "en": [
-    {
-      "tab": "home",
-      "title": "Home - IceUmbra",
-      "desc": "Over 15 years creating & testing software, open-source & native macOS apps.",
-      "kw": "iceumbra home experience open-source swift swiftui appkit electron weight"
-    },
-    {
-      "tab": "contact",
-      "title": "Contact & Feedback",
-      "desc": "Email infiniti.enterprise@outlook.com, YouTube, GitHub Issues, and form.",
-      "kw": "contact email youtube github issues message support bug feedback"
-    },
-    {
-      "tab": "apps",
-      "url": "harmony/",
-      "title": "Harmony - Native Audio Player for macOS",
-      "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT visualizers, 3 themes, 1.04 MB.",
-      "kw": "harmony audio music player mp3 flac alac wav m3u8 fft visualizer themes download dmg 1.04"
-    },
-    {
-      "tab": "apps",
-      "url": "dashboard/",
-      "title": "Dashboard - Conky Alternative for macOS",
-      "desc": "System monitor widget: CPU, temperature, RAM, disk, network, battery, 0.75 MB.",
-      "kw": "dashboard conky alternative system monitor widget cpu temperature fan ram swap disk network battery uptime"
-    },
-    {
-      "tab": "apps",
-      "url": "catcleaner/",
-      "title": "CatCleaner - AppCleaner Alternative for macOS",
-      "desc": "Completely and safely uninstall apps, caches, containers, and leftover files. 1.98 MB.",
-      "kw": "catcleaner appcleaner freemacsoft alternative uninstaller remove apps cache leftovers containers cat"
-    },
-    {
-      "tab": "apps",
-      "url": "holiday-forest/",
-      "title": "Holiday Forest - Animated Christmas Wallpaper & Screensaver",
-      "desc": "Winter fairy-tale cartoon with storyline & easter eggs for the whole family. GNU AGPLv3, 1.83 MB.",
-      "kw": "holiday forest live wallpaper christmas animated cartoon screensaver tree snow santa ufo easter eggs open source agplv3"
-    },
-    {
-      "tab": "info",
-      "url": "info/install-macos/",
-      "title": "How to Install & Launch IceUmbra Apps on macOS",
-      "desc": "Step-by-step guide: .dmg, Applications, Open Anyway, SHA-256 verification.",
-      "kw": "guide install first launch gatekeeper open anyway security applications dmg sha-256 shasum mini-blog"
-    },
-    {
-      "tab": "info",
-      "url": "info/uninstall-apps-mac/",
-      "title": "Uninstall Apps on Mac: AppCleaner vs CatCleaner",
-      "desc": "Completely remove apps, caches, containers, and leftover files on macOS 13+. Why CatCleaner stands out.",
-      "kw": "uninstall apps mac macos appcleaner alternative replacement uninstaller delete cache containers leftovers catcleaner"
-    },
-    {
-      "tab": "info",
-      "url": "info/macbook-temperature-overheating/",
-      "title": "MacBook Temperature & Overheating: Conky Alternative (Dashboard)",
-      "desc": "Normal MacBook temps, overheating risks, and live sensor tracking with free Dashboard (0.75 MB).",
-      "kw": "macbook temperature overheating danger throttling cpu fan battery conky linux alternative system monitor widget dashboard"
-    },
-    {
-      "tab": "donate",
-      "title": "Support Financially (PayPal)",
-      "desc": "One-click copy for PayPal address infiniti.enterprise@outlook.com.",
-      "kw": "donate support financially paypal help thanks"
-    },
-    {
-      "tab": "about",
-      "title": "About the IceUmbra Project",
-      "desc": "25+ years since Windows, Linux & macOS (15+ years), Freeware & GNU AGPLv3.",
-      "kw": "about project history windows linux macos license agplv3 freeware closed open source"
-    },
-    {
-      "tab": "privacy",
-      "title": "Privacy Policy",
-      "desc": "Feedback form, cookies & opt-in Google Analytics 4, no advertising.",
-      "kw": "privacy policy personal data cookie localstorage google analytics consent"
-    }
-  ]
-};
+    "ru": [
+      {
+        "tab": "home",
+        "title": "Главная - IceUmbra",
+        "desc": "Более 15 лет опыта в создании и тестировании ПО, open-source и macOS.",
+        "kw": "iceumbra главная опыт open-source swift swiftui appkit electron вес"
+      },
+      {
+        "tab": "contact",
+        "title": "Контакты и обратная связь",
+        "desc": "Почта infiniti.enterprise@outlook.com, YouTube, GitHub Issues и форма.",
+        "kw": "контакты почта email youtube github issues написать сообщение поддержка ошибка"
+      },
+      {
+        "tab": "apps",
+        "url": "harmony/",
+        "title": "Гармония (Harmony) - аудиоплеер для macOS",
+        "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT-анализаторов, 3 темы, 1.04 МБ.",
+        "kw": "гармония harmony плеер музыка аудио mp3 flac alac wav m3u8 fft анализатор темы скачать dmg 1.04"
+      },
+      {
+        "tab": "apps",
+        "url": "dashboard/",
+        "title": "Приборная панель (Dashboard) - аналог Conky для macOS",
+        "desc": "Системный монитор и виджет: CPU, температура, RAM, диск, сеть, батарея, 0.75 МБ.",
+        "kw": "приборная панель dashboard conky системный монитор виджет cpu температура вентилятор ram swap диск сеть батарея uptime"
+      },
+      {
+        "tab": "apps",
+        "url": "catcleaner/",
+        "title": "CatCleaner - альтернатива AppCleaner для macOS",
+        "desc": "Полное и безопасное удаление программ, кэша, контейнеров и хвостов. 2 режима, 1.98 МБ.",
+        "kw": "catcleaner appcleaner freemacsoft альтернатива аналог замена деинсталлятор удалить программу кэш хвосты контейнеры котик"
+      },
+      {
+        "tab": "apps",
+        "url": "holiday-forest/",
+        "title": "Праздничный лес (Holiday Forest) - живые обои и заставка",
+        "desc": "Новогодний мультик-сказка с сюжетом и пасхалками для всей семьи. GNU AGPLv3, 1.83 МБ.",
+        "kw": "праздничный лес holiday forest живые обои новогодние рождество заставка ёлка снег дед мороз нло пасхалки мультик сказка open source agplv3"
+      },
+      {
+        "tab": "info",
+        "url": "info/install-macos/",
+        "title": "Как установить и запустить приложения на macOS",
+        "desc": "Пошаговая инструкция: .dmg, Программы, Всё равно открыть, проверка SHA-256.",
+        "kw": "инструкция установка первый запуск gatekeeper не открывается всё равно открыть безопасность applications dmg sha-256 shasum мини-блог"
+      },
+      {
+        "tab": "info",
+        "url": "info/uninstall-apps-mac/",
+        "title": "Удаление программ на Mac: сравнение с AppCleaner и CatCleaner",
+        "desc": "Полное удаление программ, кэша, контейнеров и хвостов на macOS 13+. Почему CatCleaner лучше AppCleaner.",
+        "kw": "удаление программ mac macos appcleaner аналог альтернатива замена хвосты кэш контейнеры деинсталлятор catcleaner удалить приложение"
+      },
+      {
+        "tab": "info",
+        "url": "info/macbook-temperature-overheating/",
+        "title": "Температура и перегрев MacBook: аналог Conky (Dashboard)",
+        "desc": "Нормальные температуры MacBook, опасности перегрева и контроль датчиков в бесплатном Dashboard (0.75 МБ).",
+        "kw": "температура macbook перегрев опасность троттлинг процессор вентилятор батарея conky linux аналог системный монитор виджет dashboard приборная панель"
+      },
+      {
+        "tab": "donate",
+        "title": "Поддержать проект финансово (PayPal)",
+        "desc": "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.",
+        "kw": "поддержать финансово донат paypal спасибо помощь"
+      },
+      {
+        "tab": "about",
+        "title": "Информация о проекте IceUmbra",
+        "desc": "История с Windows (25+ лет), Linux и macOS (15+ лет), Freeware и GNU AGPLv3.",
+        "kw": "информация о проекте история windows linux macos лицензия agplv3 freeware закрытый открытый код"
+      },
+      {
+        "tab": "privacy",
+        "title": "Политика конфиденциальности",
+        "desc": "Форма обратной связи, cookie и Google Analytics 4 с согласия, отсутствие рекламы.",
+        "kw": "конфиденциальность политика персональные данные cookie localstorage google analytics согласие"
+      }
+    ],
+    "uk": [
+      {
+        "tab": "home",
+        "title": "Головна - IceUmbra",
+        "desc": "Понад 15 років досвіду у створенні й тестуванні ПЗ, open-source та macOS.",
+        "kw": "iceumbra головна досвід open-source swift swiftui appkit electron вага"
+      },
+      {
+        "tab": "contact",
+        "title": "Контакти та зворотний зв'язок",
+        "desc": "Пошта infiniti.enterprise@outlook.com, YouTube, GitHub Issues та форма.",
+        "kw": "контакти пошта email youtube github issues написати повідомлення підтримка помилка"
+      },
+      {
+        "tab": "apps",
+        "url": "harmony/",
+        "title": "Гармонія (Harmony) - аудіоплеєр для macOS",
+        "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT-аналізаторів, 3 теми, 1.04 МБ.",
+        "kw": "гармонія harmony плеєр музика аудіо mp3 flac alac wav m3u8 fft аналізатор теми завантажити dmg 1.04"
+      },
+      {
+        "tab": "apps",
+        "url": "dashboard/",
+        "title": "Приладова панель (Dashboard) - аналог Conky для macOS",
+        "desc": "Системний монітор і віджет: CPU, температура, RAM, диск, мережа, батарея, 0.75 МБ.",
+        "kw": "приладова панель dashboard conky системний монітор віджет cpu температура вентилятор ram swap диск мережа батарея uptime"
+      },
+      {
+        "tab": "apps",
+        "url": "catcleaner/",
+        "title": "CatCleaner - альтернатива AppCleaner для macOS",
+        "desc": "Повне та безпечне видалення програм, кешу, контейнерів і залишків. 2 режими, 1.98 МБ.",
+        "kw": "catcleaner appcleaner freemacsoft альтернатива аналог заміна деінсталятор видалити програму кеш залишки контейнери котик"
+      },
+      {
+        "tab": "apps",
+        "url": "holiday-forest/",
+        "title": "Святковий ліс (Holiday Forest) - живі шпалери й заставка",
+        "desc": "Новорічний мультик-казка із сюжетом і пасхалками для всієї родини. GNU AGPLv3, 1.83 МБ.",
+        "kw": "святковий ліс holiday forest живі шпалери новорічні різдво заставка ялинка сніг дід мороз нло пасхалки мультик казка open source agplv3"
+      },
+      {
+        "tab": "info",
+        "url": "info/install-macos/",
+        "title": "Як встановити й запустити додатки на macOS",
+        "desc": "Покрокова інструкція: .dmg, Програми, Все одно відкрити, перевірка SHA-256.",
+        "kw": "інструкція встановлення перший запуск gatekeeper не відкривається все одно відкрити безпека applications dmg sha-256 shasum міні-блог"
+      },
+      {
+        "tab": "info",
+        "url": "info/uninstall-apps-mac/",
+        "title": "Видалення програм на Mac: порівняння з AppCleaner і CatCleaner",
+        "desc": "Повне видалення програм, кешу, контейнерів і залишків на macOS 13+. Чому CatCleaner кращий за AppCleaner.",
+        "kw": "видалення програм mac macos appcleaner аналог альтернатива заміна залишки кеш контейнери деінсталятор catcleaner видалити додаток"
+      },
+      {
+        "tab": "info",
+        "url": "info/macbook-temperature-overheating/",
+        "title": "Температура й перегрів MacBook: аналог Conky (Dashboard)",
+        "desc": "Нормальні температури MacBook, небезпеки перегріву й контроль датчиків у безкоштовному Dashboard (0.75 МБ).",
+        "kw": "температура macbook перегрів небезпека тротлінг процесор вентилятор батарея conky linux аналог системний монітор віджет dashboard приладова панель"
+      },
+      {
+        "tab": "donate",
+        "title": "Підтримати проєкт фінансово (PayPal)",
+        "desc": "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.",
+        "kw": "підтримати фінансово донат paypal дякую допомога"
+      },
+      {
+        "tab": "about",
+        "title": "Інформація про проєкт IceUmbra",
+        "desc": "Історія з Windows (25+ років), Linux і macOS (15+ років), Freeware та GNU AGPLv3.",
+        "kw": "інформація про проєкт історія windows linux macos ліцензія agplv3 freeware закритий відкритий код"
+      },
+      {
+        "tab": "privacy",
+        "title": "Політика конфіденційності",
+        "desc": "Форма зворотного зв'язку, cookie та Google Analytics 4 за згодою, відсутність реклами.",
+        "kw": "конфіденційність політика персональні дані cookie localstorage google analytics згода"
+      }
+    ],
+    "en": [
+      {
+        "tab": "home",
+        "title": "Home - IceUmbra",
+        "desc": "Over 15 years creating & testing software, open-source & native macOS apps.",
+        "kw": "iceumbra home experience open-source swift swiftui appkit electron weight"
+      },
+      {
+        "tab": "contact",
+        "title": "Contact & Feedback",
+        "desc": "Email infiniti.enterprise@outlook.com, YouTube, GitHub Issues, and form.",
+        "kw": "contact email youtube github issues message support bug feedback"
+      },
+      {
+        "tab": "apps",
+        "url": "harmony/",
+        "title": "Harmony - Native Audio Player for macOS",
+        "desc": "MP3, FLAC, ALAC, WAV, AIFF, M4A, M3U8. 10 FFT visualizers, 3 themes, 1.04 MB.",
+        "kw": "harmony audio music player mp3 flac alac wav m3u8 fft visualizer themes download dmg 1.04"
+      },
+      {
+        "tab": "apps",
+        "url": "dashboard/",
+        "title": "Dashboard - Conky Alternative for macOS",
+        "desc": "System monitor widget: CPU, temperature, RAM, disk, network, battery, 0.75 MB.",
+        "kw": "dashboard conky alternative system monitor widget cpu temperature fan ram swap disk network battery uptime"
+      },
+      {
+        "tab": "apps",
+        "url": "catcleaner/",
+        "title": "CatCleaner - AppCleaner Alternative for macOS",
+        "desc": "Completely and safely uninstall apps, caches, containers, and leftover files. 1.98 MB.",
+        "kw": "catcleaner appcleaner freemacsoft alternative uninstaller remove apps cache leftovers containers cat"
+      },
+      {
+        "tab": "apps",
+        "url": "holiday-forest/",
+        "title": "Holiday Forest - Animated Christmas Wallpaper & Screensaver",
+        "desc": "Winter fairy-tale cartoon with storyline & easter eggs for the whole family. GNU AGPLv3, 1.83 MB.",
+        "kw": "holiday forest live wallpaper christmas animated cartoon screensaver tree snow santa ufo easter eggs open source agplv3"
+      },
+      {
+        "tab": "info",
+        "url": "info/install-macos/",
+        "title": "How to Install & Launch IceUmbra Apps on macOS",
+        "desc": "Step-by-step guide: .dmg, Applications, Open Anyway, SHA-256 verification.",
+        "kw": "guide install first launch gatekeeper open anyway security applications dmg sha-256 shasum mini-blog"
+      },
+      {
+        "tab": "info",
+        "url": "info/uninstall-apps-mac/",
+        "title": "Uninstall Apps on Mac: AppCleaner vs CatCleaner",
+        "desc": "Completely remove apps, caches, containers, and leftover files on macOS 13+. Why CatCleaner stands out.",
+        "kw": "uninstall apps mac macos appcleaner alternative replacement uninstaller delete cache containers leftovers catcleaner"
+      },
+      {
+        "tab": "info",
+        "url": "info/macbook-temperature-overheating/",
+        "title": "MacBook Temperature & Overheating: Conky Alternative (Dashboard)",
+        "desc": "Normal MacBook temps, overheating risks, and live sensor tracking with free Dashboard (0.75 MB).",
+        "kw": "macbook temperature overheating danger throttling cpu fan battery conky linux alternative system monitor widget dashboard"
+      },
+      {
+        "tab": "donate",
+        "title": "Support Financially (PayPal)",
+        "desc": "One-click copy for PayPal address infiniti.enterprise@outlook.com.",
+        "kw": "donate support financially paypal help thanks"
+      },
+      {
+        "tab": "about",
+        "title": "About the IceUmbra Project",
+        "desc": "25+ years since Windows, Linux & macOS (15+ years), Freeware & GNU AGPLv3.",
+        "kw": "about project history windows linux macos license agplv3 freeware closed open source"
+      },
+      {
+        "tab": "privacy",
+        "title": "Privacy Policy",
+        "desc": "Feedback form, cookies & opt-in Google Analytics 4, no advertising.",
+        "kw": "privacy policy personal data cookie localstorage google analytics consent"
+      }
+    ]
+  };
 
   const IU_UI = {
     ru: {
@@ -358,6 +358,9 @@
     }
     if (tab === "info" || tab === "about" || tab === "privacy") {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (typeof iuUpdatePageViews === "function") {
+      iuUpdatePageViews("tab-" + tab);
     }
   }
 
@@ -736,6 +739,12 @@
     try { localStorage.setItem("iceumbra_lang", getLang()); } catch (_) {}
   }
 
+  // Page view counter (Firebase RTDB branch: IceUmbra/pages/views/<slug>)
+  var IU_VIEWS_DB = "https://my-sites-555-default-rtdb.europe-west1.firebasedatabase.app/IceUmbra/pages/views/";
+  var IU_VIEWS_COOLDOWN_MS = 60 * 60 * 1000;
+  var iuViewsSeq = 0;
+  var iuViewsInFlight = {};
+
   if (isHomePage()) {
     switchTab(normalizeTab(location.hash), false);
     window.addEventListener("hashchange", function() {
@@ -754,8 +763,111 @@
     } catch (_) {}
   }
 
+
+
+
+  function iuViewsLabel() {
+    var lg = getLang();
+    if (lg === "uk") return "Перегляди";
+    if (lg === "en") return "Views";
+    return "Просмотры";
+  }
+
+  function iuFormatViews(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function iuPageViewKey() {
+    var p = (location.pathname || "/").replace(/\\/g, "/");
+    p = p.replace(/^\/(uk|en)(?=\/|$)/i, "");
+    p = p.replace(/\/index\.html$/i, "");
+    p = p.replace(/^\/+|\/+$/g, "");
+    if (!p) return "tab-home";
+    return p.replace(/\//g, "__").replace(/[^a-zA-Z0-9_-]/g, "");
+  }
+
+  function iuEnsureViewsBadge() {
+    var existing = document.getElementById("iu-page-views");
+    if (existing) return existing;
+    var badge = document.createElement("span");
+    badge.id = "iu-page-views";
+    badge.className = "iu-page-views";
+    badge.setAttribute("aria-label", iuViewsLabel());
+    badge.setAttribute("title", iuViewsLabel());
+    badge.innerHTML = '<span class="iu-views-num"></span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>' +
+      '<circle cx="12" cy="12" r="3"/>' +
+      '</svg>';
+    var subNav = document.querySelector(".sub-nav");
+    if (subNav) {
+      subNav.appendChild(badge);
+      return badge;
+    }
+    var mainEl = document.querySelector("main");
+    if (mainEl && !document.body.dataset["404"]) {
+      var bar = document.createElement("div");
+      bar.className = "iu-views-bar";
+      bar.appendChild(badge);
+      mainEl.insertBefore(bar, mainEl.firstChild);
+      return badge;
+    }
+    return null;
+  }
+
+  function iuUpdatePageViews(key) {
+    if (document.body.dataset["404"]) return;
+    if (location.protocol !== "https:" && location.protocol !== "http:") return;
+    if (!key) key = iuPageViewKey();
+    var badge = iuEnsureViewsBadge();
+    if (!badge) return;
+    var numEl = badge.querySelector(".iu-views-num");
+    if (!numEl) return;
+
+    var mySeq = ++iuViewsSeq;
+    var url = IU_VIEWS_DB + encodeURIComponent(key) + ".json";
+    var storeKey = "iu_view_" + key;
+    var shouldInc = true;
+    try {
+      var lastTs = parseInt(localStorage.getItem(storeKey) || "0", 10);
+      if (lastTs && (Date.now() - lastTs) < IU_VIEWS_COOLDOWN_MS) {
+        shouldInc = false;
+      }
+    } catch (_) {}
+
+    if (shouldInc && iuViewsInFlight[key]) return;
+    if (shouldInc) iuViewsInFlight[key] = true;
+    var opts = shouldInc
+      ? { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ".sv": { "increment": 1 } }) }
+      : { method: "GET" };
+
+    fetch(url, opts)
+      .then(function(res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(val) {
+        if (mySeq !== iuViewsSeq) return;
+        var count = (typeof val === "number" && isFinite(val) && val >= 0) ? Math.floor(val) : 0;
+        if (shouldInc) {
+          try { localStorage.setItem(storeKey, String(Date.now())); } catch (_) {}
+        }
+        numEl.textContent = iuFormatViews(count);
+        badge.setAttribute("aria-label", iuViewsLabel() + ": " + count);
+        badge.setAttribute("title", iuViewsLabel() + ": " + count);
+        badge.classList.add("is-ready");
+      })
+      .catch(function() {
+        // Silently stay hidden on network failure or offline view
+      })
+      .finally(function() {
+        if (shouldInc) delete iuViewsInFlight[key];
+      });
+  }
+
   applySearchUiLang();
   initFeedbackForm();
+  if (!isHomePage()) { iuUpdatePageViews(); }
 
   const cb = document.getElementById("cookie-banner");
   if (cb) {

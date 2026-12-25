@@ -238,7 +238,7 @@
 }
   </script>
   <meta name="yandex-verification" content="9287afb22d2f23a0" />
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body class="page-home" data-home="1" data-root="">
   <header class="top-header">
@@ -802,10 +802,11 @@
           <div class="doc-section">
             <h2>3. Cookies, Local Storage &amp; No Advertising</h2>
             <p>3.1. The Site does <strong>not use advertising networks</strong>, advertising cookies, remarketing, or ad profiling. Google Consent Mode advertising storage flags remain permanently disabled.</p>
-            <p>3.2. Browser local storage (localStorage) keeps only two essential preferences strictly on your device:</p>
+            <p>3.2. Browser local storage (localStorage) keeps only three types of essential entries strictly on your device:</p>
             <ul>
               <li><code>iceumbra_lang</code> - your selected interface language (RU, UK, or EN);</li>
-              <li><code>iceumbra_cookie_consent</code> - marker that you accepted the cookie notice.</li>
+              <li><code>iceumbra_cookie_consent</code> - marker that you accepted the cookie notice;</li>
+              <li><code>iu_view_*</code> - an anonymous 1-hour timestamp that prevents the aggregate page-view counter from double-counting on page reload.</li>
             </ul>
             <p>3.3. Google Analytics 4 cookies are enabled <strong>after you click Accept</strong> in the cookie notice. You can also restrict or clear cookies and local storage in your browser settings at any time.</p>
           </div>
@@ -821,7 +822,7 @@
           <div class="doc-section">
             <h2>5. Storage &amp; Security</h2>
             <p>5.1. All communication between your browser and the Site is encrypted over HTTPS. Feedback submissions are transmitted securely solely to receive and answer your message.</p>
-            <p>5.2. Personal data is never sold or shared with third parties except as technically required to operate the Site services (GitHub Pages, form delivery infrastructure, and - with your consent - Google Analytics 4) or required by law.</p>
+            <p>5.2. Personal data is never sold or shared with third parties except as technically required to operate the Site services (GitHub Pages, form delivery infrastructure, anonymous page-view counter via Firebase Realtime Database, and - with your consent - Google Analytics 4) or required by law.</p>
             <p>5.3. Inquiries are retained only as long as needed to respond and resolve the issue.</p>
           </div>
           <div class="doc-section">
@@ -924,6 +925,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=4"></script>
+  <script src="../assets/site.js?v=6"></script>
 </body>
 </html>
