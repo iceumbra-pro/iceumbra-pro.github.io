@@ -19,9 +19,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-  <title>How to Install and Launch IceUmbra Apps on macOS | Guide</title>
-  <meta name="description" content="Step-by-step guide to installing and launching IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe): .dmg, Applications, Gatekeeper, Open Anyway, and SHA-256 verification.">
-  <meta name="keywords" content="how to install apps on macOS, app cannot be opened macOS, Gatekeeper Open Anyway macOS, allow unsigned app macOS, first launch dmg Mac, SHA-256 checksum verify macOS Terminal, shasum -a 256, macOS Sequoia Tahoe Golden Gate, IceUmbra">
+  <title>How to Install IceUmbra Apps on macOS | Guide</title>
+  <meta name="description" content="Step-by-step guide to installing IceUmbra apps on macOS 13+: .dmg setup, Applications, Gatekeeper Open Anyway, and SHA-256 check.">
+  <meta name="keywords" content="install apps macOS, Gatekeeper, Open Anyway, dmg, SHA-256">
   <meta name="author" content="IceUmbra">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="googlebot" content="index, follow">
@@ -37,28 +37,30 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="uk_UA">
-  <meta property="og:title" content="How to Install and Launch IceUmbra Apps on macOS | Guide">
-  <meta property="og:description" content="Step-by-step guide to installing and launching IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe): .dmg, Applications, Gatekeeper, Open Anyway, and SHA-256 verification.">
+  <meta property="og:title" content="How to Install IceUmbra Apps on macOS | Guide">
+  <meta property="og:description" content="Step-by-step guide to installing IceUmbra apps on macOS 13+: .dmg setup, Applications, Gatekeeper Open Anyway, and SHA-256 check.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://iceumbra-pro.github.io/en/info/install-macos/">
-  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IceUmbra - guide to installing apps on macOS">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="How to Install and Launch IceUmbra Apps on macOS | Guide">
-  <meta name="twitter:description" content="Step-by-step guide to installing and launching IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe): .dmg, Applications, Gatekeeper, Open Anyway, and SHA-256 verification.">
-  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Install IceUmbra Apps on macOS | Guide">
+  <meta name="twitter:description" content="Step-by-step guide to installing IceUmbra apps on macOS 13+: .dmg setup, Applications, Gatekeeper Open Anyway, and SHA-256 check.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/og-banner.png">
   <meta name="twitter:image:alt" content="IceUmbra - guide to installing apps on macOS">
   <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
   <link rel="icon" type="image/png" href="../../../IceUmbraLogo.png">
   <link rel="apple-touch-icon" href="../../../IceUmbraLogo.png">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "HowTo",
       "name": "How to Install and Launch IceUmbra Apps on macOS",
-      "description": "Step-by-step guide to installing from .dmg and first launch of free native IceUmbra apps on macOS (Apple Silicon: 13-27+, Intel: up to 26 Tahoe).",
+      "description": "Step-by-step guide to installing IceUmbra apps on macOS 13+: .dmg setup, Applications, Gatekeeper Open Anyway, and SHA-256 check.",
       "inLanguage": "en",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-24",
@@ -129,7 +131,7 @@
 }
   </script>
   <meta name="yandex-verification" content="9287afb22d2f23a0" />
-  <link rel="stylesheet" href="../../../assets/style.css?v=13">
+  <link rel="stylesheet" href="../../../assets/style.css?v=14">
 </head>
 <body class="page-guide" data-root="../../">
   <header class="top-header">
@@ -236,8 +238,9 @@
 <div class="blog-post-tags"><span class="blog-tag">Guide</span><span class="blog-tag">macOS 13+</span><span class="blog-tag is-green">Takes 1 minute</span></div>
           <h1>How to Install and Launch IceUmbra Apps on macOS</h1>
           <p class="blog-post-intro">IceUmbra apps run on macOS (Apple Silicon (M-series): macOS 13 Ventura - 27 Golden Gate and later; Intel: macOS 13 Ventura - 26 Tahoe). On the very first launch, macOS asks you to confirm opening once - this is a standard system check, not an error. Just follow the steps below:</p>
+          <h2>Step-by-Step .dmg Setup on macOS</h2>
           <ol class="step-list">
-            <li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Download the .dmg file.</strong> Go to Apps or the <a href="../../harmony/">Harmony</a> page and download the official installer from GitHub (for example, <code>Harmony-1.0.dmg</code>).</div></li>
+            <li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Download the .dmg file.</strong> Go to Apps or directly from any app page: <a href="../../harmony/">Harmony</a>, <a href="../../dashboard/">Dashboard</a>, <a href="../../catcleaner/">CatCleaner</a>, or <a href="../../holiday-forest/">Holiday Forest</a> and download the official installer from GitHub (for example, <code>Harmony-1.0.dmg</code>).</div></li>
             <li class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Move the app to Applications.</strong> Double-click the downloaded <code>.dmg</code> and drag the app icon into the <strong>Applications</strong> folder. You can then move the <code>.dmg</code> to the Trash.</div></li>
             <li class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Try opening the app.</strong> Launch it from Applications. If macOS displays a notice window, simply click <strong>Done</strong>.</div></li>
             <li class="step-item"><span class="step-num">4</span><div class="step-content"><strong>Open System Settings.</strong> Click the Apple logo in the top-left corner - <strong>System Settings</strong> - <strong>Privacy &amp; Security</strong>.</div></li>
@@ -246,6 +249,7 @@
           </ol>
           <div class="info-note-box is-soft"><strong>Shortcut for macOS 13 Ventura &amp; macOS 14 Sonoma</strong>In Applications, <strong>right-click</strong> (or <code>Control</code>-click) the app icon - choose <strong>Open</strong> - click <strong>Open</strong> again to confirm.</div>
           <div class="info-note-box"><strong>Why does macOS ask?</strong>Free independent IceUmbra apps do not use a paid annual Apple Developer subscription. macOS Gatekeeper simply asks once to confirm that you downloaded the app intentionally.</div>
+          <h2>Security &amp; Checksum Verification</h2>
           <details class="guide-details"><summary>For advanced users: verify SHA-256 checksum</summary><div class="guide-details-body">Open Terminal and run:<code class="code-line">shasum -a 256 ~/Downloads/app_name.dmg</code>Compare the output string with the SHA-256 checksum listed on the GitHub release page - they should match completely.</div></details>
     </article>
   </main>
@@ -279,7 +283,10 @@
 
   <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
     <span class="ck-text" data-i18n="ck_text">This site uses cookies.</span>
-    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Accept</button>
+    <div class="ck-actions">
+      <button type="button" class="ck-btn-decline" onclick="setCookieConsent('declined')" data-i18n="ck_decline">Decline</button>
+      <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Accept</button>
+    </div>
   </aside>
 
   <footer>
@@ -288,6 +295,6 @@
     </div>
   </footer>
 
-  <script src="../../../assets/site.js?v=10"></script>
+  <script src="../../../assets/site.js?v=11"></script>
 </body>
 </html>

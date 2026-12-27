@@ -19,9 +19,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-  <title>Перегрев и температура MacBook: аналог Conky | IceUmbra</title>
-  <meta name="description" content="Нормальная температура процессора MacBook Air и Pro, чем опасен постоянный перегрев, сравнение с Conky на Linux и почему бесплатная Приборная панель (Dashboard, 0.75 МБ) лучшая для macOS 13+.">
-  <meta name="keywords" content="температура MacBook, перегрев MacBook, опасность перегрева Mac, как узнать температуру процессора Mac, нормальная температура MacBook Air Pro, троттлинг Mac, аналог Conky для macOS, системный монитор macOS, Приборная панель, Dashboard, IceUmbra">
+  <title>Температура и перегрев MacBook: аналог Conky</title>
+  <meta name="description" content="Нормальные температуры MacBook Air и Pro, риски перегрева, сравнение с Conky и лёгкий бесплатный виджет Dashboard (0.75 МБ) для macOS.">
+  <meta name="keywords" content="температура MacBook, перегрев Mac, аналог Conky, Dashboard">
   <meta name="author" content="IceUmbra">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="googlebot" content="index, follow">
@@ -37,16 +37,18 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Перегрев и температура MacBook: аналог Conky | IceUmbra">
-  <meta property="og:description" content="Нормальная температура процессора MacBook Air и Pro, чем опасен постоянный перегрев, сравнение с Conky на Linux и почему бесплатная Приборная панель (Dashboard, 0.75 МБ) лучшая для macOS 13+.">
+  <meta property="og:title" content="Температура и перегрев MacBook: аналог Conky">
+  <meta property="og:description" content="Нормальные температуры MacBook Air и Pro, риски перегрева, сравнение с Conky и лёгкий бесплатный виджет Dashboard (0.75 МБ) для macOS.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://iceumbra-pro.github.io/info/macbook-temperature-overheating/">
-  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Температура и перегрев MacBook: сравнение с Conky и Dashboard">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Перегрев и температура MacBook: аналог Conky | IceUmbra">
-  <meta name="twitter:description" content="Нормальная температура процессора MacBook Air и Pro, чем опасен постоянный перегрев, сравнение с Conky на Linux и почему бесплатная Приборная панель (Dashboard, 0.75 МБ) лучшая для macOS 13+.">
-  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Температура и перегрев MacBook: аналог Conky">
+  <meta name="twitter:description" content="Нормальные температуры MacBook Air и Pro, риски перегрева, сравнение с Conky и лёгкий бесплатный виджет Dashboard (0.75 МБ) для macOS.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/og-banner.png">
   <meta name="twitter:image:alt" content="Температура и перегрев MacBook: сравнение с Conky и Dashboard">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="icon" type="image/png" href="../../IceUmbraLogo.png">
@@ -58,7 +60,7 @@
     {
       "@type": "Article",
       "headline": "Температура и перегрев MacBook: чем это опасно и почему Приборная панель (Dashboard) - лучший выбор для macOS",
-      "description": "Нормальная температура процессора MacBook Air и Pro, чем опасен постоянный перегрев, сравнение с Conky на Linux и почему бесплатная Приборная панель (Dashboard, 0.75 МБ) лучшая для macOS 13+.",
+      "description": "Нормальные температуры MacBook Air и Pro, риски перегрева, сравнение с Conky и лёгкий бесплатный виджет Dashboard (0.75 МБ) для macOS.",
       "inLanguage": "ru",
       "datePublished": "2026-12-25",
       "dateModified": "2026-12-25",
@@ -76,7 +78,7 @@
         }
       },
       "mainEntityOfPage": "https://iceumbra-pro.github.io/info/macbook-temperature-overheating/",
-      "image": "https://iceumbra-pro.github.io/IceUmbraLogo.png"
+      "image": "https://iceumbra-pro.github.io/og-banner.png"
     },
     {
       "@type": "FAQPage",
@@ -134,7 +136,7 @@
 }
   </script>
   <meta name="yandex-verification" content="9287afb22d2f23a0" />
-  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <link rel="stylesheet" href="../../assets/style.css?v=14">
 </head>
 <body class="page-guide" data-root="../../">
   <header class="top-header">
@@ -381,7 +383,10 @@
 
   <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
     <span class="ck-text" data-i18n="ck_text">Наш сайт использует файлы cookie.</span>
-    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Принять</button>
+    <div class="ck-actions">
+      <button type="button" class="ck-btn-decline" onclick="setCookieConsent('declined')" data-i18n="ck_decline">Отклонить</button>
+      <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Принять</button>
+    </div>
   </aside>
 
   <footer>
@@ -390,6 +395,6 @@
     </div>
   </footer>
 
-  <script src="../../assets/site.js?v=10"></script>
+  <script src="../../assets/site.js?v=11"></script>
 </body>
 </html>

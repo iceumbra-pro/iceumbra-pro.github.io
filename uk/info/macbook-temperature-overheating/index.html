@@ -19,9 +19,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-  <title>Перегрів і температура MacBook: аналог Conky | IceUmbra</title>
-  <meta name="description" content="Нормальна температура процесора MacBook Air і Pro, чим небезпечний постійний перегрів, порівняння з Conky на Linux і чому безкоштовна Приладова панель (Dashboard, 0.75 МБ) найкраща для macOS 13+.">
-  <meta name="keywords" content="температура MacBook, перегрів MacBook, небезпека перегріву Mac, як дізнатися температуру процесора Mac, нормальна температура MacBook Air Pro, тротлінг Mac, аналог Conky для macOS, системний монітор macOS, Приладова панель, Dashboard, IceUmbra">
+  <title>Температура й перегрів MacBook: аналог Conky</title>
+  <meta name="description" content="Нормальні температури MacBook Air і Pro, ризики перегріву, порівняння з Conky та легкий безкоштовний віджет Dashboard (0.75 МБ) для macOS.">
+  <meta name="keywords" content="температура MacBook, перегрів Mac, аналог Conky, Dashboard">
   <meta name="author" content="IceUmbra">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="googlebot" content="index, follow">
@@ -37,16 +37,18 @@
   <meta property="og:locale" content="uk_UA">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Перегрів і температура MacBook: аналог Conky | IceUmbra">
-  <meta property="og:description" content="Нормальна температура процесора MacBook Air і Pro, чим небезпечний постійний перегрів, порівняння з Conky на Linux і чому безкоштовна Приладова панель (Dashboard, 0.75 МБ) найкраща для macOS 13+.">
+  <meta property="og:title" content="Температура й перегрів MacBook: аналог Conky">
+  <meta property="og:description" content="Нормальні температури MacBook Air і Pro, ризики перегріву, порівняння з Conky та легкий безкоштовний віджет Dashboard (0.75 МБ) для macOS.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://iceumbra-pro.github.io/uk/info/macbook-temperature-overheating/">
-  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Температура й перегрів MacBook: порівняння з Conky і Dashboard">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Перегрів і температура MacBook: аналог Conky | IceUmbra">
-  <meta name="twitter:description" content="Нормальна температура процесора MacBook Air і Pro, чим небезпечний постійний перегрів, порівняння з Conky на Linux і чому безкоштовна Приладова панель (Dashboard, 0.75 МБ) найкраща для macOS 13+.">
-  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Температура й перегрів MacBook: аналог Conky">
+  <meta name="twitter:description" content="Нормальні температури MacBook Air і Pro, ризики перегріву, порівняння з Conky та легкий безкоштовний віджет Dashboard (0.75 МБ) для macOS.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/og-banner.png">
   <meta name="twitter:image:alt" content="Температура й перегрів MacBook: порівняння з Conky і Dashboard">
   <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
   <link rel="icon" type="image/png" href="../../../IceUmbraLogo.png">
@@ -58,7 +60,7 @@
     {
       "@type": "Article",
       "headline": "Температура й перегрів MacBook: чим це небезпечно та чому Приладова панель (Dashboard) - найкращий вибір для macOS",
-      "description": "Нормальна температура процесора MacBook Air і Pro, чим небезпечний постійний перегрів, порівняння з Conky на Linux і чому безкоштовна Приладова панель (Dashboard, 0.75 МБ) найкраща для macOS 13+.",
+      "description": "Нормальні температури MacBook Air і Pro, ризики перегріву, порівняння з Conky та легкий безкоштовний віджет Dashboard (0.75 МБ) для macOS.",
       "inLanguage": "uk",
       "datePublished": "2026-12-25",
       "dateModified": "2026-12-25",
@@ -76,7 +78,7 @@
         }
       },
       "mainEntityOfPage": "https://iceumbra-pro.github.io/uk/info/macbook-temperature-overheating/",
-      "image": "https://iceumbra-pro.github.io/IceUmbraLogo.png"
+      "image": "https://iceumbra-pro.github.io/og-banner.png"
     },
     {
       "@type": "FAQPage",
@@ -134,7 +136,7 @@
 }
   </script>
   <meta name="yandex-verification" content="9287afb22d2f23a0" />
-  <link rel="stylesheet" href="../../../assets/style.css?v=13">
+  <link rel="stylesheet" href="../../../assets/style.css?v=14">
 </head>
 <body class="page-guide" data-root="../../">
   <header class="top-header">
@@ -381,7 +383,10 @@
 
   <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
     <span class="ck-text" data-i18n="ck_text">Наш сайт використовує файли cookie.</span>
-    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Прийняти</button>
+    <div class="ck-actions">
+      <button type="button" class="ck-btn-decline" onclick="setCookieConsent('declined')" data-i18n="ck_decline">Відхилити</button>
+      <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Прийняти</button>
+    </div>
   </aside>
 
   <footer>
@@ -390,6 +395,6 @@
     </div>
   </footer>
 
-  <script src="../../../assets/site.js?v=10"></script>
+  <script src="../../../assets/site.js?v=11"></script>
 </body>
 </html>

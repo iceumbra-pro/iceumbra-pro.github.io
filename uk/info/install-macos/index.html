@@ -19,9 +19,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-  <title>Як встановити й запустити додатки IceUmbra на macOS | Інструкція</title>
-  <meta name="description" content="Покрокова інструкція встановлення й першого запуску додатків IceUmbra на macOS (Apple Silicon: 13-27+, Intel: до 26 Tahoe): .dmg, Програми, Gatekeeper, Все одно відкрити та перевірка SHA-256.">
-  <meta name="keywords" content="як встановити додаток macOS, не відкривається програма на Mac, перший запуск macOS, Gatekeeper macOS, все одно відкрити macOS, dmg встановлення Mac, не вдалося перевірити розробника macOS, SHA-256 перевірка, IceUmbra">
+  <title>Як встановити додатки IceUmbra на macOS</title>
+  <meta name="description" content="Покрокова інструкція запуску програм IceUmbra на macOS 13+: перенесення .dmg, Gatekeeper, «Все одно відкрити» та перевірка SHA-256.">
+  <meta name="keywords" content="встановлення додатків macOS, Gatekeeper, Все одно відкрити, dmg, SHA-256">
   <meta name="author" content="IceUmbra">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="googlebot" content="index, follow">
@@ -37,28 +37,30 @@
   <meta property="og:locale" content="uk_UA">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Як встановити й запустити додатки IceUmbra на macOS | Інструкція">
-  <meta property="og:description" content="Покрокова інструкція встановлення й першого запуску додатків IceUmbra на macOS (Apple Silicon: 13-27+, Intel: до 26 Tahoe): .dmg, Програми, Gatekeeper, Все одно відкрити та перевірка SHA-256.">
+  <meta property="og:title" content="Як встановити додатки IceUmbra на macOS">
+  <meta property="og:description" content="Покрокова інструкція запуску програм IceUmbra на macOS 13+: перенесення .dmg, Gatekeeper, «Все одно відкрити» та перевірка SHA-256.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://iceumbra-pro.github.io/uk/info/install-macos/">
-  <meta property="og:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta property="og:image" content="https://iceumbra-pro.github.io/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IceUmbra - інструкція встановлення додатків на macOS">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Як встановити й запустити додатки IceUmbra на macOS | Інструкція">
-  <meta name="twitter:description" content="Покрокова інструкція встановлення й першого запуску додатків IceUmbra на macOS (Apple Silicon: 13-27+, Intel: до 26 Tahoe): .dmg, Програми, Gatekeeper, Все одно відкрити та перевірка SHA-256.">
-  <meta name="twitter:image" content="https://iceumbra-pro.github.io/IceUmbraLogo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Як встановити додатки IceUmbra на macOS">
+  <meta name="twitter:description" content="Покрокова інструкція запуску програм IceUmbra на macOS 13+: перенесення .dmg, Gatekeeper, «Все одно відкрити» та перевірка SHA-256.">
+  <meta name="twitter:image" content="https://iceumbra-pro.github.io/og-banner.png">
   <meta name="twitter:image:alt" content="IceUmbra - інструкція встановлення додатків на macOS">
   <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
   <link rel="icon" type="image/png" href="../../../IceUmbraLogo.png">
   <link rel="apple-touch-icon" href="../../../IceUmbraLogo.png">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "HowTo",
       "name": "Як встановити й запустити додатки IceUmbra на macOS",
-      "description": "Покрокова інструкція встановлення з .dmg та першого запуску додатків IceUmbra на macOS (Apple Silicon: 13-27+, Intel: до 26 Tahoe).",
+      "description": "Покрокова інструкція запуску програм IceUmbra на macOS 13+: перенесення .dmg, Gatekeeper, «Все одно відкрити» та перевірка SHA-256.",
       "inLanguage": "uk",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-24",
@@ -129,7 +131,7 @@
 }
   </script>
   <meta name="yandex-verification" content="9287afb22d2f23a0" />
-  <link rel="stylesheet" href="../../../assets/style.css?v=13">
+  <link rel="stylesheet" href="../../../assets/style.css?v=14">
 </head>
 <body class="page-guide" data-root="../../">
   <header class="top-header">
@@ -236,8 +238,9 @@
 <div class="blog-post-tags"><span class="blog-tag">Інструкція</span><span class="blog-tag">macOS 13+</span><span class="blog-tag is-green">Займе 1 хвилину</span></div>
           <h1>Як встановити й запустити додатки IceUmbra на macOS</h1>
           <p class="blog-post-intro">Додатки IceUmbra працюють на macOS (Apple Silicon (серія M): macOS 13 Ventura - 27 Golden Gate і вище; Intel: macOS 13 Ventura - 26 Tahoe). Під час найпершого запуску macOS один раз попросить підтвердити відкриття - це звичайне стандартне сповіщення системи, а не помилка. Просто виконайте кроки нижче:</p>
+          <h2>Покрокове встановлення .dmg на macOS</h2>
           <ol class="step-list">
-            <li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Завантажте файл .dmg.</strong> Перейдіть у розділ «Додатки» або на сторінку <a href="../../harmony/">Гармонії (Harmony)</a> та завантажте офіційний файл із GitHub (наприклад, <code>Harmony-1.0.dmg</code>).</div></li>
+            <li class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Завантажте файл .dmg.</strong> Перейдіть у розділ «Додатки» або прямо на сторінку потрібної програми: <a href="../../harmony/">Гармонія</a>, <a href="../../dashboard/">Dashboard</a>, <a href="../../catcleaner/">CatCleaner</a> або <a href="../../holiday-forest/">Святковий ліс</a> та завантажте офіційний файл із GitHub (наприклад, <code>Harmony-1.0.dmg</code>).</div></li>
             <li class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Перетягніть додаток у папку «Програми».</strong> Двічі клікніть по завантаженому <code>.dmg</code> і перенесіть значок додатка в папку <strong>Applications (Програми)</strong>. Після цього вікно образу можна закрити, а сам <code>.dmg</code> видалити у Кошик.</div></li>
             <li class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Спробуйте запустити додаток.</strong> Відкрийте папку «Програми» та натисніть на додаток. Якщо macOS покаже сповіщення, спокійно натисніть <strong>«Готово»</strong>.</div></li>
             <li class="step-item"><span class="step-num">4</span><div class="step-content"><strong>Відкрийте «Системні параметри».</strong> Натисніть значок яблука у лівому верхньому кутку - <strong>Системні параметри</strong> - <strong>Конфіденційність і безпека</strong>.</div></li>
@@ -246,6 +249,7 @@
           </ol>
           <div class="info-note-box is-soft"><strong>Швидкий спосіб для macOS 13 Ventura та macOS 14 Sonoma</strong>У папці «Програми» натисніть на іконку додатка <strong>правою кнопкою миші</strong> (або <code>Control</code> + клік) - оберіть <strong>«Відкрити»</strong> - підтвердіть <strong>«Відкрити»</strong>.</div>
           <div class="info-note-box"><strong>Чому macOS так запитує?</strong>Безкоштовні незалежні додатки IceUmbra не використовують платну річну підписку Apple Developer. Вбудований захист системи (Gatekeeper) лише один раз просить підтвердити, що ви самі завантажили додаток і дозволяєте його відкрити.</div>
+          <h2>Чому macOS показує сповіщення під час першого запуску</h2>
           <details class="guide-details"><summary>Для досвідчених користувачів: перевірка контрольної суми SHA-256</summary><div class="guide-details-body">Відкрийте «Термінал» і виконайте команду:<code class="code-line">shasum -a 256 ~/Downloads/назва_додатка.dmg</code>Порівняйте рядок зі значенням SHA-256 на сторінці релізу в GitHub - вони мають повністю збігатися.</div></details>
     </article>
   </main>
@@ -279,7 +283,10 @@
 
   <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie">
     <span class="ck-text" data-i18n="ck_text">Наш сайт використовує файли cookie.</span>
-    <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Прийняти</button>
+    <div class="ck-actions">
+      <button type="button" class="ck-btn-decline" onclick="setCookieConsent('declined')" data-i18n="ck_decline">Відхилити</button>
+      <button type="button" class="ck-btn-accept" onclick="acceptCookie()" data-i18n="ck_accept">Прийняти</button>
+    </div>
   </aside>
 
   <footer>
@@ -288,6 +295,6 @@
     </div>
   </footer>
 
-  <script src="../../../assets/site.js?v=10"></script>
+  <script src="../../../assets/site.js?v=11"></script>
 </body>
 </html>

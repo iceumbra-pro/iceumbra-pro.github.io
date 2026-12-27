@@ -81,6 +81,41 @@
         "kw": "температура macbook перегрев опасность троттлинг процессор вентилятор батарея conky linux аналог системный монитор виджет dashboard приборная панель"
       },
       {
+        "tab": "info",
+        "url": "info/best-flac-audio-player-mac/",
+        "title": "Лучший бесплатный аудиоплеер для macOS с FLAC и ALAC",
+        "desc": "Чем открыть FLAC и ALAC на MacBook бесплатно: сравнение с VOX, IINA и Music.app, обзор Гармонии (1.04 МБ).",
+        "kw": "flac плеер mac macos alac аудиоплеер бесплатный музыкальный плеер эквалайзер fft визуализатор m3u8 гармония harmony"
+      },
+      {
+        "tab": "info",
+        "url": "info/how-to-play-flac-alac-mac/",
+        "title": "Как слушать FLAC и ALAC на MacBook без потерь качества",
+        "desc": "Почему встроенная Музыка не открывает FLAC, чем отличаются форматы lossless и как слушать их в Гармонии.",
+        "kw": "как открыть flac mac alac lossless музыка без потерь wav aiff macbook конвертация гармония harmony"
+      },
+      {
+        "tab": "info",
+        "url": "info/live-christmas-wallpaper-macos/",
+        "title": "Живые новогодние обои и заставка для macOS (open-source)",
+        "desc": "Анимированный зимний лес со снегом, ёлкой и пасхалками для рабочего стола Mac. Бесплатный Праздничный лес (1.83 МБ).",
+        "kw": "живые обои mac macos новогодние обои рождественские анимированная заставка снег ёлка праздничный лес holiday forest open source agplv3"
+      },
+      {
+        "tab": "info",
+        "url": "info/clean-mac-cache-system-data/",
+        "title": "Почему заканчивается место на MacBook и как очистить кэш",
+        "desc": "Что прячется в «Системных данных» macOS, как безопасно убрать кэш и хвосты программ с CatCleaner.",
+        "kw": "очистить кэш mac macbook системные данные занимают много места освободить диск хвосты программ catcleaner"
+      },
+      {
+        "tab": "info",
+        "url": "info/macbook-desktop-system-monitor/",
+        "title": "Температура CPU, RAM и сеть на рабочем столе macOS",
+        "desc": "Как вывести живые датчики на рабочий стол MacBook как в Conky с бесплатным виджетом Dashboard (0.75 МБ).",
+        "kw": "температура cpu экране macbook мониторинг рабочего стола mac ram сеть диск виджет conky dashboard приборная панель"
+      },
+      {
         "tab": "donate",
         "title": "Поддержать проект финансово (PayPal)",
         "desc": "Копирование адреса PayPal infiniti.enterprise@outlook.com в один клик.",
@@ -162,6 +197,41 @@
         "kw": "температура macbook перегрів небезпека тротлінг процесор вентилятор батарея conky linux аналог системний монітор віджет dashboard приладова панель"
       },
       {
+        "tab": "info",
+        "url": "info/best-flac-audio-player-mac/",
+        "title": "Найкращий безкоштовний аудіоплеєр для macOS з FLAC і ALAC",
+        "desc": "Чим відкрити FLAC та ALAC на MacBook безкоштовно: порівняння з VOX, IINA та Music.app, огляд Гармонії (1.04 МБ).",
+        "kw": "flac плеєр mac macos alac аудіоплеєр безкоштовний музичний плеєр еквалайзер fft візуалізатор m3u8 гармонія harmony"
+      },
+      {
+        "tab": "info",
+        "url": "info/how-to-play-flac-alac-mac/",
+        "title": "Як слухати FLAC та ALAC на MacBook без втрати якості",
+        "desc": "Чому вбудована Музика не відкриває FLAC, чим відрізняються формати lossless і як слухати їх у Гармонії.",
+        "kw": "як відкрити flac mac alac lossless музика без втрат wav aiff macbook конвертація гармонія harmony"
+      },
+      {
+        "tab": "info",
+        "url": "info/live-christmas-wallpaper-macos/",
+        "title": "Живі новорічні шпалери й заставка для macOS (open-source)",
+        "desc": "Анімований зимовий ліс зі снігом, ялинкою та пасхалками для робочого столу Mac. Безкоштовний Святковий ліс (1.83 МБ).",
+        "kw": "живі шпалери mac macos новорічні шпалери різдвяні анімована заставка сніг ялинка святковий ліс holiday forest open source agplv3"
+      },
+      {
+        "tab": "info",
+        "url": "info/clean-mac-cache-system-data/",
+        "title": "Чому закінчується місце на MacBook і як очистити кеш",
+        "desc": "Що ховається в «Системних даних» macOS, як безпечно прибрати кеш і залишки програм з CatCleaner.",
+        "kw": "очистити кеш mac macbook системні дані займають багато місця звільнити диск залишки програм catcleaner"
+      },
+      {
+        "tab": "info",
+        "url": "info/macbook-desktop-system-monitor/",
+        "title": "Температура CPU, RAM і мережа на робочому столі macOS",
+        "desc": "Як вивести живі датчики на робочий стіл MacBook як у Conky з безкоштовним віджетом Dashboard (0.75 МБ).",
+        "kw": "температура cpu екрані macbook моніторинг робочого столу mac ram мережа диск віджет conky dashboard приладова панель"
+      },
+      {
         "tab": "donate",
         "title": "Підтримати проєкт фінансово (PayPal)",
         "desc": "Копіювання адреси PayPal infiniti.enterprise@outlook.com в один клік.",
@@ -241,6 +311,41 @@
         "title": "MacBook Temperature & Overheating: Conky Alternative (Dashboard)",
         "desc": "Normal MacBook temps, overheating risks, and live sensor tracking with free Dashboard (0.75 MB).",
         "kw": "macbook temperature overheating danger throttling cpu fan battery conky linux alternative system monitor widget dashboard"
+      },
+      {
+        "tab": "info",
+        "url": "info/best-flac-audio-player-mac/",
+        "title": "Best Free macOS Audio Player for FLAC & ALAC",
+        "desc": "How to play FLAC and ALAC on MacBook for free: comparison with VOX, IINA, and Music.app, plus Harmony (1.04 MB).",
+        "kw": "flac player mac macos alac audio player free music player equalizer fft visualizer m3u8 harmony"
+      },
+      {
+        "tab": "info",
+        "url": "info/how-to-play-flac-alac-mac/",
+        "title": "How to Play Lossless FLAC & ALAC Music on MacBook",
+        "desc": "Why Apple Music skips FLAC, how lossless formats compare, and how to enjoy them natively in Harmony.",
+        "kw": "how to open flac mac alac lossless music wav aiff macbook conversion harmony"
+      },
+      {
+        "tab": "info",
+        "url": "info/live-christmas-wallpaper-macos/",
+        "title": "Free Animated Christmas Wallpaper & Screensaver for macOS",
+        "desc": "Winter fairy-tale forest with falling snow, tree, and easter eggs for Mac desktop. Open-source Holiday Forest (1.83 MB).",
+        "kw": "live wallpaper mac macos christmas wallpaper animated screensaver snow tree holiday forest open source agplv3"
+      },
+      {
+        "tab": "info",
+        "url": "info/clean-mac-cache-system-data/",
+        "title": "Why MacBook Storage Is Full & How to Clean Cache Safely",
+        "desc": "What hides inside macOS System Data and how to safely clear app leftovers and cache using CatCleaner.",
+        "kw": "clean cache mac macbook system data huge storage free up disk space leftovers catcleaner"
+      },
+      {
+        "tab": "info",
+        "url": "info/macbook-desktop-system-monitor/",
+        "title": "Show CPU Temp, RAM & Network Speed on macOS Desktop",
+        "desc": "How to display live hardware sensors on your Mac desktop like Conky with the free Dashboard widget (0.75 MB).",
+        "kw": "cpu temperature macbook desktop system monitor widget ram network disk conky dashboard"
       },
       {
         "tab": "donate",
