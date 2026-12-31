@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iceumbra-pro.github.io/sitemap.xml
